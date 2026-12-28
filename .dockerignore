@@ -3,6 +3,7 @@
 !backend/app.py
 !backend/search.py
 !backend/desk.py
+!backend/demo_limits.py
 !backend/assistant.py
 !data/guide.json
 !docs/quality/golden-dataset/support.json

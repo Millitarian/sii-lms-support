@@ -5,17 +5,35 @@ from html import escape
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, Header, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from backend.assistant import USE_MODEL
+from backend.demo_limits import DemoLimits
 from backend.desk import PROFILES, Conflict, Desk
 from backend.search import CASES, GUIDE, ROOT, allowed, read
 
 TICKETS = {case["id"]: case for case in read(CASES)}
 ARTICLES = {a["id"]: a for a in read(GUIDE)}
 app = FastAPI(title="lms support · учебный стенд", version="0.3.0")
+public_demo = os.getenv("PUBLIC_DEMO") == "1"
+
+if public_demo:
+    limits = DemoLimits()
+
+    @app.middleware("http")
+    async def limit_demo(request, call_next):
+        if request.url.path.startswith("/api/"):
+            error = limits.check(request.method, request.headers)
+            if error:
+                message = {
+                    411: "Укажите размер запроса",
+                    413: "Слишком большой запрос",
+                    429: "Стенд занят. Повторите через минуту.",
+                }
+                return JSONResponse({"detail": message[error]}, status_code=error)
+        return await call_next(request)
 
 
 @app.get("/health")
@@ -90,7 +108,7 @@ def source(case_id: str, article_id: str):
     <h1>{title}</h1><p>{text}</p><a href="/#ticket-{case_id}">К обращению № {case_id}</a></main></html>"""
 
 
-desk = Desk(os.getenv("DESK_DB", ":memory:"))
+desk = Desk(max_spaces=128) if public_demo else Desk(os.getenv("DESK_DB", ":memory:"))
 Space = Annotated[str, Header(alias="X-Demo-Desk", pattern=r"^[a-f0-9]{32}$")]
 
 

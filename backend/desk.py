@@ -144,7 +144,8 @@ def update(row, viewer, action, text="", suggestion=False):
 class Desk:
     """One local process. Do not hold the database lock during CPU inference."""
 
-    def __init__(self, path=":memory:"):
+    def __init__(self, path=":memory:", *, max_spaces=None):
+        self.max_spaces = max_spaces
         self.lock = Lock()
         self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.execute(
@@ -158,14 +159,24 @@ class Desk:
         if record:
             return json.loads(record[0])
         self.db.execute("DELETE FROM desks WHERE changed < ?", (now() - 30 * 86400000,))
+        if self.max_spaces is not None:
+            # Only the public, disposable in-memory demo evicts old sessions.
+            self.db.execute(
+                "DELETE FROM desks WHERE id IN "
+                "(SELECT id FROM desks ORDER BY changed DESC, rowid DESC LIMIT -1 OFFSET ?)",
+                (self.max_spaces - 1,),
+            )
         rows = seed(now())
         self.save(space, rows)
         return rows
 
     def save(self, space, rows):
+        body = json.dumps(rows, ensure_ascii=False)
+        if self.max_spaces is not None and len(body.encode()) > 512 * 1024:
+            raise ValueError("Исчерпан объём истории учебного стенда")
         self.db.execute(
             "INSERT OR REPLACE INTO desks VALUES (?,?,?)",
-            (space, json.dumps(rows, ensure_ascii=False), now()),
+            (space, body, now()),
         )
 
     def list(self, space, viewer):
