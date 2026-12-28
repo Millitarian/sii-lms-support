@@ -48,7 +48,7 @@ def rules(message):
     return "answer"
 
 
-def complete(model, system, question, grammar=None):
+def complete(model, system, question, grammar=None, *, max_output=None):
     prompt = (
         f"<|im_start|>system\n{system}<|im_end|>\n"
         f"<|im_start|>user\n{question} /no_think<|im_end|>\n"
@@ -60,7 +60,7 @@ def complete(model, system, question, grammar=None):
         temperature=0,
         seed=42,
         grammar=grammar,
-        max_tokens=8 if grammar else 80,
+        max_tokens=max_output or (8 if grammar else 80),
         stop=["<|im_end|>", "\n"],
     )
     usage = res["usage"]
