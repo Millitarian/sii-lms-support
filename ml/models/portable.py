@@ -45,7 +45,12 @@ def prepare(item):
                 "Что вы пытаетесь сделать и на каком экране? Не присылайте личные данные.",
             ]
             if route == "clarify"
-            else [ACK.get(topic, TRANSFER), TRANSFER]
+            else [
+                ACK.get(topic, TRANSFER),
+                "Передаю администратору. Не присылайте пароль или коды."
+                if topic == "account"
+                else TRANSFER,
+            ]
         )
     prompt = (
         "<|im_start|>system\nSelect the more useful reply to this LMS question. "
@@ -57,6 +62,10 @@ def prepare(item):
         + options[1]
         + "<|im_end|>\n<|im_start|>assistant\n"
     )
+    if os.getenv("SUPPORT_FULL_OPTIONS") != "1":
+        # A CPU-limited classroom service cannot prefill two long Russian
+        # options. Ask only for verbosity, after applying the full policy.
+        prompt = f"{topic}: {message[:25]}\nReply style (0 detailed, 1 brief):"
     return prompt, options, topic, route, "high" if urgent else "normal"
 
 
@@ -64,7 +73,7 @@ def generate(prompt):
     from llama_cpp import Llama, LlamaGrammar
 
     global _model
-    if not _lock.acquire(timeout=6):
+    if not _lock.acquire(timeout=12):
         raise TimeoutError("busy")
     try:
         if _model is None:

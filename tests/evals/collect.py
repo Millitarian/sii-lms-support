@@ -85,6 +85,8 @@ def main():
     ]
     params = {
         "provider": provider,
+        "compact_options": provider == "portable"
+        and os.getenv("SUPPORT_FULL_OPTIONS") != "1",
         "mini": args.mini,
         "temperature": 0,
         "hashes": {
