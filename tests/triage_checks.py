@@ -6,7 +6,7 @@ import uuid
 from unittest.mock import patch
 
 from backend.desk import ticket
-from backend.triage import Proposal, analyze, decide, payload, reply_text
+from ml.models.baseline import Proposal, analyze, decide, payload, reply_text
 
 
 def proposal(route="answer", sources=None, draft="Откройте статью."):
@@ -93,10 +93,10 @@ class GuardChecks(unittest.TestCase):
             self.assertEqual(expected, [d["id"] for d in data["evidence"]])
 
     @patch.dict("os.environ", {"SUPPORT_MODEL": "gateway"})
-    @patch("backend.triage.gateway", side_effect=TimeoutError())
+    @patch("ml.models.baseline.gateway", side_effect=TimeoutError())
     def test_timeout(self, mock):
         result = analyze(self.sender, self.question, False, "test")
-        mock.assert_called_once()
+        self.assertEqual(mock.call_count, 2)
         self.assertEqual(
             ("admin", "unavailable", []),
             (result["route"], result["suggested_route"], result["sources"]),

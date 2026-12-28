@@ -56,7 +56,10 @@ def main():
         api(confirm, status=400)
     else:
         reply = row["messages"][-1]
-        assert reply["engine"] == "gateway" and row["route"] == "answer"
+        assert (
+            reply["engine"] in ("gateway", "SmolLM2-135M-Instruct-Q8_0")
+            and row["route"] == "answer"
+        )
         assert "17 из 18" in reply["text"] and "проверьте доступ" in reply["text"]
         assert "Доступ к следующему курсу" in {link["title"] for link in reply["links"]}
         assert api(confirm)["status"] == "closed"

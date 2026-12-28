@@ -1,0 +1,30 @@
+name: Lab 3 live evaluation
+on:
+  pull_request:
+  push:
+    branches: ['lab3-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build offline model image without service credentials
+        run: docker build -t support-eval .
+      - name: Execute ten live questions with SmolLM2 on CPU
+        run: |
+          mkdir -p /tmp/sii-output
+          sudo chown 10001:10001 /tmp/sii-output
+          docker run --rm --network none -e SUPPORT_MODEL=portable \
+            -v "$PWD:/src:ro" -v /tmp/sii-output:/out support-eval \
+            python /src/tests/evals/collect.py --mini --out /out/mini.json
+      - name: Gate routes, strict matches, evidence, account handoff and live calls
+        run: python tests/evals/score.py /tmp/sii-output/mini.json --gate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab3-mini
+          path: /tmp/sii-output/mini.json
