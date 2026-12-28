@@ -3,6 +3,7 @@
 import os
 from html import escape
 from typing import Annotated, Literal
+from uuid import UUID
 
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse
@@ -18,6 +19,7 @@ TICKETS = {case["id"]: case for case in read(CASES)}
 ARTICLES = {a["id"]: a for a in read(GUIDE)}
 app = FastAPI(title="lms support · учебный стенд", version="0.3.0")
 public_demo = os.getenv("PUBLIC_DEMO") == "1"
+dsn = os.getenv("SUPPORT_DB")
 
 if public_demo:
     limits = DemoLimits()
@@ -38,6 +40,9 @@ if public_demo:
 
 @app.get("/health")
 def health():
+    if dsn:
+        desk.check()
+        return {"status": "ok", "mode": "postgres", "engine": engine}
     return {"status": "ok", "mode": "demo", "cases": len(TICKETS)}
 
 
@@ -108,11 +113,30 @@ def source(case_id: str, article_id: str):
     <h1>{title}</h1><p>{text}</p><a href="/#ticket-{case_id}">К обращению № {case_id}</a></main></html>"""
 
 
-desk = Desk(max_spaces=128) if public_demo else Desk(os.getenv("DESK_DB", ":memory:"))
+if dsn:
+    from backend.postgres import PostgresDesk
+
+    desk = PostgresDesk(dsn)
+    from backend.routers.tickets import routes
+
+    configured = os.getenv("SUPPORT_MODEL")
+    engine = configured if configured in ("gateway", "portable") else "fallback"
+    # Synthetic session cookies and debug tooling never ship on the shared web service.
+    if not public_demo:
+        from backend.routers.ai import router as ai_router
+
+        app.include_router(ai_router)
+        app.include_router(routes(desk))
+else:
+    desk = (
+        Desk(max_spaces=128) if public_demo else Desk(os.getenv("DESK_DB", ":memory:"))
+    )
+    engine = "qwen" if USE_MODEL else "guide"
 Space = Annotated[str, Header(alias="X-Demo-Desk", pattern=r"^[a-f0-9]{32}$")]
 
 
 class Command(BaseModel):
+    client_key: UUID | None = None
     viewer: str
     action: Literal["create", "send", "close", "confirm", "reopen", "escalate"]
     key: str = ""
@@ -123,7 +147,7 @@ class Command(BaseModel):
 
 def present(row, viewer):
     data = {k: v for k, v in row.items() if k != "grants"}
-    if viewer == "admin" and row["id"] in TICKETS:
+    if not dsn and viewer == "admin" and row["id"] in TICKETS:
         data["context"] = TICKETS[row["id"]]["context"]
     data["messages"] = [
         {
@@ -153,7 +177,7 @@ def inbox(space: Space, viewer: str):
         "profiles": {
             key: {"name": value[0], "role": value[1]} for key, value in PROFILES.items()
         },
-        "engine": "qwen" if USE_MODEL else "guide",
+        "engine": engine,
         "tickets": [present(r, viewer) for r in rows],
     }
 
@@ -161,7 +185,8 @@ def inbox(space: Space, viewer: str):
 @app.post("/api/desk")
 def execute(space: Space, command: Command):
     try:
-        return present(desk.apply(space, **command.model_dump()), command.viewer)
+        params = command.model_dump(exclude=set() if dsn else {"client_key"})
+        return present(desk.apply(space, **params), command.viewer)
     except Conflict as exc:
         raise HTTPException(
             409, "Заявка изменилась. Проверьте последние сообщения."

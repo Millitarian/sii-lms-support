@@ -1,0 +1,6 @@
+# Use only with "up -d --wait db" when FastAPI runs on the development machine.
+services:
+  db:
+    entrypoint: ["/bin/sh", "-ec", "umask 077; head -c 36 /dev/urandom | base64 > /run/private/password; chown postgres /run/private/password; exec docker-entrypoint.sh postgres"]
+    ports:
+      - "127.0.0.1:${MVP_DB_PORT:-55433}:5432"

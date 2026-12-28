@@ -2,14 +2,14 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, 'lab1-*', 'lab2-*']
+    branches: [main, 'lab1-*', 'lab2-*', 'lab3-*']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,9 +41,17 @@ jobs:
           docker compose -f compose.dev.yml exec -T demo python - < tests/design_smoke.py
           docker compose -f compose.dev.yml stop inference
           docker compose -f compose.dev.yml exec -T demo python - --failure < tests/design_smoke.py
+      - name: Check Lab 3 safeguards and PostgreSQL without external credentials
+        run: |
+          docker compose -f compose.yml up --build --wait -d
+          docker compose -f compose.yml exec -T app python - < tests/triage_checks.py
+          python tests/mvp_smoke.py
+          python tests/lab3_http.py
       - name: Container log on failure
         if: failure()
         run: docker compose -f compose.dev.yml logs --tail=80
       - name: Stop
         if: always()
-        run: docker compose -f compose.dev.yml down
+        run: |
+          docker compose -f compose.dev.yml down
+          docker compose -f compose.yml down

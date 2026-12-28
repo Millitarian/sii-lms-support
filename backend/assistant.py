@@ -129,7 +129,7 @@ def options(query, role, grants, previous, suggestion):
     requested = []
     if match(r"пул[аеуы]?\b|банк[ае]? вопрос"):
         requested = ["pool"]
-    elif match(r"черновик|публикаци|опубликов|мои правки"):
+    elif match(r"черновик|публикаци|опубликов|мои правки|новую редакцию"):
         requested = ["draft"]
     elif match(r"провер\w* (работ|практик)|практик\w* групп"):
         requested = ["group"]

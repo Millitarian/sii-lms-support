@@ -6,6 +6,17 @@
 !backend/demo_limits.py
 !backend/design.py
 !backend/assistant.py
+!backend/triage.py
+!ml/models/*.py
+!ml/tracing/*.py
+!backend/routers/*.py
+!backend/entrypoint.py
+!database/schema.sql
+!scripts/weights.py
+!backend/portable.txt
+!backend/postgres.py
+!prompts/lab3.txt
+!database/002_mvp.sql
 !data/guide.json
 !docs/quality/golden-dataset/support.json
 !frontend/package*.json

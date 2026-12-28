@@ -1,14 +1,22 @@
 # lms support
 
+**[ЛР3 · Прототип и 14 критериев](docs/lab3.md)** · [ЛР2 · зафиксированная версия](https://github.com/Millitarian/sii-lms-support/tree/lab2-v1) · [PR №2](https://github.com/Millitarian/sii-lms-support/pull/2)
+
+Для ЛР3 выполните `docker compose up --build --wait -d` и откройте [чат](http://127.0.0.1:8083/#chat) или [инбокс](http://127.0.0.1:8083/#inbox). При первой сборке Docker скачает веса и соберёт библиотеку для CPU. Отдельный ключ не требуется. На старте инбокс пуст. Для проверки создайте обращение в чате. [Подключение шлюза и проверка заявки](docs/lab3.md).
+
+[Сценарии в двух вкладках](docs/use-cases/lab3.md) · [Сравнение двух вариантов](docs/experiments/lab3.md) · [Ноутбук](docs/experiments/lab3.ipynb) · [Карта качества](docs/quality/eval-report-1.md) · [План ЛР4](docs/iteration-notes.md)
+
+## Версии проекта
+
 **[ЛР2 · 15 критериев и защита](docs/lab2.md)** · [Архитектура](docs/architecture/README.md) · [Сравнение моделей](docs/experiments/lab2.md) · [Прототип](frontend/prototype/README.md) · [Протокол](docs/checks/lab2.md)
 
 [ЛР1 · зафиксированная версия](https://github.com/Millitarian/sii-lms-support/tree/lab1-v1) · [PR №1](https://github.com/Millitarian/sii-lms-support/pull/1) · [Сценарии ЛР2](docs/use-cases/README.md)
 
-**[Открыть общий стенд ЛР1](https://sii-lms-support.onrender.com/)** · [Чат заявителя](https://sii-lms-support.onrender.com/#chat) · [Инбокс администратора](https://sii-lms-support.onrender.com/#inbox) · [Готовность](https://sii-lms-support.onrender.com/health) · [Лабораторные и PR](docs/labs.md)
+**[Открыть общий стенд ЛР3](https://sii-lms-support.onrender.com/)** · [Чат заявителя](https://sii-lms-support.onrender.com/#chat) · [Инбокс администратора](https://sii-lms-support.onrender.com/#inbox) · [Готовность](https://sii-lms-support.onrender.com/health) · [Лабораторные и PR](docs/labs.md)
 
 Откройте обе вкладки в одном браузере. В новом обращении спросите «Что такое ТФ?», раскройте источник и позовите администратора. Ответьте во входящих и закройте заявку. Для проверки истории откройте [закрытые обращения](https://sii-lms-support.onrender.com/#closed).
 
-На Render Free работает поиск по учебной справке без языковой модели. После простоя первый запуск может занять около минуты. История временная. Вводите только вымышленные данные. [Что проверено и как воспроизвести версию ЛР1](docs/deploy.md).
+На Render Free небольшая модель SmolLM2 выбирает формулировку из допустимых вариантов, правила определяют маршрут. Основной вариант с анализом через шлюз проверен локально. После простоя загрузка и первый ответ могут занять больше времени. История на Render временная. Вводите только вымышленные данные. [Что проверено и как воспроизвести версию ЛР1](docs/deploy.md).
 
 Проект [БЗ17 «Разбор обращений в поддержку»](https://sii.sergeivolchkov.ru/projects/ai-support-triage) по дисциплине «Системы искусственного интеллекта». Команда **«поддержка lms»**. Один автор — Dima Charkin (имя в Git). В Disputa выбрана роль «Модель». Продукт, Модель, Качество и Выкатка выполняются одним автором с применением ИИ для подготовки кода, документов и синтетических примеров.
 
@@ -18,7 +26,7 @@
 
 ![Входящие и переписка по заявке](docs/screens/queue.png)
 
-## Локальный запуск
+## Как воспроизвести предыдущие этапы
 
 Требуется Docker с Compose v2 и доступом к реестрам образов и пакетов при первой сборке. Для ЛР2 получите ветку проектирования. Для воспроизведения первой лабораторной используйте тег `lab1-v1`.
 
@@ -76,19 +84,19 @@ python tests/smoke.py
 | Где искать | Содержимое |
 |---|---|
 | [docs](docs/) | Продукт, [гипотезы](docs/hypotheses.md), [словарь](docs/glossary.md), [исследование и ADR-001](docs/research.md) |
-| [docs/quality](docs/quality/) | Метрики, план данных, эталоны и критерии ЛР2 |
-| [docs/experiments](docs/experiments/) и [ml](ml/) | Ноутбук, необработанные результаты и воспроизводимый эксперимент с Qwen3 |
+| [docs/quality](docs/quality/) | Карта качества, эталоны v1 и v2, разбор ошибок ЛР3 |
+| [docs/experiments](docs/experiments/) и [ml](ml/) | Ноутбуки, исходные результаты, сравнение моделей и трассировка |
 | [data](data/) и [prompts](prompts/) | Справка и подсказка для единого разбора v0.2. Первая серия хранится отдельно |
 | [frontend](frontend/) | Чат заявителя и адаптивный инбокс администратора на React и TypeScript в стиле «Окели знания» |
-| [backend](backend/) | FastAPI, SQLite, действия с заявками, поиск и клиент локальной модели |
+| [backend](backend/) | FastAPI, PostgreSQL, действия с заявками, поиск и подключение модели |
 | [tests](tests/) | Целостность набора и результатов, проверки HTTP |
 | [.github](.github/) | Шаблон PR и workflow CI |
-| [Dockerfile](Dockerfile) и [compose.dev.yml](compose.dev.yml) | Сборка и запуск без секретов |
+| [Dockerfile](Dockerfile) и [compose.yml](compose.yml) | Сборка и запуск без секретов |
 
 ## Организация работы
 
 Для каждой лабораторной используем один pull request в собственном репозитории GitHub. Все четыре направления представлены в коммитах и [описании PR](.github/pull_request_template.md). В карточке Disputa один участник отвечает за все роли.
 
-Ветка `lab2-all-design` основана на `lab1-v1`, PR направляется в `lab1-all-initiation`, чтобы отдельно показать изменения ЛР2. Для [ЛР1](https://sii.sergeivolchkov.ru/labs/lab1.md) рабочая ветка `lab1-all-initiation` направлена в `main`. Заголовок — `Lab1: All roles — Initiation Deliverables`. Обозначение `all` выбрано для индивидуального формата. В поле «Ссылка на PR» передаём URL страницы обсуждения. Замечания исправляем новыми коммитами в ту же ветку. Оставляем PR открытым на время проверки.
+Ветка `lab3-all-prototype` создана от `lab2-v1`. База PR ЛР3 — `lab2-all-design`. Ветка `lab2-all-design` основана на `lab1-v1`, PR направляется в `lab1-all-initiation`, чтобы отдельно показать изменения ЛР2. Для [ЛР1](https://sii.sergeivolchkov.ru/labs/lab1.md) рабочая ветка `lab1-all-initiation` направлена в `main`. Заголовок — `Lab1: All roles — Initiation Deliverables`. Обозначение `all` выбрано для индивидуального формата. В поле «Ссылка на PR» передаём URL страницы обсуждения. Замечания исправляем новыми коммитами в ту же ветку. Оставляем PR открытым на время проверки.
 
 В Git не включаются токены, пользовательские записи, окружения, файлы весов и локальные настройки.

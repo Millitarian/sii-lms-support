@@ -120,6 +120,9 @@ def update(row, viewer, action, text="", suggestion=False):
     elif action == "close":
         row["status"] = "closed"
         note = "Администратор закрыл заявку" if admin else "Заявитель закрыл заявку"
+    elif action == "take" and admin:
+        row["route"] = "admin"
+        note = "Администратор принял заявку"
     elif action == "escalate" and not admin and row["route"] != "admin":
         row["route"] = "admin"
         note = "Заявитель передал диалог администратору"

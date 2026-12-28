@@ -22,6 +22,7 @@ export const topics: Record<string, string> = {
   about: "О платформе",
 };
 export type Ticket = {
+  request_id?: string;
   id: string;
   title: string;
   name: string;
@@ -41,12 +42,18 @@ export type Message = {
   text: string;
   at: number;
   links?: { title: string; version: number; text: string }[];
-  engine?: "qwen" | "guide" | "sample" | "fallback";
+  engine?:
+    | "qwen"
+    | "guide"
+    | "sample"
+    | "fallback"
+    | "gateway"
+    | "SmolLM2-135M-Instruct-Q8_0";
 };
 type Snapshot = {
   tickets: Ticket[];
   profiles: Record<string, { name: string; role: Ticket["role"] }>;
-  engine: "qwen" | "guide";
+  engine: "qwen" | "guide" | "gateway" | "portable" | "fallback";
 };
 export type Action =
   | "create"
@@ -74,6 +81,7 @@ export function useDesk(viewer: string) {
   const [pendingAction, setPendingAction] = useState<Action>();
   const busy = Boolean(pendingAction);
   const version = useRef(0);
+  const creating = useRef<{ body: string; key: string } | null>(null);
   const [tick, refresh] = useState(0);
   function reload() {
     refresh((i) => i + 1);
@@ -120,12 +128,19 @@ export function useDesk(viewer: string) {
     setPendingAction(action);
     setError("");
     try {
+      if (action === "create") {
+        const body = JSON.stringify([viewer, text, suggestion]);
+        if (creating.current?.body !== body) {
+          creating.current = { body, key: crypto.randomUUID() };
+        }
+      }
       const response = await fetch("/api/desk", {
         method: "POST",
         headers,
         body: JSON.stringify({
           viewer,
           action,
+          client_key: action === "create" ? creating.current?.key : undefined,
           key: t?.id,
           revision: t?.revision,
           text,
@@ -143,6 +158,7 @@ export function useDesk(viewer: string) {
         return;
       }
       const row: Ticket = await response.json();
+      if (action === "create") creating.current = null;
       ++version.current;
       setSnapshot((s) =>
         s && s.viewer === viewer
