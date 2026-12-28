@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+actor "Заявитель" as U
+actor "Студент" as S
+actor "Преподаватель" as T
+actor "Редактор курса" as E
+actor "Администратор" as A
+U <|-- S
+U <|-- T
+U <|-- E
+rectangle "lms support" {
+ usecase "UC-01 Ответ с источником" as C1
+ usecase "UC-02 Одно уточнение" as C2
+ usecase "UC-03 Передача человеку" as C3
+ usecase "UC-04 Разбор и возврат" as C4
+}
+U --> C1
+U --> C2
+U --> C3
+U --> C4
+C3 <-- A
+C4 <-- A
+@enduml

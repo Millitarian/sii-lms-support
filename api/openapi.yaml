@@ -1,0 +1,184 @@
+openapi: 3.1.0
+info:
+  title: lms support
+  version: 1.0.0
+  description: Проект API для ЛР3. В ЛР2 реализован внутренний контракт с синтетическим ответом. Браузерный прототип использует /api/desk.
+security: [{session: []}]
+paths:
+  /api/v1/tickets:
+    get:
+      operationId: inbox
+      summary: Свои обращения или разрешённая очередь администратора
+      parameters:
+        - {name: status, in: query, schema: {type: string, enum: [open, closed], default: open}}
+        - {name: category, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Отфильтрованные заявки
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Ticket'}}
+        '403': {$ref: '#/components/responses/Denied'}
+    post:
+      operationId: createTicket
+      summary: Зафиксировать заявку до анализа. Повтор client_key одного владельца возвращает прежний номер
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [client_key, message]
+              properties:
+                client_key: {type: string, format: uuid}
+                object_ref: {type: string, maxLength: 80}
+                message: {$ref: '#/components/schemas/Text'}
+                suggestion: {type: boolean, default: false}
+      responses:
+        '201': {$ref: '#/components/responses/Saved'}
+        '200': {$ref: '#/components/responses/Saved'}
+        '403': {$ref: '#/components/responses/Denied'}
+        '422': {description: Недопустимые поля}
+        '503': {description: Запись не подтверждена}
+  /api/v1/tickets/{id}:
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: integer, minimum: 1}}
+    get:
+      operationId: ticket
+      summary: Получить историю с повторной проверкой прав на каждый источник
+      responses:
+        '200': {$ref: '#/components/responses/Saved'}
+        '404': {description: Нет видимой заявки}
+    post:
+      operationId: changeTicket
+      summary: Записать событие человека с проверкой версии. Взять заявку может только администратор
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [revision, action]
+              additionalProperties: false
+              properties:
+                action: {type: string, enum: [send, take, confirm, escalate, close, reopen]}
+                revision: {type: integer, minimum: 1}
+                message: {$ref: '#/components/schemas/Text'}
+              if: {properties: {action: {const: send}}}
+              then: {required: [message]}
+              else: {not: {required: [message]}}
+      responses:
+        '200': {$ref: '#/components/responses/Saved'}
+        '403': {$ref: '#/components/responses/Denied'}
+        '409': {description: Устаревшая ревизия или недопустимый переход}
+        '422': {description: Неверная команда}
+  /internal/v1/triage:
+    post:
+      operationId: triage
+      summary: Рекомендация без права изменять заявку. Целевой предел для анализа 5 секунд
+      security: [{serviceIdentity: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Analysis'}
+            example:
+              request_id: 1b71aa97-6b17-4115-9089-901b24ff103f
+              revision: 1
+              role: teacher
+              message: Как проверить практики этой группы?
+              facts: Преподаватель назначен на выбранную группу.
+              history: []
+              evidence: [{id: group, version: 1, text: Откройте работы участников назначенной группы.}]
+              clarifications_used: 0
+      responses:
+        '200':
+          description: Предложение для серверной проверки
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Recommendation'}
+        '422': {description: Неверный контекст}
+        '503': {description: Нет пригодного результата. Сервер оставляет заявку человеку}
+components:
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: session}
+    serviceIdentity: {type: mutualTLS, description: Целевой контур. В учебной сборке только изолированная сеть}
+  responses:
+    Denied: {description: Недостаточно прав}
+    Saved:
+      description: Зарегистрированная заявка
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Ticket'}
+  schemas:
+    Text: {type: string, minLength: 1, maxLength: 2000}
+    Priority: {type: string, enum: [normal, high, unknown]}
+    Source:
+      type: object
+      additionalProperties: false
+      required: [id, version]
+      properties:
+        id: {type: string, minLength: 1, maxLength: 64}
+        version: {type: integer, minimum: 1}
+    Ticket:
+      type: object
+      additionalProperties: false
+      required: [id, revision, status, priority, category, messages]
+      properties:
+        id: {type: integer, minimum: 1}
+        revision: {type: integer, minimum: 1}
+        status: {type: string, enum: [open, closed]}
+        priority: {$ref: '#/components/schemas/Priority'}
+        category: {type: string}
+        assigned: {type: boolean}
+        messages:
+          type: array
+          items:
+            type: object
+            required: [author, body, sources]
+            additionalProperties: false
+            properties:
+              author: {type: string, enum: [user, admin, assistant]}
+              body: {$ref: '#/components/schemas/Text'}
+              sources: {type: array, items: {$ref: '#/components/schemas/Source'}}
+    Analysis:
+      type: object
+      additionalProperties: false
+      required: [request_id, revision, role, message, facts, history, evidence, clarifications_used]
+      properties:
+        request_id: {type: string, format: uuid}
+        revision: {type: integer, minimum: 1}
+        role: {type: string, enum: [student, teacher, editor]}
+        message: {$ref: '#/components/schemas/Text'}
+        facts: {type: string, maxLength: 800}
+        history: {type: array, maxItems: 3, items: {type: string, maxLength: 2000}}
+        clarifications_used: {type: integer, enum: [0, 1]}
+        evidence:
+          type: array
+          maxItems: 3
+          items:
+            type: object
+            required: [id, version, text]
+            additionalProperties: false
+            properties:
+              id: {type: string, minLength: 1, maxLength: 64}
+              version: {type: integer, minimum: 1}
+              text: {type: string, minLength: 1, maxLength: 1000}
+    Recommendation:
+      type: object
+      additionalProperties: false
+      required: [request_id, revision, category, priority, suggested_route, reason, model_version, draft, sources]
+      properties:
+        request_id: {type: string, format: uuid}
+        revision: {type: integer, minimum: 1}
+        category: {type: string, enum: [access, account, incident, feedback, about, learning, competency, editing, practice, other]}
+        priority: {$ref: '#/components/schemas/Priority'}
+        suggested_route: {type: string, enum: [answer, clarify, admin]}
+        reason: {type: string, minLength: 1, maxLength: 300}
+        model_version: {type: string, minLength: 1}
+        draft: {type: [string, 'null'], minLength: 1, maxLength: 2000}
+        sources: {type: array, maxItems: 3, uniqueItems: true, items: {$ref: '#/components/schemas/Source'}}
+      if: {properties: {suggested_route: {const: answer}}}
+      then: {properties: {sources: {minItems: 1}, draft: {type: string}}}
+      else: {properties: {sources: {maxItems: 0}}}

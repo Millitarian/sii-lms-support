@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { roles, topics, type Ticket, type Message, type Action } from "./desk";
+import { CaseSummary } from "../prototype/CaseSummary";
 
 export function clock(stamp: number) {
   const d = new Date(stamp);
@@ -229,6 +230,7 @@ export function Thread({
           </button>
         )}
       </div>
+      {admin && t && <CaseSummary key={t.id} ticket={t} />}
       <div
         className="feed"
         role="log"

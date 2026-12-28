@@ -2,7 +2,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, 'lab1-*']
+    branches: [main, 'lab1-*', 'lab2-*']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,10 +22,25 @@ jobs:
           ruff format --check backend ml tests
       - name: Check examples and experiment scores
         run: python -m unittest discover -s tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Architecture, API and saved evaluation
+        run: |
+          npx --yes aact@3.0.0-beta.29 check
+          python -m pip install openapi-spec-validator==0.7.2
+          python -m openapi_spec_validator api/openapi.yaml
+          python -m ml.evals
       - name: TypeScript, Prettier, build and startup
         run: docker compose -f compose.dev.yml up --build --wait -d
       - name: Test HTTP endpoints
         run: python tests/smoke.py
+      - name: Check database constraints and internal stubs
+        run: |
+          docker compose -f compose.dev.yml exec -T db psql -U support -d support -v ON_ERROR_STOP=1 -f /database/check.sql
+          docker compose -f compose.dev.yml exec -T demo python - < tests/design_smoke.py
+          docker compose -f compose.dev.yml stop inference
+          docker compose -f compose.dev.yml exec -T demo python - --failure < tests/design_smoke.py
       - name: Container log on failure
         if: failure()
         run: docker compose -f compose.dev.yml logs --tail=80
