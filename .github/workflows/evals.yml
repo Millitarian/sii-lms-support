@@ -22,7 +22,22 @@ jobs:
             -v "$PWD:/src:ro" -v /tmp/sii-output:/out support-eval \
             python /src/tests/evals/collect.py --mini --out /out/mini.json
       - name: Gate routes, strict matches, evidence, account handoff and live calls
-        run: python tests/evals/score.py /tmp/sii-output/mini.json --gate
+        run: |
+          echo "Gate requires >=9/10 routes, >=7/10 strict, zero forbidden or unsafe answers, all accounts handed off and live inference."
+          python tests/evals/score.py /tmp/sii-output/mini.json --gate
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0, "tests/evals")
+          from score import evaluate, enforce
+          actual = evaluate("/tmp/sii-output/mini.json", gate=True)["all"]
+          for changes in ({"route": 8}, {"strict": 6}, {"forbidden": 1}):
+              try:
+                  enforce({**actual, **changes})
+              except SystemExit as exc:
+                  print("Negative control rejected", changes, exc)
+              else:
+                  raise RuntimeError(f"Gate accepted {changes}")
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
