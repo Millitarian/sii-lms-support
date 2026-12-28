@@ -4,7 +4,8 @@ import json
 import sys
 import unittest
 from urllib.error import HTTPError
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
+from uuid import uuid4
 
 
 def get(path):
@@ -13,6 +14,59 @@ def get(path):
 
 
 class DemoTests(unittest.TestCase):
+    def setUp(self):
+        self.headers = {"X-Demo-Desk": uuid4().hex, "Content-Type": "application/json"}
+
+    def desk(self, viewer, **command):
+        url = BASE + "/api/desk"
+        body = None
+        if command:
+            body = json.dumps({"viewer": viewer, **command}).encode()
+        else:
+            url += "?viewer=" + viewer
+        with urlopen(Request(url, body, self.headers), timeout=23) as response:
+            return json.load(response)
+
+    def test_chat_and_inbox(self):
+        row = self.desk("anna", action="create", text="Что такое ТФ?")
+        key = row["id"]
+        self.assertEqual(row["status"], "open")
+        self.assertEqual(row["messages"][-1]["links"][0]["title"], "Трудовая функция")
+        self.assertNotIn("grants", row)
+        admin = self.desk("admin")
+        self.assertEqual(row["messages"][-1]["engine"], admin["engine"])
+        self.assertEqual(admin["tickets"][0]["id"], key)
+        self.desk(
+            "admin", action="send", key=key, revision=1, text="Могу ещё чем-то помочь?"
+        )
+        self.assertEqual(
+            self.desk("anna")["tickets"][0]["messages"][-1]["author"], "admin"
+        )
+        self.desk("admin", action="close", key=key, revision=2)
+        self.assertEqual(self.desk("anna")["tickets"][0]["status"], "closed")
+        opened = self.desk("anna", action="reopen", key=key, revision=3)
+        self.assertEqual(opened["status"], "open")
+        self.assertEqual(len(opened["messages"]), 5)
+
+    def test_desk_errors(self):
+        for code, args in [
+            (404, {"viewer": "anna", "action": "close", "key": "09", "revision": 1}),
+            (409, {"viewer": "admin", "action": "close", "key": "03", "revision": 0}),
+            (
+                400,
+                {
+                    "viewer": "admin",
+                    "action": "send",
+                    "key": "03",
+                    "revision": 1,
+                    "text": "   ",
+                },
+            ),
+        ]:
+            with self.assertRaises(HTTPError) as error:
+                self.desk(**args)
+            self.assertEqual(error.exception.code, code)
+
     def test_frontend(self):
         self.assertIn(b"main.js", get("/"))
         self.assertGreater(len(get("/main.js")), 1000)
