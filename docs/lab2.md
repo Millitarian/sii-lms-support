@@ -2,11 +2,11 @@
 
 [Задание](https://sii.sergeivolchkov.ru/labs/lab2.md) · [Результаты запуска](checks/lab2.md) · [Все 16 шагов](quality/dod.md) · [Версия ЛР1](https://github.com/Millitarian/sii-lms-support/tree/lab1-v1)
 
-**Самопроверка — 14 из 15.** Нужен участник вне команды, который пройдёт четыре сценария без вопросов. Задания и бланк готовы. Сдача в Disputa не выполнялась. Один автор выполняет четыре роли.
+**Самопроверка — 15 из 15.** Автор сверил результаты прохождения четырёх сценариев внешним участником. Один автор выполняет четыре роли. Оценка преподавателя и сдача в Disputa ещё впереди.
 
 | Критерий Disputa | Что показать |
 |---|---|
-| lab2-uc-lived | Открыт. [Лист участнику](use-cases/tasks.md) и [протокол наблюдения](use-cases/README.md) |
+| lab2-uc-lived | 4 из 4 пройдены. [Лист участнику](use-cases/tasks.md) и [результаты прохождения](use-cases/README.md) |
 | lab2-uc-diagram | [Четыре UC](use-cases/README.md), [PlantUML](use-cases/use-cases.puml) и [диаграмма](use-cases/use-cases.svg) |
 | lab2-roadmap-scope | [Границы и этапы](roadmap.md), [словарь](glossary.md) |
 | lab2-adr-price | [Разбор решений и цены](adr/README.md) |
