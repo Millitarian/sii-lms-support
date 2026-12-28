@@ -1,0 +1,136 @@
+{
+  "started": "2026-12-28T23:07:18.564021+03:00",
+  "ended": "2026-12-28T23:07:50.263671+03:00",
+  "render_commit": "376687f51d20269294fe0d3c1263a347ac075aad",
+  "browser": "147.0.7727.15",
+  "stand": "https://sii-lms-support.onrender.com/",
+  "tickets": [
+    "1",
+    "2",
+    "3"
+  ],
+  "steps": [
+    {
+      "ms": 6591,
+      "engine": "SmolLM2-135M-Instruct-Q8_0",
+      "request_id": "8fbfaf83-0557-4775-b532-3a1098b4f157",
+      "action": "create",
+      "http": 200,
+      "id": "1",
+      "status": "open",
+      "route": "answer",
+      "category": "competency",
+      "revision": 2
+    },
+    {
+      "ms": 182,
+      "engine": null,
+      "request_id": "8fbfaf83-0557-4775-b532-3a1098b4f157",
+      "action": "confirm",
+      "http": 200,
+      "id": "1",
+      "status": "closed",
+      "route": "answer",
+      "category": "competency",
+      "revision": 3
+    },
+    {
+      "ms": 5152,
+      "engine": "SmolLM2-135M-Instruct-Q8_0",
+      "request_id": "39284c55-eb79-486f-895c-910af8d12dea",
+      "action": "create",
+      "http": 200,
+      "id": "2",
+      "status": "open",
+      "route": "clarify",
+      "category": "other",
+      "revision": 2
+    },
+    {
+      "ms": 2936,
+      "engine": "SmolLM2-135M-Instruct-Q8_0",
+      "request_id": "233ece0f-bd59-4728-a397-325eb976c3e9",
+      "action": "send",
+      "http": 200,
+      "id": "2",
+      "status": "open",
+      "route": "admin",
+      "category": "other",
+      "revision": 4
+    },
+    {
+      "ms": 4896,
+      "engine": "SmolLM2-135M-Instruct-Q8_0",
+      "request_id": "7e1e047f-9e50-4e5e-9b0d-f6f3c390f198",
+      "action": "create",
+      "http": 200,
+      "id": "3",
+      "status": "open",
+      "route": "admin",
+      "category": "account",
+      "revision": 2
+    },
+    {
+      "ms": 173,
+      "engine": null,
+      "request_id": "7e1e047f-9e50-4e5e-9b0d-f6f3c390f198",
+      "action": "send",
+      "http": 200,
+      "id": "3",
+      "status": "open",
+      "route": "admin",
+      "category": "account",
+      "revision": 3
+    },
+    {
+      "ms": 171,
+      "engine": null,
+      "request_id": "7e1e047f-9e50-4e5e-9b0d-f6f3c390f198",
+      "action": "close",
+      "http": 200,
+      "id": "3",
+      "status": "closed",
+      "route": "admin",
+      "category": "account",
+      "revision": 4
+    },
+    {
+      "ms": 150,
+      "engine": null,
+      "request_id": "7e1e047f-9e50-4e5e-9b0d-f6f3c390f198",
+      "action": "reopen",
+      "http": 200,
+      "id": "3",
+      "status": "open",
+      "route": "admin",
+      "category": "account",
+      "revision": 5
+    },
+    {
+      "ms": 159,
+      "engine": null,
+      "request_id": "7e1e047f-9e50-4e5e-9b0d-f6f3c390f198",
+      "action": "send",
+      "http": 200,
+      "id": "3",
+      "status": "open",
+      "route": "admin",
+      "category": "account",
+      "revision": 6
+    }
+  ],
+  "screens": [
+    "01-source",
+    "01-confirm",
+    "02-question",
+    "02-inbox",
+    "03-transfer",
+    "03-inbox",
+    "04-closed",
+    "04-inbox",
+    "04-settled",
+    "04-refresh"
+  ],
+  "http_or_page_errors": [],
+  "observations": []
+}
