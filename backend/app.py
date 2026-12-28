@@ -117,7 +117,16 @@ if dsn:
     from backend.postgres import PostgresDesk
 
     desk = PostgresDesk(dsn)
-    engine = "gateway" if os.getenv("SUPPORT_MODEL") == "gateway" else "fallback"
+    from backend.routers.tickets import routes
+
+    configured = os.getenv("SUPPORT_MODEL")
+    engine = configured if configured in ("gateway", "portable") else "fallback"
+    # Synthetic session cookies and debug tooling never ship on the shared web service.
+    if not public_demo:
+        from backend.routers.ai import router as ai_router
+
+        app.include_router(ai_router)
+        app.include_router(routes(desk))
 else:
     desk = (
         Desk(max_spaces=128) if public_demo else Desk(os.getenv("DESK_DB", ":memory:"))

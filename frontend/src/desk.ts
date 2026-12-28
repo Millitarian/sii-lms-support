@@ -42,12 +42,18 @@ export type Message = {
   text: string;
   at: number;
   links?: { title: string; version: number; text: string }[];
-  engine?: "qwen" | "guide" | "sample" | "fallback" | "gateway";
+  engine?:
+    | "qwen"
+    | "guide"
+    | "sample"
+    | "fallback"
+    | "gateway"
+    | "SmolLM2-135M-Instruct-Q8_0";
 };
 type Snapshot = {
   tickets: Ticket[];
   profiles: Record<string, { name: string; role: Ticket["role"] }>;
-  engine: "qwen" | "guide" | "gateway" | "fallback";
+  engine: "qwen" | "guide" | "gateway" | "portable" | "fallback";
 };
 export type Action =
   | "create"

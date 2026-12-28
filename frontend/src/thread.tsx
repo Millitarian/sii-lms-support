@@ -58,17 +58,19 @@ function Bubble({
       ? "Администратор"
       : t.name;
   const source =
-    item.engine === "gateway"
-      ? "LLM"
-      : item.engine === "qwen"
-        ? "Qwen3"
-        : item.engine === "guide"
-          ? "Справка"
-          : item.engine === "sample"
-            ? "Пример"
-            : item.engine === "fallback"
-              ? "Модель недоступна"
-              : "";
+    item.engine === "SmolLM2-135M-Instruct-Q8_0"
+      ? "SmolLM2"
+      : item.engine === "gateway"
+        ? "LLM"
+        : item.engine === "qwen"
+          ? "Qwen3"
+          : item.engine === "guide"
+            ? "Справка"
+            : item.engine === "sample"
+              ? "Пример"
+              : item.engine === "fallback"
+                ? "Модель недоступна"
+                : "";
   const dt = new Date(item.at);
   const stamp = (
     <time dateTime={dt.toISOString()} title={dt.toLocaleString("ru-RU")}>
@@ -404,13 +406,15 @@ export function Thread({
                     ? value.length + " / 2000"
                     : admin
                       ? "Enter — отправить · Shift + Enter — новая строка"
-                      : engine === "gateway"
-                        ? "Учебный чат · LLM · Только вымышленные данные"
-                        : engine === "fallback"
-                          ? "Учебный чат · Передача администратору"
-                          : engine === "qwen"
-                            ? "Локальная Qwen3 · Учебный чат"
-                            : "Учебный чат · Поиск по справке"}
+                      : engine === "portable"
+                        ? "SmolLM2 · Только вымышленные данные"
+                        : engine === "gateway"
+                          ? "Учебный чат · LLM · Только вымышленные данные"
+                          : engine === "fallback"
+                            ? "Учебный чат · Передача администратору"
+                            : engine === "qwen"
+                              ? "Локальная Qwen3 · Учебный чат"
+                              : "Учебный чат · Поиск по справке"}
                 </small>
                 <button
                   type="submit"

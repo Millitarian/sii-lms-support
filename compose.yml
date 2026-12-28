@@ -3,6 +3,8 @@ services:
   app:
     build: .
     environment:
+      SUPPORT_MODEL: ${SUPPORT_MODEL:-portable}
+      TRACE_DB: /state/lab3-traces.sqlite3
       SUPPORT_DB: "host=/var/run/postgresql dbname=support user=support connect_timeout=3"
     depends_on:
       db:
@@ -11,6 +13,7 @@ services:
       - "127.0.0.1:${MVP_PORT:-8083}:8080"
     volumes:
       - socket:/var/run/postgresql:ro
+      - traces:/state
     read_only: true
     security_opt: ["no-new-privileges:true"]
     healthcheck:
@@ -39,6 +42,7 @@ services:
       retries: 15
 volumes:
   postgres:
+  traces:
   socket:
 networks:
   storage: {}
