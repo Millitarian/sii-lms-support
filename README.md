@@ -1,5 +1,11 @@
 # lms support
 
+**[ЛР3 · Локальный MVP](docs/lab3.md)** · [ЛР2 · зафиксированная версия](https://github.com/Millitarian/sii-lms-support/tree/lab2-v1) · [PR №2](https://github.com/Millitarian/sii-lms-support/pull/2)
+
+Для ЛР3 выполните `docker compose up --build --wait -d` и откройте [чат](http://127.0.0.1:8083/#chat) или [инбокс](http://127.0.0.1:8083/#inbox). Без настроенной модели обращения сохраняются в PostgreSQL и передаются администратору. [Подключение модели и проверка заявки](docs/lab3.md).
+
+## Материалы ЛР1 и ЛР2
+
 **[ЛР2 · 15 критериев и защита](docs/lab2.md)** · [Архитектура](docs/architecture/README.md) · [Сравнение моделей](docs/experiments/lab2.md) · [Прототип](frontend/prototype/README.md) · [Протокол](docs/checks/lab2.md)
 
 [ЛР1 · зафиксированная версия](https://github.com/Millitarian/sii-lms-support/tree/lab1-v1) · [PR №1](https://github.com/Millitarian/sii-lms-support/pull/1) · [Сценарии ЛР2](docs/use-cases/README.md)
