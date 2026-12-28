@@ -75,7 +75,7 @@ function App() {
   const [priority, choosePriority] = useState("");
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [ideas, mark] = useState<Record<string, boolean>>({});
-  const [toast, notify] = useState("");
+  const [toast, notify] = useState<Pick<Ticket, "id" | "status"> | null>(null);
   const [previous, remember] = useState("");
   const list = useRef<HTMLDivElement>(null);
   const tickets = (data?.tickets || [])
@@ -126,9 +126,14 @@ function App() {
   }
   useEffect(() => {
     if (!toast) return;
-    const timer = setTimeout(() => notify(""), 3200);
+    const changed = data?.tickets.find((r) => r.id === toast.id);
+    if (changed && changed.status !== toast.status) {
+      notify(null);
+      return;
+    }
+    const timer = setTimeout(() => notify(null), 3200);
     return () => clearTimeout(timer);
-  }, [toast]);
+  }, [toast, data]);
   useEffect(() => {
     function read() {
       setView(startingView());
@@ -192,13 +197,7 @@ function App() {
     const moved = action === "close" || action === "reopen";
     remember(row.id);
     if (admin && moved) {
-      notify(
-        "Заявка № " +
-          row.id +
-          (action === "close"
-            ? " перемещена в закрытые"
-            : " возвращена во входящие"),
-      );
+      notify({ id: row.id, status: row.status });
       go(true, folder, "", row.profile);
     } else {
       go(admin, folder, row.id, row.profile);
@@ -517,7 +516,10 @@ function App() {
       </div>
       {toast && (
         <div className="toast" role="status">
-          {toast}
+          Заявка № {toast.id}{" "}
+          {toast.status === "closed"
+            ? "перемещена в закрытые"
+            : "возвращена во входящие"}
         </div>
       )}
       {modal === "menu" && (
@@ -590,6 +592,12 @@ function App() {
               <h3>Создана</h3>
               {new Date(t.messages[0].at).toLocaleString("ru-RU")}
             </div>
+            {t.request_id && (
+              <div>
+                <h3>Идентификатор анализа</h3>
+                <code style={{ overflowWrap: "anywhere" }}>{t.request_id}</code>
+              </div>
+            )}
             {full && (
               <>
                 <div>
@@ -650,9 +658,13 @@ function App() {
             отдельной папке.
           </p>
           <p>
-            {data?.engine === "qwen"
-              ? "Локальная Qwen3 отвечает в пределах проверенных формулировок."
-              : "Работает поиск по справке без языковой модели."}{" "}
+            {data?.engine === "gateway"
+              ? "Помощник использует языковую модель и статьи, доступные выбранному профилю."
+              : data?.engine === "fallback"
+                ? "Подключение к модели не настроено. Обращения получает администратор."
+                : data?.engine === "qwen"
+                  ? "Локальная Qwen3 отвечает в пределах проверенных формулировок."
+                  : "Работает поиск по справке без языковой модели."}{" "}
             Начальные примеры вымышлены.
           </p>
           <p>

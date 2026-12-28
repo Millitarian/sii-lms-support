@@ -15,6 +15,8 @@ COPY backend/requirements.txt backend/
 RUN python -m pip install --no-cache-dir -r backend/requirements.txt
 RUN mkdir /state && chown 10001:10001 /state
 COPY backend/*.py backend/
+COPY prompts/lab3.txt prompts/
+COPY database/002_mvp.sql database/
 COPY data/guide.json data/
 COPY docs/quality/golden-dataset/support.json docs/quality/golden-dataset/
 COPY --from=ui /ui/dist frontend/dist/
