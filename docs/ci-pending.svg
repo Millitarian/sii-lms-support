@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CI: ожидает PR" width="128" height="22">
-<rect width="128" height="22" rx="4" fill="#626982"/>
-<path d="M4 0h27v22H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4" fill="#283651"/>
-<g fill="white" text-anchor="middle" font-family="Verdana,sans-serif" font-size="12"><text x="15" y="15">CI</text><text x="79" y="15">ожидает PR</text></g>
-</svg>

@@ -1,6 +1,6 @@
 # Первая линия · поддержка LMS
 
-[![CI ожидает первого PR на хостинге](docs/ci-pending.svg)](.github/workflows/ci.yml) · [ЛР1 по четырём ролям](docs/lab1.md) · [Бриф](docs/brief.md) · [Эксперимент](docs/experiments/lab1.md)
+[![CI ЛР1](https://github.com/Millitarian/sii-lms-support/actions/workflows/ci.yml/badge.svg?branch=lab1-all-initiation)](https://github.com/Millitarian/sii-lms-support/actions/workflows/ci.yml) · [ЛР1 по четырём ролям](docs/lab1.md) · [Бриф](docs/brief.md) · [Эксперимент](docs/experiments/lab1.md)
 
 Проект [БЗ17 «Разбор обращений в поддержку»](https://sii.sergeivolchkov.ru/projects/ai-support-triage) по дисциплине «Системы искусственного интеллекта». Команда **«поддержка lms»**. Один автор — Dima Charkin (имя в Git). В Disputa выбрана роль «Модель». Продукт, Модель, Качество и Выкатка выполняются одним автором с применением ИИ для подготовки кода, документов и синтетических примеров.
 
@@ -8,7 +8,14 @@
 
 ## Запуск стенда
 
-Требуется Docker с Compose v2 и доступом к реестрам образов и пакетов при первой сборке. Из корня рабочей ветки запустите одну команду.
+Требуется Docker с Compose v2 и доступом к реестрам образов и пакетов при первой сборке. Чтобы проверить именно ЛР1 до слияния в основную ветку, получите рабочую ветку проекта.
+
+```sh
+git clone --branch lab1-all-initiation https://github.com/Millitarian/sii-lms-support.git
+cd sii-lms-support
+```
+
+Для запуска из корня проекта выполните одну команду.
 
 ```sh
 docker compose -f compose.dev.yml up --build -d --wait
@@ -18,7 +25,7 @@ docker compose -f compose.dev.yml up --build -d --wait
 
 Выберите 01, раскройте инструкцию, нажмите «Помогло», затем «Открыть заново». Сравните с 06 и срочными случаями 03 и 10. Десять примеров синтетические. На стенде представлены эталонные решения и временное состояние интерфейса. Запись заявок, интеграция с LMS и вызов модели на сайте пока отсутствуют. Исследовательский код запускается [отдельно](docs/experiments/lab1.md).
 
-**Публичный стенд ещё не опубликован.** [Порядок развёртывания и результаты локальных проверок](docs/deploy.md). Значок CI показывает ожидание первого удалённого запуска.
+**Публичный стенд ещё не опубликован.** [Порядок развёртывания и результаты локальных проверок](docs/deploy.md). [Проверки GitHub Actions](https://github.com/Millitarian/sii-lms-support/actions).
 
 ## Проверки
 
