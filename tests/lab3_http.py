@@ -74,7 +74,7 @@ def main():
     assert proposal["request_id"] == uid and proposal["suggested_route"] == "answer"
     page = api("/traces?request_id=" + uid)
     assert uid in page and "Что такое ТФ" in page and "functions" in page
-    assert "Bearer " not in page
+    assert "prompt_version" in page and "Bearer " not in page
     print("PASS /api/v1/tickets, /internal/v1/triage, /traces", uid)
 
 

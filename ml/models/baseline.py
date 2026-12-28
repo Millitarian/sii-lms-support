@@ -22,7 +22,13 @@ class Transient(Exception):
 
 
 PROMPT = (ROOT / "prompts/lab3.txt").read_text("utf8").strip()
-VERSION = hashlib.sha256(PROMPT.encode()).hexdigest()[:12]
+# In portable mode the instruction and option builder live in portable.py.
+_template = (
+    Path(__file__).with_name("portable.py").read_text("utf8")
+    if os.getenv("SUPPORT_MODEL") == "portable"
+    else PROMPT
+)
+VERSION = hashlib.sha256(_template.encode()).hexdigest()[:12]
 FACTS = {
     "previous_locked": "В траектории задан порядок прохождения. В предыдущем курсе выполнено 17 из 18 обязательных шагов.",
     "practice_received": "Работа получена, оценка ещё не опубликована.",

@@ -67,7 +67,7 @@ class SQLiteExporter(SpanExporter):
                             a.get("outcome", "error"),
                             a.get("input", 0),
                             a.get("output", 0),
-                            a["prompt"],
+                            f"prompt_version = {a['version']}\n{a['prompt']}",
                             a.get("completion", ""),
                         ),
                     )

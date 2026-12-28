@@ -95,7 +95,14 @@ class GuardChecks(unittest.TestCase):
     @patch.dict("os.environ", {"SUPPORT_MODEL": "gateway"})
     @patch("ml.models.baseline.gateway", side_effect=TimeoutError())
     def test_timeout(self, mock):
-        result = analyze(self.sender, self.question, False, "test")
+        from ml.tracing.spans import dashboard
+
+        uid = str(uuid.uuid4())
+        result = analyze(self.sender, self.question, False, uid)
+        trace = dashboard(uid)
+        self.assertIn("попытка 1", trace)
+        self.assertIn("попытка 2", trace)
+        self.assertIn("prompt_version", trace)
         self.assertEqual(mock.call_count, 2)
         self.assertEqual(
             ("admin", "unavailable", []),
