@@ -2,6 +2,8 @@
 !backend/requirements.txt
 !backend/app.py
 !backend/search.py
+!backend/desk.py
+!backend/assistant.py
 !data/guide.json
 !docs/quality/golden-dataset/support.json
 !frontend/package*.json

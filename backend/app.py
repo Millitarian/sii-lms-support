@@ -1,16 +1,21 @@
-"""Read-only synthetic demonstration. No personal data or production sessions."""
+"""Interactive synthetic demonstration. No production sessions."""
 
+import os
 from html import escape
+from typing import Annotated, Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
 
+from backend.assistant import USE_MODEL
+from backend.desk import PROFILES, Conflict, Desk
 from backend.search import CASES, GUIDE, ROOT, allowed, read
 
 TICKETS = {case["id"]: case for case in read(CASES)}
 ARTICLES = {a["id"]: a for a in read(GUIDE)}
-app = FastAPI(title="lms support · учебный стенд", version="0.2.0")
+app = FastAPI(title="lms support · учебный стенд", version="0.3.0")
 
 
 @app.get("/health")
@@ -83,6 +88,70 @@ def source(case_id: str, article_id: str):
     <title>{title} · lms support</title><link rel="stylesheet" href="/main.css">
     <main class="source" id="section"><small>Окели знания · Учебная справка · Версия {article["version"]}</small>
     <h1>{title}</h1><p>{text}</p><a href="/#ticket-{case_id}">К обращению № {case_id}</a></main></html>"""
+
+
+desk = Desk(os.getenv("DESK_DB", ":memory:"))
+Space = Annotated[str, Header(alias="X-Demo-Desk", pattern=r"^[a-f0-9]{32}$")]
+
+
+class Command(BaseModel):
+    viewer: str
+    action: Literal["create", "send", "close", "confirm", "reopen", "escalate"]
+    key: str = ""
+    revision: int = 0
+    text: str = Field(default="", max_length=2000)
+    suggestion: bool = False
+
+
+def present(row, viewer):
+    data = {k: v for k, v in row.items() if k != "grants"}
+    if viewer == "admin" and row["id"] in TICKETS:
+        data["context"] = TICKETS[row["id"]]["context"]
+    data["messages"] = [
+        {
+            **m,
+            "links": [
+                {
+                    "title": ARTICLES[k]["title"],
+                    "version": ARTICLES[k]["version"],
+                    "text": ARTICLES[k]["text"],
+                }
+                for k in m.get("sources", [])
+                if allowed(ARTICLES[k], row["role"], row["grants"])
+            ],
+        }
+        for m in row["messages"]
+    ]
+    return data
+
+
+@app.get("/api/desk")
+def inbox(space: Space, viewer: str):
+    try:
+        rows = desk.list(space, viewer)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return {
+        "profiles": {
+            key: {"name": value[0], "role": value[1]} for key, value in PROFILES.items()
+        },
+        "engine": "qwen" if USE_MODEL else "guide",
+        "tickets": [present(r, viewer) for r in rows],
+    }
+
+
+@app.post("/api/desk")
+def execute(space: Space, command: Command):
+    try:
+        return present(desk.apply(space, **command.model_dump()), command.viewer)
+    except Conflict as exc:
+        raise HTTPException(
+            409, "Заявка изменилась. Проверьте последние сообщения."
+        ) from exc
+    except KeyError as exc:
+        raise HTTPException(404, "Заявка не найдена") from exc
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
 
 
 app.mount("/", StaticFiles(directory=ROOT / "frontend/dist", html=True), name="web")
