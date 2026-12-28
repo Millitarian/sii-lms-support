@@ -1,8 +1,10 @@
 # lms support
 
-[![CI ЛР1](https://github.com/Millitarian/sii-lms-support/actions/workflows/ci.yml/badge.svg?branch=lab1-all-initiation)](https://github.com/Millitarian/sii-lms-support/actions/workflows/ci.yml) · [ЛР1 по четырём ролям](docs/lab1.md) · [Бриф](docs/brief.md) · [Эксперимент](docs/experiments/support.md) · [Архитектура](docs/architecture.md)
+**[ЛР2 · 15 критериев и защита](docs/lab2.md)** · [Архитектура](docs/architecture/README.md) · [Сравнение моделей](docs/experiments/lab2.md) · [Прототип](frontend/prototype/README.md) · [Протокол](docs/checks/lab2.md)
 
-**[Открыть стенд](https://sii-lms-support.onrender.com/)** · [Чат заявителя](https://sii-lms-support.onrender.com/#chat) · [Инбокс администратора](https://sii-lms-support.onrender.com/#inbox) · [Готовность](https://sii-lms-support.onrender.com/health) · [Лабораторные и PR](docs/labs.md)
+[ЛР1 · зафиксированная версия](https://github.com/Millitarian/sii-lms-support/tree/lab1-v1) · [PR №1](https://github.com/Millitarian/sii-lms-support/pull/1) · [Сценарии ЛР2](docs/use-cases/README.md)
+
+**[Открыть общий стенд ЛР1](https://sii-lms-support.onrender.com/)** · [Чат заявителя](https://sii-lms-support.onrender.com/#chat) · [Инбокс администратора](https://sii-lms-support.onrender.com/#inbox) · [Готовность](https://sii-lms-support.onrender.com/health) · [Лабораторные и PR](docs/labs.md)
 
 Откройте обе вкладки в одном браузере. В новом обращении спросите «Что такое ТФ?», раскройте источник и позовите администратора. Ответьте во входящих и закройте заявку. Для проверки истории откройте [закрытые обращения](https://sii-lms-support.onrender.com/#closed).
 
@@ -18,10 +20,10 @@
 
 ## Локальный запуск
 
-Требуется Docker с Compose v2 и доступом к реестрам образов и пакетов при первой сборке. Чтобы проверить именно ЛР1 до слияния в основную ветку, получите рабочую ветку проекта.
+Требуется Docker с Compose v2 и доступом к реестрам образов и пакетов при первой сборке. Для ЛР2 получите ветку проектирования. Для воспроизведения первой лабораторной используйте тег `lab1-v1`.
 
 ```sh
-git clone --branch lab1-all-initiation https://github.com/Millitarian/sii-lms-support.git
+git clone --branch lab2-all-design https://github.com/Millitarian/sii-lms-support.git
 cd sii-lms-support
 ```
 
@@ -30,6 +32,8 @@ cd sii-lms-support
 ```sh
 docker compose -f compose.dev.yml up --build -d --wait
 ```
+
+В ЛР2 запускаются пять сервисов. UI и учебный API продолжают работать через SQLite. PostgreSQL, адаптер фактов, анализатор и заглушка вывода образуют заготовку следующего этапа. В интерфейсе администратора добавлена сводка. Для повторения испытаний на порту 8082 см. [проверки](docs/checks/lab2.md).
 
 Откройте **[локальный стенд](http://127.0.0.1:8080/)** и [проверку готовности](http://127.0.0.1:8080/health). Если порт занят, задайте другой `DEMO_PORT` в локальном `.env` по [.env.example](.env.example). Для остановки выполните `docker compose -f compose.dev.yml down`.
 
@@ -85,6 +89,6 @@ python tests/smoke.py
 
 Для каждой лабораторной используем один pull request в собственном репозитории GitHub. Все четыре направления представлены в коммитах и [описании PR](.github/pull_request_template.md). В карточке Disputa один участник отвечает за все роли.
 
-Для [ЛР1](https://sii.sergeivolchkov.ru/labs/lab1.md) рабочая ветка `lab1-all-initiation` направлена в `main`. Заголовок — `Lab1: All roles — Initiation Deliverables`. Обозначение `all` выбрано для индивидуального формата. В поле «Ссылка на PR» передаём URL страницы обсуждения. Замечания исправляем новыми коммитами в ту же ветку. Оставляем PR открытым на время проверки.
+Ветка `lab2-all-design` основана на `lab1-v1`, PR направляется в `lab1-all-initiation`, чтобы отдельно показать изменения ЛР2. Для [ЛР1](https://sii.sergeivolchkov.ru/labs/lab1.md) рабочая ветка `lab1-all-initiation` направлена в `main`. Заголовок — `Lab1: All roles — Initiation Deliverables`. Обозначение `all` выбрано для индивидуального формата. В поле «Ссылка на PR» передаём URL страницы обсуждения. Замечания исправляем новыми коммитами в ту же ветку. Оставляем PR открытым на время проверки.
 
 В Git не включаются токены, пользовательские записи, окружения, файлы весов и локальные настройки.
