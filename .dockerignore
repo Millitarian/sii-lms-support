@@ -1,0 +1,9 @@
+**
+!backend/requirements.txt
+!backend/app.py
+!data/articles.json
+!docs/quality/golden-dataset/lab1.json
+!frontend/package*.json
+!frontend/index.html
+!frontend/tsconfig.json
+!frontend/src/**
