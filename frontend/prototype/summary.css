@@ -1,0 +1,47 @@
+.caseSummary {
+  margin: 0 24px 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--selected);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  max-height: 28%;
+  overflow: auto;
+  flex-shrink: 0;
+}
+.caseSummary summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 750;
+  color: var(--teal);
+}
+.caseSummary summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 16px;
+}
+.caseSummary[open] summary::after {
+  content: "−";
+}
+.caseSummary summary span {
+  color: var(--muted);
+  font-weight: 500;
+}
+.caseSummary div {
+  margin-top: 6px;
+}
+.caseSummary b {
+  margin-right: 5px;
+}
+@media (max-width: 700px) {
+  .caseSummary {
+    margin: 0 12px 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .caseSummary summary span {
+    display: none;
+  }
+}

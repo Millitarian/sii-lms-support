@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "lint": "tsc --noEmit",
-    "format": "prettier --check src index.html",
+    "format": "prettier --check src prototype/*.tsx prototype/*.css index.html",
     "build": "esbuild src/main.tsx --bundle --minify --outdir=dist --loader:.woff2=file --asset-names=[name] && node -e \"require('node:fs').copyFileSync('index.html','dist/index.html')\""
   },
   "dependencies": {

@@ -1,0 +1,13 @@
+@startuml
+!include <C4/C4_Context>
+title lms support · Контекст
+Person(sender, "Заявитель", "Студент, преподаватель, редактор курса")
+Person(staff, "Администратор", "Отвечает за поддержку")
+System(support, "lms support", "Чат, справка, передача диалога и история")
+System_Ext(lms, "Окели знания", "Факты и права на объект. В учебной версии — синтетические записи")
+System_Ext(inference, "Сервер модели", "Разбор ограниченного контекста")
+Rel(sender, support, "Вопрос, уточнение, подтверждение и возврат", "HTTPS")
+Rel(staff, support, "Разбор обращений, ответ и закрытие", "HTTPS")
+Rel(support, lms, "Получает разрешённые факты", "API")
+Rel(support, inference, "Запрашивает рекомендацию", "HTTP внутри сети")
+@enduml

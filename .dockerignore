@@ -4,6 +4,7 @@
 !backend/search.py
 !backend/desk.py
 !backend/demo_limits.py
+!backend/design.py
 !backend/assistant.py
 !data/guide.json
 !docs/quality/golden-dataset/support.json
@@ -11,3 +12,5 @@
 !frontend/index.html
 !frontend/tsconfig.json
 !frontend/src/**
+!frontend/prototype/*.tsx
+!frontend/prototype/*.css
