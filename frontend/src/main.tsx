@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  ArrowLeftRight,
   ChevronDown,
   CircleCheck,
   CircleHelp,
@@ -20,7 +19,7 @@ import {
 } from "lucide-react";
 import "@fontsource-variable/manrope";
 import "./style.css";
-import { Comparison, Modal } from "./comparison";
+import { Modal } from "./modal";
 import { Thread, Avatar, clock, Flag } from "./thread";
 import {
   roles,
@@ -254,16 +253,6 @@ function App() {
   );
   const tools = (
     <div className="sideEnd">
-      {admin && (
-        <button
-          title="Сравнить права"
-          aria-label="Сравнить права"
-          onClick={() => open("compare")}
-        >
-          <ArrowLeftRight />
-          <span>Сравнить права</span>
-        </button>
-      )}
       <button
         title="О стенде"
         aria-label="О стенде"
@@ -537,15 +526,6 @@ function App() {
           {tools}
         </Modal>
       )}
-      {modal === "compare" && (
-        <Modal
-          title="Одинаковый вопрос, разные условия"
-          variant="wide"
-          close={() => open("")}
-        >
-          <Comparison />
-        </Modal>
-      )}
       {modal === "filters" && (
         <Modal title="Фильтры" close={() => open("")}>
           <div className="fields">
@@ -673,8 +653,7 @@ function App() {
             {data?.engine === "qwen"
               ? "Локальная Qwen3 отвечает в пределах проверенных формулировок."
               : "Работает поиск по справке без языковой модели."}{" "}
-            Начальные примеры вымышлены. Сравнение прав показывает исходные
-            учебные ситуации.
+            Начальные примеры вымышлены.
           </p>
           <p>
             Это общий стенд для вкладок одного браузера. Все профили учебные.
