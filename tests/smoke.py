@@ -20,34 +20,35 @@ class DemoTests(unittest.TestCase):
 
     def test_examples(self):
         self.assertEqual(
-            json.loads(get("/health")), {"status": "ok", "mode": "demo", "cases": 10}
+            json.loads(get("/health")), {"status": "ok", "mode": "demo", "cases": 18}
         )
         items = json.loads(get("/api/examples"))
-        self.assertEqual(len(items), 10)
-        for item, expected in zip(
-            items,
-            [
-                "answer",
-                "answer",
-                "urgent",
-                "human",
-                "clarify",
-                "human",
-                "answer",
-                "human",
-                "human",
-                "urgent",
-            ],
-            strict=True,
+        self.assertEqual(len(items), 18)
+        for item in items:
+            case_id = item["id"]
+            self.assertNotIn("expected", item)
+            data = json.loads(get("/api/examples/" + case_id))
+            self.assertIn(data["route"], ("answer", "admin", "clarify"))
+            self.assertEqual(
+                data["priority"], "high" if case_id in {"03", "10"} else "normal"
+            )
+            self.assertEqual(bool(data["article"]), data["route"] == "answer")
+            if data["citation"]:
+                url = data["citation"]["href"].split("#")[0]
+                self.assertIn(data["article"], get(url).decode("utf8"))
+            if case_id in {"03", "04", "06", "08", "09", "10", "16", "17"}:
+                self.assertEqual(data["route"], "admin")
+
+    def test_reference_permissions(self):
+        for path in (
+            "/api/examples/16/sources/draft?role=editor",
+            "/api/examples/17/sources/group?assigned_group=true",
+            "/api/examples/06/sources/order",
+            "/api/examples/04/sources/about",
         ):
-            with self.subTest(id=item["id"]):
-                self.assertNotIn("expected", item)
-                data = json.loads(get("/api/examples/" + item["id"]))
-                self.assertEqual(data["route"], expected)
-                self.assertEqual(
-                    data["priority"], "high" if expected == "urgent" else "normal"
-                )
-                self.assertEqual(bool(data["article"]), expected == "answer")
+            with self.assertRaises(HTTPError) as error:
+                get(path)
+            self.assertEqual(error.exception.code, 404)
 
     def test_unknown(self):
         for path in ("/api/examples/99", "/.env", "/docs/experiments/results.json"):

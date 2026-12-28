@@ -13,9 +13,9 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY backend/requirements.txt backend/
 RUN python -m pip install --no-cache-dir -r backend/requirements.txt
-COPY backend/app.py backend/
-COPY data/articles.json data/
-COPY docs/quality/golden-dataset/lab1.json docs/quality/golden-dataset/
+COPY backend/app.py backend/search.py backend/
+COPY data/guide.json data/
+COPY docs/quality/golden-dataset/support.json docs/quality/golden-dataset/
 COPY --from=ui /ui/dist frontend/dist/
 USER 10001
 EXPOSE 8080

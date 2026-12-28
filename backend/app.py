@@ -1,43 +1,88 @@
-"""Read-only demo. IDs refer only to synthetic cases."""
+"""Read-only synthetic demonstration. No personal data or production sessions."""
 
-import json
-from pathlib import Path
+from html import escape
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
-ROOT = Path(__file__).resolve().parents[1]
-CASES = json.loads(
-    (ROOT / "docs/quality/golden-dataset/lab1.json").read_text(encoding="utf-8")
-)
-ARTICLES = json.loads((ROOT / "data/articles.json").read_text(encoding="utf-8"))
-app = FastAPI(title="Первая линия · учебный стенд", version="0.1.0")
+from backend.search import CASES, GUIDE, ROOT, allowed, read
+
+TICKETS = {case["id"]: case for case in read(CASES)}
+ARTICLES = {a["id"]: a for a in read(GUIDE)}
+app = FastAPI(title="lms support · учебный стенд", version="0.2.0")
 
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "mode": "demo", "cases": len(CASES)}
+    return {"status": "ok", "mode": "demo", "cases": len(TICKETS)}
+
+
+def summary(case):
+    return {
+        **{k: case[k] for k in ("id", "role", "title", "message")},
+        **{k: case["expected"][k] for k in ("category", "priority", "route")},
+    }
+
+
+def lookup(case_id):
+    if case_id not in TICKETS:
+        raise HTTPException(404, "Пример не найден")
+    return TICKETS[case_id]
+
+
+def reference(case):
+    expected = case["expected"]
+    article = ARTICLES.get(expected["source"])
+    if (
+        expected["route"] == "answer"
+        and article
+        and allowed(article, case["role"], case["grants"])
+    ):
+        return article
+    return None
 
 
 @app.get("/api/examples")
 def examples():
-    return [{key: case[key] for key in ("id", "message", "context")} for case in CASES]
+    return [summary(c) for c in TICKETS.values()]
 
 
 @app.get("/api/examples/{case_id}")
 def preview(case_id: str):
-    """Show the designed response. No model or state changes on this endpoint."""
-    case = next((item for item in CASES if item["id"] == case_id), None)
-    if not case:
-        raise HTTPException(404, "Пример не найден")
-    expected = case["expected"]
+    """The trusted demo record supplies role and course-scoped grants."""
+    case = lookup(case_id)
+    article = reference(case)
+    if case["expected"]["route"] == "answer" and not article:
+        raise HTTPException(409, "Нужна проверка администратором")
     return {
+        **summary(case),
         "mode": "demo",
-        "route": expected["route"],
-        "priority": expected["priority"],
-        "reason": expected["check"],
-        "article": ARTICLES[case["article"]] if expected["route"] == "answer" else None,
+        "context": case["context"],
+        "reason": case["expected"]["check"],
+        "article": article["text"] if article else None,
+        "citation": {
+            "title": article["title"],
+            "version": article["version"],
+            "href": f"/api/examples/{case_id}/sources/{article['id']}#section",
+        }
+        if article
+        else None,
     }
+
+
+@app.get("/api/examples/{case_id}/sources/{article_id}", response_class=HTMLResponse)
+def source(case_id: str, article_id: str):
+    article = reference(lookup(case_id))
+    if not article or article["id"] != article_id:
+        raise HTTPException(404, "Фрагмент недоступен")
+    title = escape(article["title"])
+    text = escape(article["text"])
+    return f"""<!doctype html><html lang="ru"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{title} · lms support</title><link rel="stylesheet" href="/main.css">
+    <main class="source" id="section"><small>Окели знания · Учебная справка · Версия {article["version"]}</small>
+    <h1>{title}</h1><p>{text}</p><a href="/#ticket-{case_id}">К обращению № {case_id}</a></main></html>"""
 
 
 app.mount("/", StaticFiles(directory=ROOT / "frontend/dist", html=True), name="web")

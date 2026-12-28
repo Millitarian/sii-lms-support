@@ -1,8 +1,9 @@
 **
 !backend/requirements.txt
 !backend/app.py
-!data/articles.json
-!docs/quality/golden-dataset/lab1.json
+!backend/search.py
+!data/guide.json
+!docs/quality/golden-dataset/support.json
 !frontend/package*.json
 !frontend/index.html
 !frontend/tsconfig.json
