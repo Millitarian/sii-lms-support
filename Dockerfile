@@ -38,6 +38,7 @@ COPY database/002_mvp.sql database/
 COPY data/guide.json data/
 COPY docs/quality/golden-dataset/support.json docs/quality/golden-dataset/
 COPY --from=ui /ui/dist frontend/dist/
+ENV OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_WAIT_POLICY=PASSIVE
 USER 10001
 EXPOSE 8080
 CMD ["python", "-m", "backend.entrypoint"]

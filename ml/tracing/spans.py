@@ -22,8 +22,8 @@ SCHEMA = """CREATE TABLE IF NOT EXISTS calls(
 
 
 def connection():
-    path = os.getenv(
-        "TRACE_DB", str(Path(tempfile.gettempdir()) / "sii-traces.sqlite3")
+    path = os.getenv("TRACE_DB") or str(
+        Path(tempfile.gettempdir()) / "sii-traces.sqlite3"
     )
     db = sqlite3.connect(path, timeout=3)
     db.row_factory = sqlite3.Row

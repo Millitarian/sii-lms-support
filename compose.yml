@@ -15,6 +15,7 @@ services:
       - socket:/var/run/postgresql:ro
       - traces:/state
     read_only: true
+    tmpfs: [/tmp]
     security_opt: ["no-new-privileges:true"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/health',timeout=2).read()"]
