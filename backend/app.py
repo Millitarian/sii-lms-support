@@ -17,7 +17,7 @@ from backend.search import CASES, GUIDE, ROOT, allowed, read
 
 TICKETS = {case["id"]: case for case in read(CASES)}
 ARTICLES = {a["id"]: a for a in read(GUIDE)}
-app = FastAPI(title="lms support · учебный стенд", version="0.3.0")
+app = FastAPI(title="lms support · учебный стенд", version="0.4.0")
 public_demo = os.getenv("PUBLIC_DEMO") == "1"
 dsn = os.getenv("SUPPORT_DB")
 

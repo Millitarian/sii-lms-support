@@ -10,7 +10,7 @@ from backend.assistant import GUIDE_BY_ID
 from backend.desk import PROFILES, Conflict, ticket, update
 from backend.guards.access import visible_sources
 from backend.guards.state import current, refresh
-from backend.limits.daily import reserve, settle
+from backend.limits.daily import event, reserve, settle
 from backend.search import ROOT
 
 
@@ -115,15 +115,17 @@ def finish(db, request_id, answer):
         "SELECT * FROM tickets WHERE id=%s FOR UPDATE", (number,)
     ).fetchone()
     stale = row["revision"] != job["revision"] or row["status"] != "open"
-    if not visible_sources(
-        answer["sources"], PROFILES[row["profile"]][1], current(db, row)
-    ):
+    grants = current(db, row)
+    if row["target"] and not grants:
+        event(db, request_id, "guard", "scope_denied")
+    if not visible_sources(answer["sources"], PROFILES[row["profile"]][1], grants):
+        event(db, request_id, "guard", "source_revoked")
         answer = {
             **answer,
             **{
                 k: v
                 for k, v in triage.unavailable("access").items()
-                if k not in ("elapsed_ms", "input_tokens", "output_tokens")
+                if k not in ("elapsed_ms", "input_tokens", "output_tokens", "attempts")
             },
         }
     applied = "discarded" if stale else answer["route"]

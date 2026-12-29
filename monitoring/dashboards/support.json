@@ -254,7 +254,7 @@
           "refId": "A",
           "rawQuery": true,
           "format": "table",
-          "rawSql": "SELECT at AS \"Время\",request_id::text,component AS \"Этап\",state AS \"Событие\" FROM triage_log WHERE component in ('service','quota') AND $__timeFilter(at) AND (${req:sqlstring} = '' OR request_id::text=${req:sqlstring}) ORDER BY id DESC LIMIT 100"
+          "rawSql": "SELECT at AS \"Время\",request_id::text,component AS \"Этап\",state AS \"Событие\" FROM triage_log WHERE component in ('service','quota','guard') AND $__timeFilter(at) AND (${req:sqlstring} = '' OR request_id::text=${req:sqlstring}) ORDER BY id DESC LIMIT 100"
         }
       ],
       "gridPos": {
@@ -311,7 +311,7 @@
           "refId": "A",
           "rawQuery": true,
           "format": "table",
-          "rawSql": "SELECT at AS \"Время\",request_id::text,component AS \"Вызов\",state AS \"Результат\",duration_ms AS \"мс\",tokens AS \"Токены\" FROM triage_log WHERE component NOT IN ('service','quota') AND $__timeFilter(at) AND (${req:sqlstring} = '' OR request_id::text=${req:sqlstring}) ORDER BY id DESC LIMIT 100"
+          "rawSql": "SELECT at AS \"Время\",request_id::text,component AS \"Вызов\",state AS \"Результат\",duration_ms AS \"мс\",tokens AS \"Токены\" FROM triage_log WHERE component NOT IN ('service','quota','guard') AND $__timeFilter(at) AND (${req:sqlstring} = '' OR request_id::text=${req:sqlstring}) ORDER BY id DESC LIMIT 100"
         }
       ],
       "gridPos": {

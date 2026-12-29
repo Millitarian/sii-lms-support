@@ -93,6 +93,12 @@ class Integration(unittest.TestCase):
         self.assertEqual(other["route"], "admin")
         self.assertFalse(other["messages"][-1]["sources"])
         with self.db.connect() as db:
+            logged = db.execute(
+                "SELECT state FROM triage_log WHERE component='guard' AND request_id=%s",
+                (other["request_id"],),
+            ).fetchone()
+            self.assertEqual(logged["state"], "scope_denied")
+        with self.db.connect() as db:
             db.execute(
                 "INSERT INTO scope_revocations VALUES (%s,'ivan','assigned_group')",
                 (self.space,),
@@ -181,7 +187,12 @@ class Integration(unittest.TestCase):
         with (
             patch.dict(
                 os.environ,
-                {"SUPPORT_MODEL": "gateway", "SUPPORT_TOOL": "0", "SUPPORT_CACHE": "0"},
+                {
+                    "SUPPORT_MODEL": "gateway",
+                    "SUPPORT_TOOL": "0",
+                    "SUPPORT_CACHE": "0",
+                    "DAILY_TOKENS": "150000",
+                },
             ),
             patch.object(baseline, "gateway", side_effect=TimeoutError()) as api,
         ):

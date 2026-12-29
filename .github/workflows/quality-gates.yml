@@ -10,15 +10,6 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Negative control only in the first release commit
-        run: |
-          python - <<'PY'
-          import json, pathlib
-          measured = json.loads(pathlib.Path("docs/experiments/lab4/portable-release.json").read_text())
-          next(r for r in measured["rows"] if r["id"]=="03")["priority"]="normal"
-          pathlib.Path("/tmp/negative.json").write_text(json.dumps(measured))
-          PY
-          python tests/evals/quality_gate.py /tmp/negative.json
       - run: docker build -t lms-eval .
       - name: Run 69 questions with CPU inference and no network
         run: |
