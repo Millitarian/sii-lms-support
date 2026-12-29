@@ -1,0 +1,32 @@
+[
+  {
+    "request_id": "16900339-b70b-48cd-9669-44f8cc13b8b3",
+    "started": "2026-12-29 04:59:10",
+    "attempt": 1,
+    "model": "gateway.tool_choice",
+    "outcome": "ok",
+    "input_tokens": 415,
+    "output_tokens": 37,
+    "ms": 757
+  },
+  {
+    "request_id": "16900339-b70b-48cd-9669-44f8cc13b8b3",
+    "started": "2026-12-29 04:59:11",
+    "attempt": 1,
+    "model": "get_article",
+    "outcome": "ok",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "ms": 1
+  },
+  {
+    "request_id": "16900339-b70b-48cd-9669-44f8cc13b8b3",
+    "started": "2026-12-29 04:59:11",
+    "attempt": 1,
+    "model": "gateway",
+    "outcome": "ok",
+    "input_tokens": 422,
+    "output_tokens": 143,
+    "ms": 1552
+  }
+]
