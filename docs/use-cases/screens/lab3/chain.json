@@ -1,0 +1,23 @@
+{
+  "http": {
+    "id": "32",
+    "request_id": "745a8cbb-b28d-4152-a55f-d569591d1f59",
+    "category": "access",
+    "status": "open",
+    "route": "answer"
+  },
+  "db": [
+    {
+      "id": "32",
+      "request_id": "745a8cbb-b28d-4152-a55f-d569591d1f59",
+      "applied_route": "answer",
+      "prompt_version": "4f5f4004d9fa",
+      "model_version": "gateway",
+      "elapsed_ms": "1891",
+      "input_tokens": "632",
+      "output_tokens": "171",
+      "article_id": "order",
+      "version": "1"
+    }
+  ]
+}

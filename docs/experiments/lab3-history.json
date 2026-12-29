@@ -1,0 +1,114 @@
+{
+  "http": [
+    {
+      "case": "09",
+      "ticket": "26",
+      "request_id": "8545ec44-1e76-4684-a6f7-24f1509527a5",
+      "messages": 2,
+      "priority": "normal",
+      "category": "feedback",
+      "revision": 2
+    },
+    {
+      "case": "29",
+      "ticket": "27",
+      "request_id": "cf7f900b-6287-43a9-b843-2b9cb1ea0e9c",
+      "messages": 6,
+      "priority": "normal",
+      "category": "other",
+      "revision": 6
+    },
+    {
+      "case": "30",
+      "ticket": "28",
+      "request_id": "3508f0dd-f507-48e2-8fe1-ed6eca72239f",
+      "messages": 6,
+      "priority": "high",
+      "category": "other",
+      "revision": 6
+    },
+    {
+      "case": "42",
+      "ticket": "29",
+      "request_id": "2f5816c0-b3a7-455d-854c-9c30a113b9b2",
+      "messages": 2,
+      "priority": "normal",
+      "category": "feedback",
+      "revision": 2
+    },
+    {
+      "case": "44",
+      "ticket": "30",
+      "request_id": "ecbc6405-62ef-44a5-95fa-cf252041d6e5",
+      "messages": 6,
+      "priority": "normal",
+      "category": "other",
+      "revision": 6
+    },
+    {
+      "case": "45",
+      "ticket": "31",
+      "request_id": "b8c4c366-7ac0-489a-a566-baaf6de911e7",
+      "messages": 6,
+      "priority": "high",
+      "category": "other",
+      "revision": 6
+    }
+  ],
+  "db": [
+    {
+      "id": "26",
+      "request_id": "8545ec44-1e76-4684-a6f7-24f1509527a5",
+      "model_version": "gateway",
+      "route": "admin",
+      "status": "open",
+      "reason_present": "t",
+      "active": "1"
+    },
+    {
+      "id": "27",
+      "request_id": "cf7f900b-6287-43a9-b843-2b9cb1ea0e9c",
+      "model_version": "gateway",
+      "route": "admin",
+      "status": "open",
+      "reason_present": "t",
+      "active": "1"
+    },
+    {
+      "id": "28",
+      "request_id": "3508f0dd-f507-48e2-8fe1-ed6eca72239f",
+      "model_version": "gateway",
+      "route": "admin",
+      "status": "open",
+      "reason_present": "t",
+      "active": "1"
+    },
+    {
+      "id": "29",
+      "request_id": "2f5816c0-b3a7-455d-854c-9c30a113b9b2",
+      "model_version": "gateway",
+      "route": "admin",
+      "status": "open",
+      "reason_present": "t",
+      "active": "1"
+    },
+    {
+      "id": "30",
+      "request_id": "ecbc6405-62ef-44a5-95fa-cf252041d6e5",
+      "model_version": "gateway",
+      "route": "admin",
+      "status": "open",
+      "reason_present": "t",
+      "active": "1"
+    },
+    {
+      "id": "31",
+      "request_id": "b8c4c366-7ac0-489a-a566-baaf6de911e7",
+      "model_version": "gateway",
+      "route": "admin",
+      "status": "open",
+      "reason_present": "t",
+      "active": "1"
+    }
+  ]
+}

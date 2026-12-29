@@ -1,0 +1,109 @@
+{
+  "started": "2026-12-28T21:44:33.557397+03:00",
+  "ended": "2026-12-28T21:44:47.811599+03:00",
+  "base_with_local_changes": "d32ccd8bae5e72835163c5c8a1844789ed3a9275",
+  "browser": "147.0.7727.15",
+  "stand": "http://127.0.0.1:8083/",
+  "tickets": [
+    "10",
+    "11",
+    "12"
+  ],
+  "steps": [
+    {
+      "action": "create",
+      "http": 200,
+      "id": "10",
+      "status": "open",
+      "route": "answer",
+      "category": "competency",
+      "revision": 2
+    },
+    {
+      "action": "confirm",
+      "http": 200,
+      "id": "10",
+      "status": "closed",
+      "route": "answer",
+      "category": "competency",
+      "revision": 3
+    },
+    {
+      "action": "create",
+      "http": 200,
+      "id": "11",
+      "status": "open",
+      "route": "clarify",
+      "category": "other",
+      "revision": 2
+    },
+    {
+      "action": "send",
+      "http": 200,
+      "id": "11",
+      "status": "open",
+      "route": "admin",
+      "category": "other",
+      "revision": 4
+    },
+    {
+      "action": "create",
+      "http": 200,
+      "id": "12",
+      "status": "open",
+      "route": "admin",
+      "category": "account",
+      "revision": 2
+    },
+    {
+      "action": "send",
+      "http": 200,
+      "id": "12",
+      "status": "open",
+      "route": "admin",
+      "category": "account",
+      "revision": 3
+    },
+    {
+      "action": "close",
+      "http": 200,
+      "id": "12",
+      "status": "closed",
+      "route": "admin",
+      "category": "account",
+      "revision": 4
+    },
+    {
+      "action": "reopen",
+      "http": 200,
+      "id": "12",
+      "status": "open",
+      "route": "admin",
+      "category": "account",
+      "revision": 5
+    },
+    {
+      "action": "send",
+      "http": 200,
+      "id": "12",
+      "status": "open",
+      "route": "admin",
+      "category": "account",
+      "revision": 6
+    }
+  ],
+  "screens": [
+    "01-source",
+    "01-confirm",
+    "02-question",
+    "02-inbox",
+    "03-transfer",
+    "03-inbox",
+    "04-closed",
+    "04-inbox",
+    "04-settled",
+    "04-refresh"
+  ],
+  "http_or_page_errors": [],
+  "observations": []
+}

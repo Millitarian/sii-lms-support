@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Container>
+title lms support · Компоненты и целевые границы интеграции
+System_Boundary(support, "lms support") {
+ Container(ui, "Чат и инбокс", "React, TypeScript", "Клиент в браузере")
+ Container(tickets, "Сервис заявок", "Python, FastAPI", "Права, история, фильтр справки и проверка решения")
+ Container(repository, "Репозиторий заявок", "Python", "Транзакции внутри сервиса заявок", $tags="repo")
+ ContainerDb(store, "Хранилище поддержки", "PostgreSQL", "Заявки, события, опубликованные статьи и решения")
+ Container(triage, "Анализатор", "Python, FastAPI", "Анализ разрешённых данных и проверка формата")
+ Container(facts, "Адаптер LMS", "Python", "Синтетические факты в учебном режиме", $tags="acl")
+ Container(adapter, "Адаптер модели", "Python", "Контроль формата и таймаута внутри анализатора", $tags="acl")
+}
+System_Ext(lms, "Окели знания", "Только при будущей интеграции")
+System_Ext(llm, "Сервер модели", "Локальный вывод по ограниченному контексту")
+Rel(ui, tickets, "Читает и меняет заявки", "HTTPS JSON")
+Rel(tickets, repository, "Сохраняет заявку и события", "Вызов модуля")
+Rel(repository, store, "Владеет данными поддержки", "SQL")
+Rel(tickets, facts, "Проверяет доступ к объекту", "HTTP JSON")
+Rel(tickets, triage, "Передаёт факты и фрагменты", "POST /internal/v1/triage")
+Rel(facts, lms, "Читает разрешённые атрибуты при внедрении", "HTTPS via LMS API Gateway")
+Rel(triage, adapter, "Запрашивает разбор", "Вызов модуля")
+Rel(adapter, llm, "Получает структурированную рекомендацию", "HTTP via model gateway")
+@enduml

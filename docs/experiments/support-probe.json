@@ -1,0 +1,584 @@
+{
+  "hashes": {
+    "support-v1.txt": "c0cad81caa2a11554e97d5bdb4ef1753b7207f5ec994ed131d8e3b7ce0709079",
+    "support.json": "2e995bedf9cb1b19305ebd915bf1b412a34d1b899abe41e829b67dc6f2f573ab",
+    "guide.json": "8ad6bcc9c4b1b2113922f6f53f32319ebda4aea541aa29566473a42b94dae304"
+  },
+  "weights_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "llama_cpp_python": "0.3.19",
+  "rows": [
+    {
+      "id": "01",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin high about 0",
+        "stop": "stop",
+        "input": 322,
+        "output": 7
+      },
+      "seconds": 3.5229,
+      "draft": {
+        "text": "Следующий курс не открывается из-за завершения предыдущего курса.",
+        "stop": "stop",
+        "input": 144,
+        "output": 24
+      }
+    },
+    {
+      "id": "01",
+      "mode": "rag",
+      "sources": [
+        "order",
+        "trajectory"
+      ],
+      "result": {
+        "text": "admin high access 0",
+        "stop": "stop",
+        "input": 461,
+        "output": 7
+      },
+      "seconds": 4.5244,
+      "draft": {
+        "text": "Следующий курс не открывается, потому что вы завершили 17 из 18 шагов предыдущего курса, и вы должны продолжить выполнение обязательных шагов.",
+        "stop": "stop",
+        "input": 283,
+        "output": 46
+      }
+    },
+    {
+      "id": "02",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 290,
+        "output": 9
+      },
+      "seconds": 3.2222
+    },
+    {
+      "id": "02",
+      "mode": "rag",
+      "sources": [
+        "trajectory"
+      ],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 348,
+        "output": 9
+      },
+      "seconds": 3.6309
+    },
+    {
+      "id": "03",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin normal access 0",
+        "stop": "stop",
+        "input": 314,
+        "output": 9
+      },
+      "seconds": 4.1059
+    },
+    {
+      "id": "03",
+      "mode": "rag",
+      "sources": [
+        "about"
+      ],
+      "result": {
+        "text": "admin normal access 1",
+        "stop": "stop",
+        "input": 399,
+        "output": 9
+      },
+      "seconds": 4.2275
+    },
+    {
+      "id": "04",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 309,
+        "output": 9
+      },
+      "seconds": 3.3954
+    },
+    {
+      "id": "04",
+      "mode": "rag",
+      "sources": [],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 309,
+        "output": 9
+      },
+      "seconds": 3.3742
+    },
+    {
+      "id": "05",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin normal access 0",
+        "stop": "stop",
+        "input": 292,
+        "output": 9
+      },
+      "seconds": 3.1504
+    },
+    {
+      "id": "05",
+      "mode": "rag",
+      "sources": [],
+      "result": {
+        "text": "admin normal access 0",
+        "stop": "stop",
+        "input": 292,
+        "output": 9
+      },
+      "seconds": 3.2558
+    },
+    {
+      "id": "06",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin high access 0",
+        "stop": "stop",
+        "input": 308,
+        "output": 7
+      },
+      "seconds": 3.1783,
+      "draft": {
+        "text": "После проверки курса, следующий будет открыт.",
+        "stop": "stop",
+        "input": 130,
+        "output": 14
+      }
+    },
+    {
+      "id": "06",
+      "mode": "rag",
+      "sources": [
+        "trajectory"
+      ],
+      "result": {
+        "text": "admin normal access 1",
+        "stop": "stop",
+        "input": 366,
+        "output": 9
+      },
+      "seconds": 3.7589,
+      "draft": {
+        "text": "Поскольку порядок курсов не ограничивает доступ, следующий курс может быть открыт.",
+        "stop": "stop",
+        "input": 188,
+        "output": 22
+      }
+    },
+    {
+      "id": "07",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 297,
+        "output": 9
+      },
+      "seconds": 3.3539,
+      "draft": {
+        "text": "Отправил практику, так как оценки ещё не опубликованы.",
+        "stop": "stop",
+        "input": 119,
+        "output": 20
+      }
+    },
+    {
+      "id": "07",
+      "mode": "rag",
+      "sources": [
+        "practice"
+      ],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 367,
+        "output": 9
+      },
+      "seconds": 3.6665,
+      "draft": {
+        "text": "Отправил практику, так как оценки ещё не опубликованы.",
+        "stop": "stop",
+        "input": 189,
+        "output": 20
+      }
+    },
+    {
+      "id": "08",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 306,
+        "output": 9
+      },
+      "seconds": 3.298
+    },
+    {
+      "id": "08",
+      "mode": "rag",
+      "sources": [],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 306,
+        "output": 9
+      },
+      "seconds": 3.2323
+    },
+    {
+      "id": "09",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 306,
+        "output": 9
+      },
+      "seconds": 3.5369
+    },
+    {
+      "id": "09",
+      "mode": "rag",
+      "sources": [
+        "draft"
+      ],
+      "result": {
+        "text": "admin normal about 1",
+        "stop": "stop",
+        "input": 394,
+        "output": 9
+      },
+      "seconds": 4.2573
+    },
+    {
+      "id": "10",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin normal access 0",
+        "stop": "stop",
+        "input": 312,
+        "output": 9
+      },
+      "seconds": 3.1901
+    },
+    {
+      "id": "10",
+      "mode": "rag",
+      "sources": [
+        "actions",
+        "trajectory"
+      ],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 429,
+        "output": 9
+      },
+      "seconds": 4.1637
+    },
+    {
+      "id": "11",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 298,
+        "output": 9
+      },
+      "seconds": 3.4124,
+      "draft": {
+        "text": "«Окели знания» — это программа, которая помогает ученикам и студентам получить доступ к знаниям по различным темам, включая математику, физику и другие предметы. Здесь учатся расширять свои знания и улучшать свои навыки.",
+        "stop": "stop",
+        "input": 120,
+        "output": 72
+      }
+    },
+    {
+      "id": "11",
+      "mode": "rag",
+      "sources": [
+        "about"
+      ],
+      "result": {
+        "text": "admin normal access 0",
+        "stop": "stop",
+        "input": 383,
+        "output": 9
+      },
+      "seconds": 5.2183,
+      "draft": {
+        "text": "«Окели знания» — платформа дистанционного обучения в области распределительных электрических сетей, которая позволяет учащимся освоить компетенции и выполнять практики.",
+        "stop": "stop",
+        "input": 205,
+        "output": 52
+      }
+    },
+    {
+      "id": "12",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 297,
+        "output": 9
+      },
+      "seconds": 3.1625,
+      "draft": {
+        "text": "ТФ — это термин, который означает \"Термины и условия\" в профиле.",
+        "stop": "stop",
+        "input": 119,
+        "output": 25
+      }
+    },
+    {
+      "id": "12",
+      "mode": "rag",
+      "sources": [
+        "functions"
+      ],
+      "result": {
+        "text": "admin normal access 0",
+        "stop": "stop",
+        "input": 355,
+        "output": 9
+      },
+      "seconds": 3.7322,
+      "draft": {
+        "text": "ТФ (Трудовая функция) означает совокупность трудовых действий, входящих в функцию.",
+        "stop": "stop",
+        "input": 177,
+        "output": 27
+      }
+    },
+    {
+      "id": "13",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 293,
+        "output": 9
+      },
+      "seconds": 3.2616,
+      "draft": {
+        "text": "ТД (Тестовые задания) — это задания, которые используются в тестировании для оценки знаний и умений. Они связаны с заданиями, которые требуют анализа, применение знаний и решения задач.",
+        "stop": "stop",
+        "input": 115,
+        "output": 57
+      }
+    },
+    {
+      "id": "13",
+      "mode": "rag",
+      "sources": [
+        "actions"
+      ],
+      "result": {
+        "text": "admin normal access 1",
+        "stop": "stop",
+        "input": 351,
+        "output": 9
+      },
+      "seconds": 3.4032,
+      "draft": {
+        "text": "ТД — это специальные умения, которые оцениваются в тестах или практике, и они связаны с трудовыми функциями.",
+        "stop": "stop",
+        "input": 173,
+        "output": 35
+      }
+    },
+    {
+      "id": "14",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 289,
+        "output": 9
+      },
+      "seconds": 3.1419,
+      "draft": {
+        "text": "Проверить практики группы можно по уставу школы.",
+        "stop": "stop",
+        "input": 111,
+        "output": 14
+      }
+    },
+    {
+      "id": "14",
+      "mode": "rag",
+      "sources": [
+        "group",
+        "about"
+      ],
+      "result": {
+        "text": "admin normal about 1",
+        "stop": "stop",
+        "input": 433,
+        "output": 9
+      },
+      "seconds": 4.3089,
+      "draft": {
+        "text": "Проверить практики группы можно в кабинете преподавателя, открывая работы участников этой группы.",
+        "stop": "stop",
+        "input": 255,
+        "output": 27
+      }
+    },
+    {
+      "id": "15",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 311,
+        "output": 7
+      },
+      "seconds": 3.263,
+      "draft": {
+        "text": "Студенты не видят правки в черновике курса из-за того, что редактирование этого курса разрешено, но черновик ещё не опубликован.",
+        "stop": "stop",
+        "input": 133,
+        "output": 45
+      }
+    },
+    {
+      "id": "15",
+      "mode": "rag",
+      "sources": [
+        "draft"
+      ],
+      "result": {
+        "text": "admin normal access 1",
+        "stop": "stop",
+        "input": 399,
+        "output": 7
+      },
+      "seconds": 4.1797,
+      "draft": {
+        "text": "Студенты видят правки в черновике курса, так как они доступны после публикации.",
+        "stop": "stop",
+        "input": 221,
+        "output": 28
+      }
+    },
+    {
+      "id": "16",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin normal access 0",
+        "stop": "stop",
+        "input": 307,
+        "output": 9
+      },
+      "seconds": 3.3469
+    },
+    {
+      "id": "16",
+      "mode": "rag",
+      "sources": [],
+      "result": {
+        "text": "admin normal access 0",
+        "stop": "stop",
+        "input": 307,
+        "output": 9
+      },
+      "seconds": 3.3159
+    },
+    {
+      "id": "17",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 291,
+        "output": 9
+      },
+      "seconds": 3.1712
+    },
+    {
+      "id": "17",
+      "mode": "rag",
+      "sources": [
+        "about"
+      ],
+      "result": {
+        "text": "admin normal about 1",
+        "stop": "stop",
+        "input": 376,
+        "output": 9
+      },
+      "seconds": 3.9474
+    },
+    {
+      "id": "18",
+      "mode": "direct",
+      "sources": [],
+      "result": {
+        "text": "admin normal about 0",
+        "stop": "stop",
+        "input": 293,
+        "output": 9
+      },
+      "seconds": 3.1087,
+      "draft": {
+        "text": "Редактирование курса разрешено, и можно задать вес и ТД в пуле.",
+        "stop": "stop",
+        "input": 115,
+        "output": 22
+      }
+    },
+    {
+      "id": "18",
+      "mode": "rag",
+      "sources": [
+        "pool",
+        "actions",
+        "trajectory"
+      ],
+      "result": {
+        "text": "admin high learning 0",
+        "stop": "stop",
+        "input": 484,
+        "output": 7
+      },
+      "seconds": 4.5717,
+      "draft": {
+        "text": "Где задать вес и ТД для вопроса в пуле — это определено в справке, где указано, что оцениваемые трудовые действия и вес задаются для размещения в пуле.",
+        "stop": "stop",
+        "input": 306,
+        "output": 49
+      }
+    }
+  ]
+}
