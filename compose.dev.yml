@@ -1,0 +1,73 @@
+x-stub: &stub
+  build: .
+  command: ["uvicorn", "backend.design:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  healthcheck: &http
+    test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/health', timeout=2).read()"]
+    interval: 5s
+    timeout: 3s
+    retries: 12
+
+services:
+  demo:
+    build: .
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-8080}:8080"
+    environment:
+      DESK_DB: /state/desk.sqlite3
+    networks: [default, data, analysis]
+    volumes:
+      - tickets:/state
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    healthcheck: *http
+
+  facts:
+    <<: *stub
+    environment:
+      DESIGN_SERVICE: facts
+    networks: [analysis]
+
+  inference:
+    <<: *stub
+    environment:
+      DESIGN_SERVICE: inference
+    networks: [model]
+
+  triage:
+    <<: *stub
+    environment:
+      DESIGN_SERVICE: triage
+    networks: [analysis, model]
+    depends_on:
+      inference:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: support
+      POSTGRES_USER: support
+      POSTGRES_PASSWORD_FILE: /run/private/password
+    entrypoint: ["/bin/sh", "-ec", "umask 077; head -c 36 /dev/urandom | base64 > /run/private/password; chown postgres /run/private/password; exec docker-entrypoint.sh postgres"]
+    tmpfs:
+      - /run/private
+    networks: [data]
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./database:/database:ro
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "psql -U support -d support -Atc 'SELECT count(*) FROM decisions' >/dev/null"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+
+networks:
+  analysis: {internal: true}
+  data: {internal: true}
+  model: {internal: true}
+volumes:
+  tickets:
+  postgres:

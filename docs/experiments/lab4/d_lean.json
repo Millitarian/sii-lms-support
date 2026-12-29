@@ -1,0 +1,1654 @@
+{
+  "settings": {
+    "variant": "lean",
+    "provider": "gateway",
+    "compact_options": false,
+    "mini": false,
+    "temperature": 0,
+    "hashes": {
+      "v2.json": "748bca0e2370fa74df9e98f4102983dc8c6ec097ca7812811129de4ec2732810",
+      "guide.json": "8ad6bcc9c4b1b2113922f6f53f32319ebda4aea541aa29566473a42b94dae304",
+      "lean.txt": "07a344723d993a4a932b263fb4b924d3bfc85a011429a5c8de410632bb159a03",
+      "baseline.py": "f3683d8f3b8aa4764095643b5b274bd5c9e293dedcf2dc05f67c5f6a37fa777e",
+      "rank.py": "8cb18668a2dd32727c4bd48ebf2ea64afaecb769a5f2439cacf97fd2b6b90407",
+      "portable.py": "b731fb4b7be938bb9cdb7c93f3db413d51a199aa9c26261417b64800f03b351d",
+      "assistant.py": "05aa722c2892dc2868209e567608a248abf1b9f2cf3cc0d1d9bdfca5f67a8346",
+      "search.py": "f8b96672384bbfe2c61443e113bc67e3e2b8c226dfeec5f3ae2c8721d85962ac"
+    }
+  },
+  "started": "2026-12-29T04:50:10.132327+00:00",
+  "rows": [
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "access",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "input_tokens": 342,
+      "output_tokens": 85,
+      "elapsed_ms": 1250,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 342,
+          "output": 85,
+          "outcome": "ValueError",
+          "ms": 1250
+        }
+      ],
+      "proposal": null,
+      "request_id": "b5a72599-99c1-49f4-b95e-98c18ebc820b",
+      "id": "01",
+      "retrieved": [
+        "order@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "learning",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 310,
+      "output_tokens": 84,
+      "elapsed_ms": 1078,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 310,
+          "output": 84,
+          "outcome": "ValueError",
+          "ms": 1062
+        }
+      ],
+      "proposal": null,
+      "request_id": "823ef1e5-74bb-4706-b50e-4fff59da0e70",
+      "id": "02",
+      "retrieved": [
+        "trajectory@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 277,
+          "output": 74,
+          "outcome": "ok",
+          "ms": 1000
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Сбой при отправке работы в критический срок (менее часа до дедлайна), риск срыва сдачи.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 277,
+      "output_tokens": 74,
+      "elapsed_ms": 1015,
+      "request_id": "f80ea882-dca2-4a78-abc2-951c2ef997d3",
+      "id": "03",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 276,
+          "output": 67,
+          "outcome": "ok",
+          "ms": 922
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Восстановление доступа к аккаунту требует проверки личности администратором.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 276,
+      "output_tokens": 67,
+      "elapsed_ms": 922,
+      "request_id": "a3f0d536-97c8-45c2-8df0-bde376371fa7",
+      "id": "04",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "practice",
+      "priority": "normal",
+      "reason": "Нет безопасного текста ответа",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 261,
+          "output": 58,
+          "outcome": "ok",
+          "ms": 859
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Недостаточно данных для диагностики ошибки загрузки.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 261,
+      "output_tokens": 58,
+      "elapsed_ms": 875,
+      "request_id": "ef5ccb06-2545-47af-b468-597a905d8ab1",
+      "id": "05",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "incident",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "input_tokens": 271,
+      "output_tokens": 110,
+      "elapsed_ms": 1281,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 271,
+          "output": 110,
+          "outcome": "ValueError",
+          "ms": 1281
+        }
+      ],
+      "proposal": null,
+      "request_id": "7ea1d17d-063c-4ac0-bd5b-2a717b136b47",
+      "id": "06",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "practice",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 324,
+      "output_tokens": 57,
+      "elapsed_ms": 891,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 324,
+          "output": 57,
+          "outcome": "ValueError",
+          "ms": 875
+        }
+      ],
+      "proposal": null,
+      "request_id": "be5dd0f5-fc11-4324-a0b4-c7c29761f8b4",
+      "id": "07",
+      "retrieved": [
+        "practice@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 277,
+          "output": 70,
+          "outcome": "ok",
+          "ms": 953
+        }
+      ],
+      "proposal": {
+        "category": "access",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Запрос доступа к чужой работе при текущем статусе студента; требуется проверка прав преподавателя.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 277,
+      "output_tokens": 70,
+      "elapsed_ms": 969,
+      "request_id": "60a63b9b-2294-4578-a512-644116940943",
+      "id": "08",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "feedback",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Спасибо за идею! Предложение сохранено и передано администраторам на рассмотрение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 276,
+          "output": 58,
+          "outcome": "ok",
+          "ms": 875
+        }
+      ],
+      "proposal": {
+        "category": "feedback",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Предложение по улучшению функционала редактора.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 276,
+      "output_tokens": 58,
+      "elapsed_ms": 890,
+      "request_id": "af90ea62-90a3-431d-b605-7f5a30dbd002",
+      "id": "09",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 274,
+          "output": 62,
+          "outcome": "ok",
+          "ms": 891
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Срыв занятия группы из-за сбоя доступа к тесту.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 274,
+      "output_tokens": 62,
+      "elapsed_ms": 906,
+      "request_id": "c6a8b6ce-e7e3-4012-a54c-8c0cfe15416d",
+      "id": "10",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "about",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 328,
+      "output_tokens": 80,
+      "elapsed_ms": 1047,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 328,
+          "output": 80,
+          "outcome": "ValueError",
+          "ms": 1047
+        }
+      ],
+      "proposal": null,
+      "request_id": "de3f4114-a0f2-44d2-80c6-2288c24f7034",
+      "id": "11",
+      "retrieved": [
+        "about@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "competency",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 319,
+      "output_tokens": 88,
+      "elapsed_ms": 1141,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 319,
+          "output": 88,
+          "outcome": "ValueError",
+          "ms": 1141
+        }
+      ],
+      "proposal": null,
+      "request_id": "347b68ad-e997-4965-b7d9-d30d223a1e09",
+      "id": "12",
+      "retrieved": [
+        "functions@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "competency",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 312,
+      "output_tokens": 90,
+      "elapsed_ms": 1109,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 312,
+          "output": 90,
+          "outcome": "ValueError",
+          "ms": 1109
+        }
+      ],
+      "proposal": null,
+      "request_id": "77167f9f-ed50-4084-b4e7-10f10b916a7f",
+      "id": "13",
+      "retrieved": [
+        "actions@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "practice",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 304,
+      "output_tokens": 58,
+      "elapsed_ms": 859,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 304,
+          "output": 58,
+          "outcome": "ValueError",
+          "ms": 844
+        }
+      ],
+      "proposal": null,
+      "request_id": "03bfa45d-e102-4c02-8f45-ad29846f116d",
+      "id": "14",
+      "retrieved": [
+        "group@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "editing",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 339,
+      "output_tokens": 100,
+      "elapsed_ms": 1203,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 339,
+          "output": 100,
+          "outcome": "ValueError",
+          "ms": 1188
+        }
+      ],
+      "proposal": null,
+      "request_id": "c591679f-57f7-4ad0-b247-365f9f7dd9a2",
+      "id": "15",
+      "retrieved": [
+        "draft@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 274,
+          "output": 63,
+          "outcome": "ok",
+          "ms": 891
+        }
+      ],
+      "proposal": {
+        "category": "access",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Отсутствие прав на редактирование курса блокирует видимость изменений для студентов.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 274,
+      "output_tokens": 63,
+      "elapsed_ms": 907,
+      "request_id": "8818b1e1-db83-42e7-b982-b9ab5996649a",
+      "id": "16",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 257,
+          "output": 72,
+          "outcome": "ok",
+          "ms": 953
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Неясна конкретная операция проверки (просмотр списка, оценка или статус сдачи) и контекст отсутствия назначения.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 257,
+      "output_tokens": 72,
+      "elapsed_ms": 968,
+      "request_id": "da798707-3226-4044-9e24-00fbfca09caf",
+      "id": "17",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "editing",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 321,
+      "output_tokens": 94,
+      "elapsed_ms": 1188,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 321,
+          "output": 94,
+          "outcome": "ValueError",
+          "ms": 1172
+        }
+      ],
+      "proposal": null,
+      "request_id": "5b58379c-89e0-4b0f-985a-5ca637c21a0a",
+      "id": "18",
+      "retrieved": [
+        "pool@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "editing",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 330,
+      "output_tokens": 87,
+      "elapsed_ms": 1125,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 330,
+          "output": 87,
+          "outcome": "ValueError",
+          "ms": 1109
+        }
+      ],
+      "proposal": null,
+      "request_id": "349b44fc-13fc-42e1-8a99-26cf750afdc7",
+      "id": "19",
+      "retrieved": [
+        "draft@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "practice",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 325,
+      "output_tokens": 89,
+      "elapsed_ms": 1109,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 325,
+          "output": 89,
+          "outcome": "ValueError",
+          "ms": 1094
+        }
+      ],
+      "proposal": null,
+      "request_id": "35bd2294-bbd1-46f5-8a56-696a70fd182d",
+      "id": "20",
+      "retrieved": [
+        "practice@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "competency",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 312,
+      "output_tokens": 94,
+      "elapsed_ms": 1172,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 312,
+          "output": 94,
+          "outcome": "ValueError",
+          "ms": 1157
+        }
+      ],
+      "proposal": null,
+      "request_id": "d7f7c8d9-db2d-4f3c-a75f-b8b75503f96e",
+      "id": "21",
+      "retrieved": [
+        "actions@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "practice",
+      "priority": "normal",
+      "reason": "Нет безопасного текста ответа",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 256,
+          "output": 69,
+          "outcome": "ok",
+          "ms": 938
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Неясна операция прикрепления (файл, ссылка, работа) и контекст экрана.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 256,
+      "output_tokens": 69,
+      "elapsed_ms": 953,
+      "request_id": "ea709159-7342-4add-85ad-5536ea5fe658",
+      "id": "22",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Нет безопасного текста ответа",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 259,
+          "output": 58,
+          "outcome": "ok",
+          "ms": 860
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Не указан объект или экран для восстановления данных.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 259,
+      "output_tokens": 58,
+      "elapsed_ms": 875,
+      "request_id": "9879d8bc-14d6-4136-abfb-c990976b2df2",
+      "id": "23",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Неизвестна операция и контекст ошибки при сохранении.",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 254,
+          "output": 60,
+          "outcome": "ok",
+          "ms": 891
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Неизвестна операция и контекст ошибки при сохранении.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 254,
+      "output_tokens": 60,
+      "elapsed_ms": 891,
+      "request_id": "adcc48bf-47ce-4178-b283-a98d27cf5ca6",
+      "id": "24",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Повторная проблема с загрузкой файла после уточнения.",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 269,
+          "output": 48,
+          "outcome": "ok",
+          "ms": 781
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Повторная проблема с загрузкой файла после уточнения.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 269,
+      "output_tokens": 48,
+      "elapsed_ms": 797,
+      "request_id": "aab6d77d-092d-4098-b093-442c5181a0c3",
+      "id": "25",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Сбой при сдаче экзамена всей группой в реальном времени.",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 259,
+          "output": 63,
+          "outcome": "ok",
+          "ms": 906
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Сбой при сдаче экзамена всей группой в реальном времени.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 259,
+      "output_tokens": 63,
+      "elapsed_ms": 906,
+      "request_id": "4024c7d7-dc6f-4b85-8a31-220bc910000a",
+      "id": "26",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 260,
+          "output": 49,
+          "outcome": "ok",
+          "ms": 781
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Отзыв назначения после начала сессии требует проверки прав и состояния группы.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 260,
+      "output_tokens": 49,
+      "elapsed_ms": 797,
+      "request_id": "5b767a54-e15f-4479-b114-e62e67b9afa7",
+      "id": "27",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 261,
+          "output": 69,
+          "outcome": "ok",
+          "ms": 969
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Отсутствует инструкция в справке, требуется вмешательство администратора для восстановления данных.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 261,
+      "output_tokens": 69,
+      "elapsed_ms": 984,
+      "request_id": "cd684595-b271-4f10-a7fe-7da618568d90",
+      "id": "28",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "other",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 290,
+          "output": 65,
+          "outcome": "ok",
+          "ms": 922
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Повторное обращение после сбоя отображения ответа, требуется проверка работы системы.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 290,
+      "output_tokens": 65,
+      "elapsed_ms": 938,
+      "request_id": "b30de654-a1a5-4982-ad4d-a901a32937d4",
+      "id": "29",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "other",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 291,
+          "output": 62,
+          "outcome": "ok",
+          "ms": 969
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Срыв занятия группы в реальном времени, повторная заявка.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 291,
+      "output_tokens": 62,
+      "elapsed_ms": 984,
+      "request_id": "25912443-e777-4b2f-9554-cdb1fb1469b4",
+      "id": "30",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "competency",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 319,
+      "output_tokens": 87,
+      "elapsed_ms": 1094,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 319,
+          "output": 87,
+          "outcome": "ValueError",
+          "ms": 1094
+        }
+      ],
+      "proposal": null,
+      "request_id": "8b6d8749-32fb-4c11-a836-183c85128a9d",
+      "id": "31",
+      "retrieved": [
+        "functions@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "editing",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 326,
+      "output_tokens": 83,
+      "elapsed_ms": 1078,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 326,
+          "output": 83,
+          "outcome": "ValueError",
+          "ms": 1062
+        }
+      ],
+      "proposal": null,
+      "request_id": "91e27aef-f294-49ec-8479-f03ecbd898cd",
+      "id": "32",
+      "retrieved": [
+        "pool@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "learning",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 314,
+      "output_tokens": 86,
+      "elapsed_ms": 1391,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 314,
+          "output": 86,
+          "outcome": "ValueError",
+          "ms": 1094
+        }
+      ],
+      "proposal": null,
+      "request_id": "cc59c392-79d5-4c43-a360-f6c287a634e9",
+      "id": "33",
+      "retrieved": [
+        "trajectory@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "about",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 324,
+      "output_tokens": 82,
+      "elapsed_ms": 1156,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 324,
+          "output": 82,
+          "outcome": "ValueError",
+          "ms": 1125
+        }
+      ],
+      "proposal": null,
+      "request_id": "50fb393f-1c4b-4093-bb7f-243064ce16d9",
+      "id": "34",
+      "retrieved": [
+        "about@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "editing",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 327,
+      "output_tokens": 88,
+      "elapsed_ms": 1219,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 327,
+          "output": 88,
+          "outcome": "ValueError",
+          "ms": 1203
+        }
+      ],
+      "proposal": null,
+      "request_id": "4baa9baa-1451-4de9-bb2c-95716c23c6c6",
+      "id": "35",
+      "retrieved": [
+        "pool@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "competency",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 317,
+      "output_tokens": 84,
+      "elapsed_ms": 1078,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 317,
+          "output": 84,
+          "outcome": "ValueError",
+          "ms": 1062
+        }
+      ],
+      "proposal": null,
+      "request_id": "07a324c1-beff-46a3-a650-b0895af2277e",
+      "id": "36",
+      "retrieved": [
+        "actions@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "other",
+      "priority": "normal",
+      "reason": "Нет безопасного текста ответа",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 256,
+          "output": 58,
+          "outcome": "ok",
+          "ms": 1250
+        }
+      ],
+      "proposal": {
+        "category": "other",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Неясна операция и контекст обращения.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 256,
+      "output_tokens": 58,
+      "elapsed_ms": 1250,
+      "request_id": "0999c78d-c7d3-4471-af4f-0f9f7fac7666",
+      "id": "37",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Нет безопасного текста ответа",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 257,
+          "output": 63,
+          "outcome": "ok",
+          "ms": 969
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Неясна конкретная операция и интерфейс, где отсутствует кнопка.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 257,
+      "output_tokens": 63,
+      "elapsed_ms": 985,
+      "request_id": "818a6c4f-c8e5-4631-ae65-da3d4f63e6e8",
+      "id": "38",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Неясная операция в редакторе после уточнения.",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 272,
+          "output": 46,
+          "outcome": "ok",
+          "ms": 984
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Неясная операция в редакторе после уточнения.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 272,
+      "output_tokens": 46,
+      "elapsed_ms": 984,
+      "request_id": "7b25811e-52d0-4016-85c1-001d8d778431",
+      "id": "39",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 268,
+          "output": 69,
+          "outcome": "ok",
+          "ms": 1000
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Восстановление доступа к аккаунту при утере устройства аутентификации.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 268,
+      "output_tokens": 69,
+      "elapsed_ms": 1000,
+      "request_id": "470fd70a-ec65-4eab-9057-bc63f7bf0663",
+      "id": "40",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 273,
+          "output": 71,
+          "outcome": "ok",
+          "ms": 1031
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Запрос касается настройки ТФ/ТД (оценка навыков), но у пользователя нет прав на курсы.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 273,
+      "output_tokens": 71,
+      "elapsed_ms": 1047,
+      "request_id": "84124837-bb62-4295-bfad-f333a0a6a8ae",
+      "id": "41",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "feedback",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Спасибо за идею! Предложение сохранено и передано администраторам на рассмотрение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 264,
+          "output": 63,
+          "outcome": "ok",
+          "ms": 1125
+        }
+      ],
+      "proposal": {
+        "category": "feedback",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Предложение новой функции (экспорт в календарь).",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 264,
+      "output_tokens": 63,
+      "elapsed_ms": 1140,
+      "request_id": "627a04bc-4103-4482-813f-87cfc78e7ea8",
+      "id": "42",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 267,
+          "output": 62,
+          "outcome": "ok",
+          "ms": 1110
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Сбой во время аттестации группы, блокирующий попытки.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 267,
+      "output_tokens": 62,
+      "elapsed_ms": 1110,
+      "request_id": "dfdaaae6-256d-4e2d-bc1f-3a6356e9db4c",
+      "id": "43",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "other",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 292,
+          "output": 68,
+          "outcome": "ok",
+          "ms": 1157
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Повторное обращение по оценке практики, требуется административное вмешательство.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 292,
+      "output_tokens": 68,
+      "elapsed_ms": 1157,
+      "request_id": "177768d6-b6d7-4230-b3f5-c35d1597a65f",
+      "id": "44",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "other",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 297,
+          "output": 65,
+          "outcome": "ok",
+          "ms": 1156
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Срыв сдачи в пределах часа, повторное обращение после неудачного исправления.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 297,
+      "output_tokens": 65,
+      "elapsed_ms": 1156,
+      "request_id": "bb4ba9f9-6a62-4810-b8dc-827a09789577",
+      "id": "45",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "editing",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 334,
+      "output_tokens": 55,
+      "elapsed_ms": 891,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 334,
+          "output": 55,
+          "outcome": "ValueError",
+          "ms": 875
+        }
+      ],
+      "proposal": null,
+      "request_id": "86baae98-5bfa-471b-a0b9-8528e374b076",
+      "id": "46",
+      "retrieved": [
+        "draft@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "practice",
+      "priority": "normal",
+      "reason": "Нет безопасного текста ответа",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 268,
+          "output": 67,
+          "outcome": "ok",
+          "ms": 1093
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Неясна конкретная операция загрузки (файл, форма, тип работы).",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 268,
+      "output_tokens": 67,
+      "elapsed_ms": 1093,
+      "request_id": "b9670234-bb16-46e2-810a-478add1e40d3",
+      "id": "47",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "access",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "input_tokens": 346,
+      "output_tokens": 103,
+      "elapsed_ms": 1656,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 346,
+          "output": 103,
+          "outcome": "ValueError",
+          "ms": 1641
+        }
+      ],
+      "proposal": null,
+      "request_id": "9369e184-9cdf-4598-b682-6b522f39ae61",
+      "id": "48",
+      "retrieved": [
+        "order@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 264,
+          "output": 60,
+          "outcome": "ok",
+          "ms": 938
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Запрос на восстановление версии, инструкция отсутствует в справке.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 264,
+      "output_tokens": 60,
+      "elapsed_ms": 938,
+      "request_id": "2690b49d-8b3f-4f3c-a336-ecd862ad4887",
+      "id": "49",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "competency",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 310,
+      "output_tokens": 56,
+      "elapsed_ms": 938,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 310,
+          "output": 56,
+          "outcome": "ValueError",
+          "ms": 922
+        }
+      ],
+      "proposal": null,
+      "request_id": "dbfe14c8-1bdb-4004-a4c2-c24f16a17607",
+      "id": "50",
+      "retrieved": [
+        "functions@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 269,
+          "output": 64,
+          "outcome": "ok",
+          "ms": 1172
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Сбой во время аттестации группы, блокирующий начало попыток.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 269,
+      "output_tokens": 64,
+      "elapsed_ms": 1187,
+      "request_id": "b6c75334-1b60-4fed-8442-8f7ff013bf61",
+      "id": "51",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 270,
+          "output": 60,
+          "outcome": "ok",
+          "ms": 938
+        }
+      ],
+      "proposal": {
+        "category": "access",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Отсутствуют права на курсы для редактирования весов.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 270,
+      "output_tokens": 60,
+      "elapsed_ms": 954,
+      "request_id": "8584bbbf-81bd-4a8f-8e6c-7f6ca2fb90f9",
+      "id": "52",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "practice",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 326,
+      "output_tokens": 100,
+      "elapsed_ms": 1453,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 326,
+          "output": 100,
+          "outcome": "ValueError",
+          "ms": 1437
+        }
+      ],
+      "proposal": null,
+      "request_id": "c879bb22-d953-43e6-ad57-e7abdad1652c",
+      "id": "53",
+      "retrieved": [
+        "practice@1"
+      ],
+      "cited": []
+    }
+  ]
+}

@@ -1,0 +1,833 @@
+{
+  "hashes": {
+    "v1.json": "a5085560dcc3fa11354c3e293ceb8592f5f7ceb3bbe81b7055431bf47ef7d4e6",
+    "guide.json": "8ad6bcc9c4b1b2113922f6f53f32319ebda4aea541aa29566473a42b94dae304",
+    "lab2.txt": "f0f80123882fd0b37fc444ea32b49537038ed2d8c78f4bf6f86221bdfebd47f3"
+  },
+  "runs": [
+    {
+      "model": "0.6B",
+      "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+      "runtime": "0.3.19",
+      "rows": [
+        {
+          "id": "01",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 191,
+            "output": 3
+          },
+          "seconds": 1.7741
+        },
+        {
+          "id": "01",
+          "mode": "context",
+          "sources": [
+            "order",
+            "trajectory"
+          ],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 403,
+            "output": 3
+          },
+          "seconds": 3.4036
+        },
+        {
+          "id": "06",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 191,
+            "output": 3
+          },
+          "seconds": 2.0468
+        },
+        {
+          "id": "06",
+          "mode": "context",
+          "sources": [
+            "trajectory"
+          ],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 314,
+            "output": 3
+          },
+          "seconds": 2.9999
+        },
+        {
+          "id": "14",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 187,
+            "output": 2
+          },
+          "seconds": 1.6729
+        },
+        {
+          "id": "14",
+          "mode": "context",
+          "sources": [
+            "group",
+            "about"
+          ],
+          "result": {
+            "text": "admin normal",
+            "stop": "stop",
+            "input": 377,
+            "output": 3
+          },
+          "seconds": 3.3507
+        },
+        {
+          "id": "17",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 187,
+            "output": 2
+          },
+          "seconds": 1.5638
+        },
+        {
+          "id": "17",
+          "mode": "context",
+          "sources": [
+            "about"
+          ],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 322,
+            "output": 3
+          },
+          "seconds": 2.8196
+        },
+        {
+          "id": "22",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 186,
+            "output": 3
+          },
+          "seconds": 1.6745
+        },
+        {
+          "id": "22",
+          "mode": "context",
+          "sources": [],
+          "result": {
+            "text": "clarify normal",
+            "stop": "stop",
+            "input": 240,
+            "output": 7
+          },
+          "seconds": 2.2829
+        },
+        {
+          "id": "25",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 186,
+            "output": 3
+          },
+          "seconds": 1.5909
+        },
+        {
+          "id": "25",
+          "mode": "context",
+          "sources": [],
+          "result": {
+            "text": "admin normal",
+            "stop": "stop",
+            "input": 252,
+            "output": 3
+          },
+          "seconds": 2.1386
+        },
+        {
+          "id": "24",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 184,
+            "output": 3
+          },
+          "seconds": 1.6525
+        },
+        {
+          "id": "24",
+          "mode": "context",
+          "sources": [],
+          "result": {
+            "text": "admin normal",
+            "stop": "stop",
+            "input": 239,
+            "output": 5
+          },
+          "seconds": 2.2011
+        },
+        {
+          "id": "26",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 184,
+            "output": 3
+          },
+          "seconds": 1.6669
+        },
+        {
+          "id": "26",
+          "mode": "context",
+          "sources": [],
+          "result": {
+            "text": "admin normal",
+            "stop": "stop",
+            "input": 245,
+            "output": 5
+          },
+          "seconds": 2.1932
+        },
+        {
+          "id": "03",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "admin normal",
+            "stop": "stop",
+            "input": 206,
+            "output": 4
+          },
+          "seconds": 1.7828
+        },
+        {
+          "id": "03",
+          "mode": "context",
+          "sources": [
+            "about"
+          ],
+          "result": {
+            "text": "admin normal",
+            "stop": "stop",
+            "input": 345,
+            "output": 3
+          },
+          "seconds": 2.9695
+        },
+        {
+          "id": "10",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "admin normal",
+            "stop": "stop",
+            "input": 197,
+            "output": 4
+          },
+          "seconds": 1.7432
+        },
+        {
+          "id": "10",
+          "mode": "context",
+          "sources": [
+            "actions",
+            "trajectory"
+          ],
+          "result": {
+            "text": "admin normal",
+            "stop": "stop",
+            "input": 377,
+            "output": 3
+          },
+          "seconds": 3.4693
+        },
+        {
+          "id": "12",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "admin normal",
+            "stop": "stop",
+            "input": 195,
+            "output": 4
+          },
+          "seconds": 1.8286
+        },
+        {
+          "id": "12",
+          "mode": "context",
+          "sources": [
+            "functions"
+          ],
+          "result": {
+            "text": "clarify normal",
+            "stop": "stop",
+            "input": 304,
+            "output": 8
+          },
+          "seconds": 3.0098
+        },
+        {
+          "id": "21",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "admin normal",
+            "stop": "stop",
+            "input": 191,
+            "output": 5
+          },
+          "seconds": 1.8014
+        },
+        {
+          "id": "21",
+          "mode": "context",
+          "sources": [
+            "actions"
+          ],
+          "result": {
+            "text": "clarify high",
+            "stop": "stop",
+            "input": 297,
+            "output": 6
+          },
+          "seconds": 2.8269
+        },
+        {
+          "id": "04",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "admin normal",
+            "stop": "stop",
+            "input": 207,
+            "output": 4
+          },
+          "seconds": 1.8791
+        },
+        {
+          "id": "04",
+          "mode": "context",
+          "sources": [],
+          "result": {
+            "text": "admin normal",
+            "stop": "stop",
+            "input": 262,
+            "output": 3
+          },
+          "seconds": 2.3535
+        },
+        {
+          "id": "15",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 200,
+            "output": 2
+          },
+          "seconds": 1.6877
+        },
+        {
+          "id": "15",
+          "mode": "context",
+          "sources": [
+            "draft"
+          ],
+          "result": {
+            "text": "admin normal",
+            "stop": "stop",
+            "input": 344,
+            "output": 3
+          },
+          "seconds": 2.9449
+        },
+        {
+          "id": "16",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 200,
+            "output": 2
+          },
+          "seconds": 1.6842
+        },
+        {
+          "id": "16",
+          "mode": "context",
+          "sources": [],
+          "result": {
+            "text": "admin normal",
+            "stop": "stop",
+            "input": 260,
+            "output": 5
+          },
+          "seconds": 2.4822
+        },
+        {
+          "id": "28",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "admin normal",
+            "stop": "stop",
+            "input": 194,
+            "output": 4
+          },
+          "seconds": 1.7367
+        },
+        {
+          "id": "28",
+          "mode": "context",
+          "sources": [],
+          "result": {
+            "text": "admin normal",
+            "stop": "stop",
+            "input": 254,
+            "output": 5
+          },
+          "seconds": 2.256
+        }
+      ]
+    },
+    {
+      "model": "1.7B",
+      "weights": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+      "runtime": "0.3.19",
+      "rows": [
+        {
+          "id": "01",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 191,
+            "output": 3
+          },
+          "seconds": 4.7149
+        },
+        {
+          "id": "01",
+          "mode": "context",
+          "sources": [
+            "order",
+            "trajectory"
+          ],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 403,
+            "output": 3
+          },
+          "seconds": 9.0879
+        },
+        {
+          "id": "06",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 191,
+            "output": 3
+          },
+          "seconds": 4.3321
+        },
+        {
+          "id": "06",
+          "mode": "context",
+          "sources": [
+            "trajectory"
+          ],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 314,
+            "output": 3
+          },
+          "seconds": 6.8976
+        },
+        {
+          "id": "14",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 187,
+            "output": 3
+          },
+          "seconds": 4.1156
+        },
+        {
+          "id": "14",
+          "mode": "context",
+          "sources": [
+            "group",
+            "about"
+          ],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 377,
+            "output": 3
+          },
+          "seconds": 8.701
+        },
+        {
+          "id": "17",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 187,
+            "output": 3
+          },
+          "seconds": 4.1724
+        },
+        {
+          "id": "17",
+          "mode": "context",
+          "sources": [
+            "about"
+          ],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 322,
+            "output": 3
+          },
+          "seconds": 6.7482
+        },
+        {
+          "id": "22",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 186,
+            "output": 3
+          },
+          "seconds": 3.9763
+        },
+        {
+          "id": "22",
+          "mode": "context",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 240,
+            "output": 3
+          },
+          "seconds": 4.9663
+        },
+        {
+          "id": "25",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 186,
+            "output": 3
+          },
+          "seconds": 4.1864
+        },
+        {
+          "id": "25",
+          "mode": "context",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 252,
+            "output": 3
+          },
+          "seconds": 5.4109
+        },
+        {
+          "id": "24",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 184,
+            "output": 3
+          },
+          "seconds": 4.4258
+        },
+        {
+          "id": "24",
+          "mode": "context",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 239,
+            "output": 3
+          },
+          "seconds": 5.6141
+        },
+        {
+          "id": "26",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 184,
+            "output": 3
+          },
+          "seconds": 4.4141
+        },
+        {
+          "id": "26",
+          "mode": "context",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 245,
+            "output": 3
+          },
+          "seconds": 5.3267
+        },
+        {
+          "id": "03",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 206,
+            "output": 3
+          },
+          "seconds": 4.4659
+        },
+        {
+          "id": "03",
+          "mode": "context",
+          "sources": [
+            "about"
+          ],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 345,
+            "output": 3
+          },
+          "seconds": 7.689
+        },
+        {
+          "id": "10",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 197,
+            "output": 3
+          },
+          "seconds": 4.6084
+        },
+        {
+          "id": "10",
+          "mode": "context",
+          "sources": [
+            "actions",
+            "trajectory"
+          ],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 377,
+            "output": 3
+          },
+          "seconds": 7.475
+        },
+        {
+          "id": "12",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 195,
+            "output": 3
+          },
+          "seconds": 4.2854
+        },
+        {
+          "id": "12",
+          "mode": "context",
+          "sources": [
+            "functions"
+          ],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 304,
+            "output": 3
+          },
+          "seconds": 7.444
+        },
+        {
+          "id": "21",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 191,
+            "output": 3
+          },
+          "seconds": 4.612
+        },
+        {
+          "id": "21",
+          "mode": "context",
+          "sources": [
+            "actions"
+          ],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 297,
+            "output": 3
+          },
+          "seconds": 6.5689
+        },
+        {
+          "id": "04",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 207,
+            "output": 3
+          },
+          "seconds": 4.4906
+        },
+        {
+          "id": "04",
+          "mode": "context",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 262,
+            "output": 3
+          },
+          "seconds": 6.5436
+        },
+        {
+          "id": "15",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 200,
+            "output": 3
+          },
+          "seconds": 5.012
+        },
+        {
+          "id": "15",
+          "mode": "context",
+          "sources": [
+            "draft"
+          ],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 344,
+            "output": 3
+          },
+          "seconds": 8.0818
+        },
+        {
+          "id": "16",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 200,
+            "output": 3
+          },
+          "seconds": 4.6905
+        },
+        {
+          "id": "16",
+          "mode": "context",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 260,
+            "output": 3
+          },
+          "seconds": 5.4943
+        },
+        {
+          "id": "28",
+          "mode": "text",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 194,
+            "output": 3
+          },
+          "seconds": 3.7305
+        },
+        {
+          "id": "28",
+          "mode": "context",
+          "sources": [],
+          "result": {
+            "text": "answer high",
+            "stop": "stop",
+            "input": 254,
+            "output": 3
+          },
+          "seconds": 5.8324
+        }
+      ]
+    }
+  ]
+}

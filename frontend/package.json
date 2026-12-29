@@ -1,0 +1,24 @@
+{
+  "name": "lms-support",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "tsc --noEmit",
+    "format": "prettier --check src prototype/*.tsx prototype/*.css index.html",
+    "build": "esbuild src/main.tsx --bundle --minify --outdir=dist --loader:.woff2=file --asset-names=[name] && node -e \"require('node:fs').copyFileSync('index.html','dist/index.html')\""
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.2.6",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "lucide-react": "0.577.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "esbuild": "0.27.4",
+    "typescript": "5.9.3",
+    "prettier": "3.8.1"
+  }
+}

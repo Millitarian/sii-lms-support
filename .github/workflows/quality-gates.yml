@@ -1,0 +1,38 @@
+name: Lab 4 full evaluation
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-evaluation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Negative control only in the first release commit
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          measured = json.loads(pathlib.Path("docs/experiments/lab4/portable-release.json").read_text())
+          next(r for r in measured["rows"] if r["id"]=="03")["priority"]="normal"
+          pathlib.Path("/tmp/negative.json").write_text(json.dumps(measured))
+          PY
+          python tests/evals/quality_gate.py /tmp/negative.json
+      - run: docker build -t lms-eval .
+      - name: Run 69 questions with CPU inference and no network
+        run: |
+          mkdir -p /tmp/sii-output
+          sudo chown 10001:10001 /tmp/sii-output
+          docker run --rm --network none -e SUPPORT_MODEL=portable -e SUPPORT_CACHE=0 \
+            -v "$PWD:/src:ro" -v /tmp/sii-output:/out lms-eval \
+            python /src/tests/evals/collect.py --data /src/docs/quality/golden-dataset/v3.json --out /out/v3.json
+          python tests/evals/quality_gate.py /tmp/sii-output/v3.json
+      - name: Confirm that a lost urgent incident fails the same gate
+        run: |
+          python tests/evals/control.py /tmp/sii-output/v3.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab4-full
+          path: /tmp/sii-output/v3.json

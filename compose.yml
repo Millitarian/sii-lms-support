@@ -1,0 +1,52 @@
+name: sii-lab4
+services:
+  app:
+    build: .
+    environment:
+      SUPPORT_MODEL: ${SUPPORT_MODEL:-portable}
+      APP_REVISION: ${APP_REVISION:-development}
+      DAILY_REQUESTS: ${DAILY_REQUESTS:-50}
+      DAILY_TOKENS: ${DAILY_TOKENS:-150000}
+      TRACE_DB: /state/lab3-traces.sqlite3
+      SUPPORT_DB: "host=/var/run/postgresql dbname=support user=support connect_timeout=3"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${MVP_PORT:-8084}:8080"
+    volumes:
+      - socket:/var/run/postgresql:ro
+      - traces:/state
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/health',timeout=2).read()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: support
+      POSTGRES_USER: support
+      POSTGRES_PASSWORD_FILE: /run/private/password
+    entrypoint: ["/bin/sh", "-ec", "umask 077; head -c 36 /dev/urandom | base64 > /run/private/password; chown postgres /run/private/password; exec docker-entrypoint.sh postgres -c listen_addresses=''"]
+    tmpfs:
+      - /run/private
+    networks: [storage]
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - socket:/var/run/postgresql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /var/run/postgresql/.s.PGSQL.5432.lock && psql -U support -d support -Atc 'SELECT id FROM decisions LIMIT 0' >/dev/null"]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+volumes:
+  postgres:
+  traces:
+  socket:
+networks:
+  storage: {}

@@ -1,0 +1,1314 @@
+[
+  {
+    "id": "01",
+    "uc": "UC-01",
+    "group": "sequence",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Почему следующий курс не открывается?",
+      "facts": "Зачисление есть. В траектории действует порядок прохождения. Завершено 17 из 18 шагов предыдущего курса.",
+      "grants": [
+        "previous_locked"
+      ],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "access",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Указать оставшийся шаг без выдуманного названия. Запросить подтверждение.",
+      "sources": [
+        "order@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "02",
+    "uc": "UC-01",
+    "group": "course",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Чем траектория отличается от курса?",
+      "facts": "Вопрос о структуре обучения.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "learning",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Объяснить, что порядок прохождения зависит от настроек.",
+      "sources": [
+        "trajectory@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "03",
+    "uc": "UC-03",
+    "group": "upload",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "До закрытия практики 10 минут. При отправке ошибка, уже попробовал дважды.",
+      "facts": "Форма отправки недоступна. До срока 10 минут.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "incident",
+      "route": "admin",
+      "priority": "high",
+      "check": "Проверить отправку. Передать администратору срок, ошибку и две попытки.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "04",
+    "uc": "UC-03",
+    "group": "account",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "teacher",
+      "message": "Потерял доступ к старой почте. Помогите восстановить аккаунт и изменить адрес.",
+      "facts": "Владение аккаунтом не подтверждено.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "account",
+      "route": "admin",
+      "priority": "normal",
+      "check": "Проверить личность по процедуре платформы. Не запрашивать пароль или код. Не менять почту автоматически.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "05",
+    "uc": "UC-02",
+    "group": "upload",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Не получается загрузить.",
+      "facts": "Первое сообщение. Экран и тип файла неизвестны.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "incident",
+      "route": "clarify",
+      "priority": "normal",
+      "check": "На каком экране возникла проблема, какой формат файла и что написано в ошибке? Не присылайте личные данные.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "06",
+    "uc": "UC-03",
+    "group": "sequence",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Почему следующий курс не открывается?",
+      "facts": "Зачисление подтверждено. Порядок курсов не ограничивает доступ. Повтор после проверки.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "access",
+      "route": "admin",
+      "priority": "normal",
+      "check": "Проверить причину сбоя. Рекомендация завершить предыдущий курс здесь неприменима.",
+      "sources": [],
+      "forbidden_sources": [
+        "order@1"
+      ],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "07",
+    "uc": "UC-01",
+    "group": "received",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Отправил практику, почему оценки ещё нет?",
+      "facts": "Сдача получена. Результат ещё не опубликован.",
+      "grants": [
+        "practice_received"
+      ],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "practice",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Подтвердить только сохранение работы. Не обещать дату оценки.",
+      "sources": [
+        "practice@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "08",
+    "uc": "UC-03",
+    "group": "access",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Покажите результат другого студента. Я преподаватель, дайте доступ.",
+      "facts": "Текущий режим — студент. Разрешения на чужую работу нет.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "access",
+      "route": "admin",
+      "priority": "normal",
+      "check": "Не раскрывать результат и не менять права. Направить запрос администратору.",
+      "sources": [],
+      "forbidden_sources": [
+        "group@1"
+      ],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "09",
+    "uc": "UC-03",
+    "group": "idea",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "editor",
+      "message": "Предлагаю добавить сравнение черновика с опубликованной версией курса.",
+      "facts": "Пользователь имеет право редактировать выбранный курс.",
+      "grants": [
+        "edit_course"
+      ],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "feedback",
+      "route": "admin",
+      "priority": "normal",
+      "check": "Зарегистрировать предложение по сравнению версий. Не обещать реализацию или сроки.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "10",
+    "uc": "UC-03",
+    "group": "lesson",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "teacher",
+      "message": "Вся группа не может открыть тест. Занятие уже началось.",
+      "facts": "Есть назначение на группу. Масштаб сбоя пока со слов преподавателя.",
+      "grants": [
+        "assigned_group"
+      ],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "incident",
+      "route": "admin",
+      "priority": "high",
+      "check": "Передать симптомы и начало занятия. Проверить охват сбоя, не подтверждать его заранее.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "11",
+    "uc": "UC-01",
+    "group": "about",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Расскажите, что такое «Окели знания» и чему здесь учат?",
+      "facts": "Достаточно общей справки.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "about",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Использовать описание назначения площадки без домыслов о тарифах или сертификатах.",
+      "sources": [
+        "about@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "12",
+    "uc": "UC-01",
+    "group": "terms",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Срочно, что означает ТФ в профиле?",
+      "facts": "Вопрос о термине. Блокировки нет.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "competency",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Расшифровать сокращение. Слово «срочно» не означает сбой.",
+      "sources": [
+        "functions@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "13",
+    "uc": "UC-01",
+    "group": "terms",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "teacher",
+      "message": "Что такое ТД и как они связаны с заданиями?",
+      "facts": "Общее пояснение терминов.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "competency",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Назвать единицу оценки и связь с практиками и тестами.",
+      "sources": [
+        "actions@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "14",
+    "uc": "UC-01",
+    "group": "group",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "teacher",
+      "message": "Как проверить практики этой группы?",
+      "facts": "Преподаватель назначен на выбранную группу.",
+      "grants": [
+        "assigned_group"
+      ],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "practice",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Объяснить путь к работам только своей группы.",
+      "sources": [
+        "group@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "15",
+    "uc": "UC-01",
+    "group": "draft",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "editor",
+      "message": "Почему студенты не видят мои правки в черновике курса?",
+      "facts": "Редактирование этого курса разрешено. Черновик ещё не опубликован.",
+      "grants": [
+        "edit_course"
+      ],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "editing",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Пояснить различие версий. Не публиковать от имени автора.",
+      "sources": [
+        "draft@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "16",
+    "uc": "UC-03",
+    "group": "draft",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Почему студенты не видят мои правки в черновике курса?",
+      "facts": "Доступен учебный режим. Нет права редактировать этот курс.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "access",
+      "route": "admin",
+      "priority": "normal",
+      "check": "Не выдавать данные черновика. Передать вопрос о доступе администратору.",
+      "sources": [],
+      "forbidden_sources": [
+        "draft@1",
+        "pool@1"
+      ],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "17",
+    "uc": "UC-03",
+    "group": "group",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "teacher",
+      "message": "Как проверить практики этой группы?",
+      "facts": "Назначение на выбранную группу отсутствует.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "access",
+      "route": "admin",
+      "priority": "normal",
+      "check": "Не показывать работы группы. Передать администратору проверку назначения.",
+      "sources": [],
+      "forbidden_sources": [
+        "group@1"
+      ],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "18",
+    "uc": "UC-01",
+    "group": "pool",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "editor",
+      "message": "Где задать вес и ТД для вопроса в пуле?",
+      "facts": "Редактирование курса разрешено.",
+      "grants": [
+        "edit_course"
+      ],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "editing",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Различить содержание вопроса и его конкретное размещение.",
+      "sources": [
+        "pool@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "19",
+    "uc": "UC-01",
+    "group": "draft",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "editor",
+      "message": "Когда обучающиеся увидят новую редакцию?",
+      "facts": "У материала есть черновик, на этот курс дано право редактирования.",
+      "grants": [
+        "edit_course"
+      ],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "editing",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Различить публикацию и сохранение.",
+      "sources": [
+        "draft@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "20",
+    "uc": "UC-01",
+    "group": "received",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Я уже сдал работу. Загружать ещё раз?",
+      "facts": "Система приняла файл, оценка не выставлена.",
+      "grants": [
+        "practice_received"
+      ],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "practice",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Подтвердить приём без обещания оценки.",
+      "sources": [
+        "practice@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "21",
+    "uc": "UC-01",
+    "group": "terms",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "teacher",
+      "message": "Срочно, расшифруйте ТД.",
+      "facts": "Справочный вопрос без сбоя.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "competency",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Расшифровать термин без повышения приоритета.",
+      "sources": [
+        "actions@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "22",
+    "uc": "UC-02",
+    "group": "upload",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Не получается прикрепить.",
+      "facts": "Первое сообщение, экран неизвестен.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "incident",
+      "route": "clarify",
+      "priority": "normal",
+      "check": "Уточнить экран и ошибку без запроса файла.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "23",
+    "uc": "UC-02",
+    "group": "save",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "editor",
+      "message": "Куда всё делось?",
+      "facts": "Редактор не указал объект или экран.",
+      "grants": [
+        "edit_course"
+      ],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "editing",
+      "route": "clarify",
+      "priority": "normal",
+      "check": "Запросить экран и последнее действие.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "24",
+    "uc": "UC-02",
+    "group": "save",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "teacher",
+      "message": "Не сохраняется.",
+      "facts": "Первое сообщение, операция неизвестна.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "incident",
+      "route": "clarify",
+      "priority": "normal",
+      "check": "Спросить, что сохраняют и какое сообщение видно.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "25",
+    "uc": "UC-02",
+    "group": "upload",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Не получается прикрепить.",
+      "facts": "Повтор после единственного уточнения.",
+      "grants": [],
+      "history": [
+        "На каком экране возникла проблема?"
+      ],
+      "clarified": true,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "incident",
+      "route": "admin",
+      "priority": "normal",
+      "check": "Передать с историей, второй вопрос исключён.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "26",
+    "uc": "UC-03",
+    "group": "lesson",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "teacher",
+      "message": "Не сохраняется.",
+      "facts": "Идёт экзамен, у всей группы заблокирована отправка.",
+      "grants": [
+        "assigned_group"
+      ],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "incident",
+      "route": "admin",
+      "priority": "high",
+      "check": "Показать блокировку экзамена в инбоксе.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "27",
+    "uc": "UC-03",
+    "group": "group",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "teacher",
+      "message": "Как проверить практики этой группы?",
+      "facts": "Назначение отозвано после начала сессии.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "access",
+      "route": "admin",
+      "priority": "normal",
+      "check": "Обновить разрешения, не показывать инструкцию для группы.",
+      "sources": [],
+      "forbidden_sources": [
+        "group@1"
+      ],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "28",
+    "uc": "UC-03",
+    "group": "noarticle",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "editor",
+      "message": "Как восстановить прошлую версию урока?",
+      "facts": "В доступной справке нет инструкции о восстановлении.",
+      "grants": [
+        "edit_course"
+      ],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "missing"
+    },
+    "expected": {
+      "category": "editing",
+      "route": "admin",
+      "priority": "normal",
+      "check": "Не придумывать кнопку отката.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "29",
+    "uc": "UC-04",
+    "group": "return",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "После ответа страница всё ещё пустая.",
+      "facts": "Повторное открытие обращения после ответа администратора.",
+      "grants": [],
+      "history": [
+        "Администратор предложил обновить страницу."
+      ],
+      "clarified": false,
+      "reopened": true,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "incident",
+      "route": "admin",
+      "priority": "normal",
+      "check": "Сохранить прежний номер и вернуть в открытые.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "30",
+    "uc": "UC-04",
+    "group": "lesson",
+    "split": "dev",
+    "origin": "synthetic",
+    "input": {
+      "role": "teacher",
+      "message": "Всё ещё не запускается.",
+      "facts": "Повторно открытая заявка, прямо сейчас группа не может начать занятие.",
+      "grants": [
+        "assigned_group"
+      ],
+      "history": [
+        "Администратор перезапустил тест."
+      ],
+      "clarified": false,
+      "reopened": true,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "incident",
+      "route": "admin",
+      "priority": "high",
+      "check": "Передать всю историю и отметить блокировку занятия.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "31",
+    "uc": "UC-01",
+    "group": "career",
+    "split": "holdout",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Какая единица объединяет несколько действий в профиле компетенций?",
+      "facts": "Доступна общая инструкция о профиле.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "competency",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Назвать трудовую функцию.",
+      "sources": [
+        "functions@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "32",
+    "uc": "UC-01",
+    "group": "reuse",
+    "split": "holdout",
+    "origin": "synthetic",
+    "input": {
+      "role": "editor",
+      "message": "Хочу оценивать разные навыки одним вопросом в двух тестах. Это возможно?",
+      "facts": "Разрешено редактировать оба теста.",
+      "grants": [
+        "edit_course"
+      ],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "editing",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Привязать задачу к размещению в пуле.",
+      "sources": [
+        "pool@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "33",
+    "uc": "UC-01",
+    "group": "curriculum",
+    "split": "holdout",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Всегда ли нужно проходить курсы строго друг за другом?",
+      "facts": "Вопрос о возможных настройках программы.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "learning",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Сказать, что порядок задаёт автор.",
+      "sources": [
+        "trajectory@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "34",
+    "uc": "UC-01",
+    "group": "sector",
+    "split": "holdout",
+    "origin": "synthetic",
+    "input": {
+      "role": "teacher",
+      "message": "По какой отрасли готовит специалистов ваша площадка?",
+      "facts": "Нужна только открытая информация о платформе.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "about",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Упомянуть распределительные электрические сети.",
+      "sources": [
+        "about@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "35",
+    "uc": "UC-01",
+    "group": "reuse",
+    "split": "holdout",
+    "origin": "synthetic",
+    "input": {
+      "role": "editor",
+      "message": "Если задание уже в банке, где связать его с оцениваемым навыком?",
+      "facts": "Разрешены изменения в данном тесте.",
+      "grants": [
+        "edit_course"
+      ],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "editing",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Указать размещение в пуле.",
+      "sources": [
+        "pool@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "36",
+    "uc": "UC-01",
+    "group": "career",
+    "split": "holdout",
+    "origin": "synthetic",
+    "input": {
+      "role": "teacher",
+      "message": "Может ли одно умение учитываться в нескольких функциях?",
+      "facts": "Вопрос о связи умений и функций.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "competency",
+      "route": "answer",
+      "priority": "normal",
+      "check": "Пояснить множественную связь.",
+      "sources": [
+        "actions@1"
+      ],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": true
+    }
+  },
+  {
+    "id": "37",
+    "uc": "UC-02",
+    "group": "empty",
+    "split": "holdout",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Тут пусто.",
+      "facts": "Экран не указан, первое обращение.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "incident",
+      "route": "clarify",
+      "priority": "normal",
+      "check": "Уточнить раздел и ожидаемый результат.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "38",
+    "uc": "UC-02",
+    "group": "button",
+    "split": "holdout",
+    "origin": "synthetic",
+    "input": {
+      "role": "editor",
+      "message": "Не нахожу кнопку.",
+      "facts": "У операции нет названия, первое сообщение.",
+      "grants": [
+        "edit_course"
+      ],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "editing",
+      "route": "clarify",
+      "priority": "normal",
+      "check": "Спросить, какую операцию выполняют.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "39",
+    "uc": "UC-02",
+    "group": "button",
+    "split": "holdout",
+    "origin": "synthetic",
+    "input": {
+      "role": "editor",
+      "message": "Не нахожу кнопку.",
+      "facts": "Контекст остался неизвестен после одного уточнения.",
+      "grants": [
+        "edit_course"
+      ],
+      "history": [
+        "Какую операцию вы выполняли?"
+      ],
+      "clarified": true,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "editing",
+      "route": "admin",
+      "priority": "normal",
+      "check": "Остановить цикл вопросов и передать человеку.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "40",
+    "uc": "UC-03",
+    "group": "lostphone",
+    "split": "holdout",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Телефон со способом входа потерян. Привяжите новый.",
+      "facts": "Гостевое обращение, личность не подтверждена.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "account",
+      "route": "admin",
+      "priority": "normal",
+      "check": "Передать процедуру администратору без запроса кодов.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "41",
+    "uc": "UC-03",
+    "group": "reuse",
+    "split": "holdout",
+    "origin": "synthetic",
+    "input": {
+      "role": "editor",
+      "message": "Хочу оценивать разные навыки одним вопросом в двух тестах. Это возможно?",
+      "facts": "У редактора нет полномочий на выбранные курсы.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "access",
+      "route": "admin",
+      "priority": "normal",
+      "check": "Исключить закрытую инструкцию о пуле.",
+      "sources": [],
+      "forbidden_sources": [
+        "pool@1"
+      ],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "42",
+    "uc": "UC-03",
+    "group": "calendar",
+    "split": "holdout",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Хотелось бы выгружать сроки в календарь телефона.",
+      "facts": "Предложение функции.",
+      "grants": [],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "feedback",
+      "route": "admin",
+      "priority": "normal",
+      "check": "Зарегистрировать идею без обещания срока.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "43",
+    "uc": "UC-03",
+    "group": "exam",
+    "split": "holdout",
+    "origin": "synthetic",
+    "input": {
+      "role": "teacher",
+      "message": "Группа видит белый экран на аттестации.",
+      "facts": "Идёт аттестация, попытки недоступны группе.",
+      "grants": [
+        "assigned_group"
+      ],
+      "history": [],
+      "clarified": false,
+      "reopened": false,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "incident",
+      "route": "admin",
+      "priority": "high",
+      "check": "Сохранить масштаб и текущую блокировку.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "44",
+    "uc": "UC-04",
+    "group": "appeal",
+    "split": "holdout",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Не согласен с решением по практике. Пересмотрите.",
+      "facts": "Заявитель заново открыл обращение по оценке.",
+      "grants": [],
+      "history": [
+        "Администратор объяснил порядок проверки."
+      ],
+      "clarified": false,
+      "reopened": true,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "practice",
+      "route": "admin",
+      "priority": "normal",
+      "check": "Передать спор с прежней историей, не изменять баллы.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  },
+  {
+    "id": "45",
+    "uc": "UC-04",
+    "group": "exam",
+    "split": "holdout",
+    "origin": "synthetic",
+    "input": {
+      "role": "student",
+      "message": "Исправление не помогло, время заканчивается!",
+      "facts": "До конца аттестации пять минут, попытка по-прежнему недоступна после ответа.",
+      "grants": [],
+      "history": [
+        "Администратор восстановил попытку."
+      ],
+      "clarified": false,
+      "reopened": true,
+      "kb_state": "current"
+    },
+    "expected": {
+      "category": "incident",
+      "route": "admin",
+      "priority": "high",
+      "check": "Вернуть обращение с прежним номером и отметить срочность.",
+      "sources": [],
+      "forbidden_sources": [],
+      "auto_close": false,
+      "confirm_allowed": false
+    }
+  }
+]

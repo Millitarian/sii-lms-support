@@ -1,0 +1,19 @@
+# Optional local gateway. Pass the three values through the launching process.
+services:
+  app:
+    # Local Compose must inject environment-backed secrets at container creation.
+    # The process still runs as UID 10001, without new privileges or host mounts.
+    read_only: false
+    environment:
+      SUPPORT_MODEL: gateway
+    secrets:
+      - url
+      - model
+      - key
+secrets:
+  url:
+    environment: LITELLM_URL
+  model:
+    environment: LITELLM_MODEL
+  key:
+    environment: LOCAL_MODELS_LITELLM_API_KEY

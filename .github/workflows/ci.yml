@@ -1,0 +1,78 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main, 'lab1-*', 'lab2-*', 'lab3-*', 'lab4-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    uses: ./.github/workflows/quality-gates.yml
+  verify:
+    if: always()
+    runs-on: ubuntu-latest
+    needs: [quality, validation]
+    steps:
+      - name: Require both jobs even if one was skipped
+        run: test "${{ needs.quality.result }}" = success && test "${{ needs.validation.result }}" = success
+  delivery:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    permissions:
+      contents: write
+    uses: ./.github/workflows/deploy.yml
+    secrets:
+      RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python lint and format
+        run: |
+          python -m pip install ruff==0.17.8
+          ruff check backend ml tests
+          ruff format --check backend ml tests
+      - name: Check examples and experiment scores
+        run: python -m unittest discover -s tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Architecture, API and saved evaluation
+        run: |
+          npx --yes aact@3.0.0-beta.29 check
+          python -m pip install openapi-spec-validator==0.7.2
+          python -m openapi_spec_validator api/openapi.yaml
+          python -m ml.evals
+      - name: TypeScript, Prettier, build and startup
+        run: docker compose -f compose.dev.yml up --build --wait -d
+      - name: Test HTTP endpoints
+        run: python tests/smoke.py
+      - name: Check database constraints and internal stubs
+        run: |
+          docker compose -f compose.dev.yml exec -T db psql -U support -d support -v ON_ERROR_STOP=1 -f /database/check.sql
+          docker compose -f compose.dev.yml exec -T demo python - < tests/design_smoke.py
+          docker compose -f compose.dev.yml stop inference
+          docker compose -f compose.dev.yml exec -T demo python - --failure < tests/design_smoke.py
+      - name: Check Lab 3 safeguards and PostgreSQL without external credentials
+        run: |
+          docker compose -f compose.yml up --build --wait -d
+          docker compose -f compose.yml exec -T app python - < tests/triage_checks.py
+          export MVP_URL=http://127.0.0.1:8084
+          python tests/mvp_smoke.py
+          python tests/lab3_http.py
+          docker compose -f compose.yml exec -T app python - < tests/integration4.py
+          docker compose -f compose.yml exec -T app python - < tests/guard_contract.py
+          python tests/evals/ab.py
+      - name: Container log on failure
+        if: failure()
+        run: docker compose -f compose.dev.yml logs --tail=80
+      - name: Stop
+        if: always()
+        run: |
+          docker compose -f compose.dev.yml down
+          docker compose -f compose.yml down

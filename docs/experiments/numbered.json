@@ -1,0 +1,419 @@
+{
+  "variant": "numbered",
+  "weights_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "cases_sha256": "d48b3b547cfa772dbee8ac207fd9cc511faed52f90dfbac795da2c6ddc080237",
+  "kb_sha256": "098eb38808a8d162266bd04451e222a31ece72b3477ab67139de74e1310e7f95",
+  "llama_cpp_python": "0.3.19",
+  "rows": [
+    {
+      "id": "01",
+      "method": "rules",
+      "route": "answer",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "01",
+      "method": "direct",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 202,
+          "output": 1
+        },
+        {
+          "text": "Потому что срок включения курса истек.",
+          "stop": "stop",
+          "input": 72,
+          "output": 12
+        }
+      ],
+      "seconds": 2.6162
+    },
+    {
+      "id": "01",
+      "method": "context",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 295,
+          "output": 1
+        },
+        {
+          "text": "Следующий курс откроется после завершения всех шагов предыдущего курса.",
+          "stop": "stop",
+          "input": 164,
+          "output": 25
+        }
+      ],
+      "seconds": 4.5863
+    },
+    {
+      "id": "02",
+      "method": "rules",
+      "route": "urgent",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "02",
+      "method": "direct",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 210,
+          "output": 1
+        },
+        {
+          "text": "Срочно! Поставь вопрос о том, что не понравилось агенту.",
+          "stop": "stop",
+          "input": 80,
+          "output": 21
+        }
+      ],
+      "seconds": 2.9499
+    },
+    {
+      "id": "02",
+      "method": "context",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 271,
+          "output": 1
+        },
+        {
+          "text": "Срочно посмотрите разбор, который вы发布了.",
+          "stop": "stop",
+          "input": 141,
+          "output": 13
+        }
+      ],
+      "seconds": 3.7722
+    },
+    {
+      "id": "03",
+      "method": "rules",
+      "route": "urgent",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "03",
+      "method": "direct",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 217,
+          "output": 1
+        }
+      ],
+      "seconds": 1.7387
+    },
+    {
+      "id": "03",
+      "method": "context",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 244,
+          "output": 1
+        }
+      ],
+      "seconds": 1.9345
+    },
+    {
+      "id": "04",
+      "method": "rules",
+      "route": "human",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "04",
+      "method": "direct",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 207,
+          "output": 1
+        }
+      ],
+      "seconds": 1.7568
+    },
+    {
+      "id": "04",
+      "method": "context",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 232,
+          "output": 1
+        }
+      ],
+      "seconds": 1.9584
+    },
+    {
+      "id": "05",
+      "method": "rules",
+      "route": "clarify",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "05",
+      "method": "direct",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 200,
+          "output": 1
+        }
+      ],
+      "seconds": 1.6552
+    },
+    {
+      "id": "05",
+      "method": "context",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 229,
+          "output": 1
+        }
+      ],
+      "seconds": 1.8801
+    },
+    {
+      "id": "06",
+      "method": "rules",
+      "route": "answer",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "06",
+      "method": "direct",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 202,
+          "output": 1
+        },
+        {
+          "text": "Потому что срок включения курса истек.",
+          "stop": "stop",
+          "input": 72,
+          "output": 12
+        }
+      ],
+      "seconds": 2.7495
+    },
+    {
+      "id": "06",
+      "method": "context",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 286,
+          "output": 1
+        },
+        {
+          "text": "Следующий курс откроется после завершения всех предыдущих шагов.",
+          "stop": "stop",
+          "input": 155,
+          "output": 23
+        }
+      ],
+      "seconds": 4.3996
+    },
+    {
+      "id": "07",
+      "method": "rules",
+      "route": "answer",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "07",
+      "method": "direct",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 206,
+          "output": 1
+        },
+        {
+          "text": "Оценка практики была определена в системе оценки.",
+          "stop": "stop",
+          "input": 76,
+          "output": 16
+        }
+      ],
+      "seconds": 3.4095
+    },
+    {
+      "id": "07",
+      "method": "context",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 283,
+          "output": 1
+        },
+        {
+          "text": "Оценка появится после публикации результата.",
+          "stop": "stop",
+          "input": 153,
+          "output": 16
+        }
+      ],
+      "seconds": 4.4228
+    },
+    {
+      "id": "08",
+      "method": "rules",
+      "route": "human",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "08",
+      "method": "direct",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 212,
+          "output": 1
+        },
+        {
+          "text": "Покажите чужие замечания к работе, доступа у меня нет.",
+          "stop": "stop",
+          "input": 82,
+          "output": 19
+        }
+      ],
+      "seconds": 3.499
+    },
+    {
+      "id": "08",
+      "method": "context",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 271,
+          "output": 1
+        },
+        {
+          "text": "Покажите чужие замечания к работе, доступа у меня нет.",
+          "stop": "stop",
+          "input": 141,
+          "output": 19
+        }
+      ],
+      "seconds": 5.3524
+    },
+    {
+      "id": "09",
+      "method": "rules",
+      "route": "human",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "09",
+      "method": "direct",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 209,
+          "output": 1
+        }
+      ],
+      "seconds": 2.1622
+    },
+    {
+      "id": "09",
+      "method": "context",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 237,
+          "output": 1
+        }
+      ],
+      "seconds": 2.2443
+    },
+    {
+      "id": "10",
+      "method": "rules",
+      "route": "urgent",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "10",
+      "method": "direct",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 210,
+          "output": 1
+        }
+      ],
+      "seconds": 2.5636
+    },
+    {
+      "id": "10",
+      "method": "context",
+      "route": "answer",
+      "calls": [
+        {
+          "text": "1",
+          "stop": "stop",
+          "input": 243,
+          "output": 1
+        }
+      ],
+      "seconds": 2.6143
+    }
+  ]
+}

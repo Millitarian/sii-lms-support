@@ -1,0 +1,59 @@
+@startuml
+title lms support · Заявка владеет историей
+hide circle
+entity tickets {
+ * id : bigint <<PK>>
+ --
+ * owner_ref : text
+ * client_key : uuid
+ * status : open | closed
+ * revision : integer
+ * priority : normal | high | unknown
+}
+entity messages {
+ * id : bigint <<PK>>
+ * ticket_id : bigint <<FK>>
+ * author : text
+ * body : text
+ decision_id : bigint <<FK>>
+}
+entity status_events {
+ * ticket_id : bigint <<FK>>
+ * revision : int
+ * actor_ref : text
+ * status : text
+}
+entity assignments {
+ * id : bigint <<PK>>
+ * ticket_id : bigint <<FK>>
+ * admin_ref : text
+ released_at : timestamptz
+}
+entity decisions {
+ * id : bigint <<PK>>
+ * ticket_id : bigint <<FK>>
+ * revision : int
+ * request_id : uuid
+ * suggested_route : text
+ * applied_route : text
+ * model_version : text
+}
+entity decision_sources {
+ * decision_id : bigint <<FK>>
+ * article_id : text <<FK>>
+ * version : int <<FK>>
+}
+entity articles {
+ * article_id : text <<PK>>
+ * version : int <<PK>>
+ * body : text
+ * scope : text
+}
+tickets ||--o{ messages
+tickets ||--o{ status_events
+tickets ||--o{ assignments
+tickets ||--o{ decisions
+decisions |o--o{ messages
+decisions ||--o{ decision_sources
+articles ||--o{ decision_sources
+@enduml
