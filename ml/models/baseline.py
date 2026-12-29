@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from backend.assistant import ACK, GUIDE_BY_ID, TRANSFER, options
 from backend.search import ROOT, retrieve
+from ml.models.rank import refine
 from ml.tracing.spans import scrub, tracer
 
 
@@ -151,6 +152,8 @@ def payload(ticket, text, suggestion):
     previous = prior[-1].get("sources", []) if prior else []
     role, grants = ticket["role"], ticket["grants"]
     topic, rule, required, _ = options(query, role, grants, previous, suggestion)
+    if os.getenv("SUPPORT_VARIANT") != "original":
+        topic, rule, required = refine(query, role, grants, topic, rule, required)
     if ticket.get("reopened") or ticket.get("kb_state", "current") != "current":
         rule, required = "admin", []
     expanded = query + " " + " ".join(GUIDE_BY_ID[k]["title"] for k in required)

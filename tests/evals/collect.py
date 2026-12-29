@@ -79,11 +79,13 @@ def main():
         "data/guide.json",
         "prompts/lab3.txt",
         "ml/models/baseline.py",
+        "ml/models/rank.py",
         "ml/models/portable.py",
         "backend/assistant.py",
         "backend/search.py",
     ]
     params = {
+        "variant": os.getenv("SUPPORT_VARIANT", "ranked"),
         "provider": provider,
         "compact_options": provider == "portable"
         and os.getenv("SUPPORT_FULL_OPTIONS") != "1",
