@@ -8,6 +8,11 @@
 !backend/assistant.py
 !backend/triage.py
 !ml/models/*.py
+!ml/tools/*.py
+!ml/prompts_v2/*.txt
+!backend/guards/*.py
+!backend/limits/*.py
+!database/003_limits.sql
 !ml/tracing/*.py
 !backend/routers/*.py
 !backend/entrypoint.py

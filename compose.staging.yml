@@ -1,0 +1,63 @@
+name: sii-lab4-staging
+services:
+  app:
+    ports: !override
+      - "127.0.0.1:${STAGE_PORT:-8085}:8080"
+    environment:
+      SUPPORT_MODEL: portable
+      SUPPORT_ENV: staging
+      DAILY_REQUESTS: ${STAGE_REQUESTS:-10}
+      DAILY_TOKENS: ${STAGE_TOKENS:-4096}
+      TRACE_DB: /state/staging.sqlite3
+  db:
+    entrypoint: ["/bin/sh","-ec","umask 077; head -c 36 /dev/urandom | base64 > /run/private/password; chown postgres /run/private/password; exec docker-entrypoint.sh postgres"]
+  reader:
+    image: postgres:17-alpine
+    profiles: [monitor]
+    network_mode: none
+    depends_on:
+      app:
+        condition: service_healthy
+    volumes:
+      - socket:/var/run/postgresql:ro
+      - observe:/observe
+      - ./monitoring/init-reader.sh:/init-reader.sh:ro
+    entrypoint: ["/bin/sh","/init-reader.sh"]
+  dashboard:
+    profiles: [monitor]
+    image: python:3.12-slim
+    user: "10001:10001"
+    command: ["python","-u","/monitoring/grafana.py"]
+    read_only: true
+    tmpfs:
+      - /tmp:exec,size=1500m,mode=1777
+    security_opt: ["no-new-privileges:true"]
+    networks: [storage, default]
+    volumes:
+      - observe:/run/observe:ro
+      - ./monitoring:/monitoring:ro
+    depends_on:
+      reader:
+        condition: service_completed_successfully
+    environment:
+      GF_PATHS_DATA: /tmp/store
+      GF_PATHS_PROVISIONING: /monitoring/provisioning
+      GF_PATHS_PLUGINS: /tmp/plugins
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3004}:3000"
+    healthcheck:
+      test: ["CMD", "python","-c","import urllib.request as u;u.urlopen('http://127.0.0.1:3000/api/health',timeout=3).read()"]
+      start_period: 90s
+      interval: 5s
+      retries: 22
+volumes:
+  observe:
+networks:
+  storage:
+    internal: true

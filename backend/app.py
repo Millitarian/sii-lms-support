@@ -17,7 +17,7 @@ from backend.search import CASES, GUIDE, ROOT, allowed, read
 
 TICKETS = {case["id"]: case for case in read(CASES)}
 ARTICLES = {a["id"]: a for a in read(GUIDE)}
-app = FastAPI(title="lms support · учебный стенд", version="0.3.0")
+app = FastAPI(title="lms support · учебный стенд", version="0.4.0")
 public_demo = os.getenv("PUBLIC_DEMO") == "1"
 dsn = os.getenv("SUPPORT_DB")
 
@@ -42,7 +42,17 @@ if public_demo:
 def health():
     if dsn:
         desk.check()
-        return {"status": "ok", "mode": "postgres", "engine": engine}
+        return {
+            "status": "ok",
+            "mode": "postgres",
+            "engine": engine,
+            "version": os.getenv(
+                "RENDER_GIT_COMMIT", os.getenv("APP_REVISION", "development")
+            ),
+            "environment": "render"
+            if public_demo
+            else os.getenv("SUPPORT_ENV", "local"),
+        }
     return {"status": "ok", "mode": "demo", "cases": len(TICKETS)}
 
 

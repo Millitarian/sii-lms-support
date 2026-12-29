@@ -77,13 +77,24 @@ def main():
     files = [
         args.data,
         "data/guide.json",
-        "prompts/lab3.txt",
+        baseline.PROMPT_PATH,
         "ml/models/baseline.py",
+        "ml/models/rank.py",
+        "ml/tools/reader.py",
+        "ml/tools/cache.py",
         "ml/models/portable.py",
         "backend/assistant.py",
         "backend/search.py",
     ]
     params = {
+        "variant": baseline.VARIANT,
+        "tool_policy": os.getenv(
+            "SUPPORT_TOOL", "auto" if baseline.VARIANT == "release" else "1"
+        ),
+        "tool": os.getenv("SUPPORT_TOOL", "1") == "1"
+        and baseline.VARIANT in ("live", "full", "release"),
+        "cache": os.getenv("SUPPORT_CACHE", "1") == "1"
+        and baseline.VARIANT in ("live", "full", "release"),
         "provider": provider,
         "compact_options": provider == "portable"
         and os.getenv("SUPPORT_FULL_OPTIONS") != "1",

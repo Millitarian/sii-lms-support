@@ -30,6 +30,11 @@ RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin supportapp &&
 COPY backend/*.py backend/
 COPY backend/routers/*.py backend/routers/
 COPY ml/models/*.py ml/models/
+COPY ml/tools/*.py ml/tools/
+COPY ml/prompts_v2/*.txt ml/prompts_v2/
+COPY backend/limits/*.py backend/limits/
+COPY backend/guards/*.py backend/guards/
+COPY database/003_limits.sql database/
 COPY ml/tracing/*.py ml/tracing/
 COPY --from=weights /model.gguf /app/model.gguf
 COPY database/schema.sql database/

@@ -46,6 +46,7 @@ export type Message = {
     | "qwen"
     | "guide"
     | "sample"
+    | "cache"
     | "fallback"
     | "gateway"
     | "SmolLM2-135M-Instruct-Q8_0";

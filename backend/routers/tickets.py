@@ -96,16 +96,13 @@ def routes(desk):
     def create(session: Session, payload: Create):
         if identify(session)[1] == "admin":
             raise HTTPException(403, "Нужен профиль заявителя")
-        if payload.object_ref:
-            raise HTTPException(
-                422, "Прототип использует только объект учебного профиля"
-            )
         return change(
             session,
             action="create",
             text=payload.message,
             client_key=payload.client_key,
             suggestion=payload.suggestion,
+            target=payload.object_ref,
         )
 
     @router.get("/{id}")

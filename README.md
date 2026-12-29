@@ -1,8 +1,14 @@
 # lms support
 
+**[ЛР4 · Инфраструктура и 19 проверок](docs/lab4.md)** · [PR №4](https://github.com/Millitarian/sii-lms-support/pull/4) · [Эксперименты](docs/experiments/lab4.md) · [Мониторинг](monitoring/) · [Сборка, выпуск и откат](docs/environments.md)
+
+Для ЛР4 выполните `docker compose -f compose.yml up --build --wait -d`, затем откройте [чат](http://127.0.0.1:8084/#chat) и [инбокс](http://127.0.0.1:8084/#inbox). Отдельная тестовая среда запускается через `docker compose -f compose.yml -f compose.staging.yml --profile monitor up --build --wait -d`. [Staging](http://127.0.0.1:8085/) · [Grafana](http://127.0.0.1:3004/d/lms4/support).
+
+## Предыдущие лабораторные
+
 **[ЛР3 · Прототип и 14 критериев](docs/lab3.md)** · [ЛР2 · зафиксированная версия](https://github.com/Millitarian/sii-lms-support/tree/lab2-v1) · [PR №2](https://github.com/Millitarian/sii-lms-support/pull/2)
 
-Для ЛР3 выполните `docker compose up --build --wait -d` и откройте [чат](http://127.0.0.1:8083/#chat) или [инбокс](http://127.0.0.1:8083/#inbox). При первой сборке Docker скачает веса и соберёт библиотеку для CPU. Отдельный ключ не требуется. На старте инбокс пуст. Для проверки создайте обращение в чате. [Подключение шлюза и проверка заявки](docs/lab3.md).
+Для ЛР3 в [зафиксированной версии lab3-v1](https://github.com/Millitarian/sii-lms-support/tree/lab3-v1) выполните `docker compose up --build --wait -d` и откройте [чат](http://127.0.0.1:8083/#chat) или [инбокс](http://127.0.0.1:8083/#inbox). При первой сборке Docker скачает веса и соберёт библиотеку для CPU. Отдельный ключ не требуется. На старте инбокс пуст. Для проверки создайте обращение в чате. [Подключение шлюза и проверка заявки](docs/lab3.md).
 
 [Сценарии в двух вкладках](docs/use-cases/lab3.md) · [Сравнение двух вариантов](docs/experiments/lab3.md) · [Ноутбук](docs/experiments/lab3.ipynb) · [Карта качества](docs/quality/eval-report-1.md) · [План ЛР4](docs/iteration-notes.md)
 
@@ -12,7 +18,7 @@
 
 [ЛР1 · зафиксированная версия](https://github.com/Millitarian/sii-lms-support/tree/lab1-v1) · [PR №1](https://github.com/Millitarian/sii-lms-support/pull/1) · [Сценарии ЛР2](docs/use-cases/README.md)
 
-**[Открыть общий стенд ЛР3](https://sii-lms-support.onrender.com/)** · [Чат заявителя](https://sii-lms-support.onrender.com/#chat) · [Инбокс администратора](https://sii-lms-support.onrender.com/#inbox) · [Готовность](https://sii-lms-support.onrender.com/health) · [Лабораторные и PR](docs/labs.md)
+**[Открыть общий стенд](https://sii-lms-support.onrender.com/)** · [Чат заявителя](https://sii-lms-support.onrender.com/#chat) · [Инбокс администратора](https://sii-lms-support.onrender.com/#inbox) · [Готовность](https://sii-lms-support.onrender.com/health) · [Лабораторные и PR](docs/labs.md)
 
 Откройте обе вкладки в одном браузере. В новом обращении спросите «Что такое ТФ?», раскройте источник и позовите администратора. Ответьте во входящих и закройте заявку. Для проверки истории откройте [закрытые обращения](https://sii-lms-support.onrender.com/#closed).
 

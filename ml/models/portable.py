@@ -16,7 +16,7 @@ def prepare(item):
     message = item["message"]
     urgent = bool(
         re.search(
-            r"вся группа|у всех|всей групп|массов|через \d+ мин|до .{0,30}\d+ мин|занятие уже",
+            r"вся группа|у всех|всей групп|массов|через \d+ мин|до .{0,30}\d+ мин|занятие уже|групп[аеы]?.{0,35}(начать занятие|белый экран|заблокирован)|до конца .{0,25}(пять|десять|несколько) минут",
             message + " " + item["facts"],
             re.I,
         )
@@ -34,6 +34,17 @@ def prepare(item):
         topic, action, _, _ = rules(
             message, item["role"], [], [], "тип «Предложение»" in item["facts"]
         )
+        if action == "clarify":
+            topic = "editing" if item["role"] == "editor" else "incident"
+        if re.search(r"следующ\w* курс", message, re.I) and not docs:
+            topic = "access"
+        if "открыто заново" in item["facts"].lower():
+            if re.search(r"практик|оценк", message, re.I):
+                topic = "practice"
+            elif re.search(
+                r"аттестац|заняти|страниц|сбой", message + " " + item["facts"], re.I
+            ):
+                topic = "incident"
         route = (
             "clarify"
             if action == "clarify" and not item["clarifications_used"] and not urgent

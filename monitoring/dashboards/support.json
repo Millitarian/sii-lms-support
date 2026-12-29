@@ -1,0 +1,359 @@
+{
+  "title": "lms support · Состояние сервиса",
+  "uid": "lms4",
+  "timezone": "browser",
+  "schemaVersion": 40,
+  "version": 1,
+  "refresh": "15s",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "req",
+        "type": "textbox",
+        "label": "request_id",
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "query": ""
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Обращения",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "support-db"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) as value FROM support_decisions WHERE $__timeFilter(at) AND (${req:sqlstring} = '' OR request_id::text=${req:sqlstring})"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Токены",
+      "type": "stat",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "support-db"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT coalesce(sum(tokens),0) as value FROM support_decisions WHERE $__timeFilter(at) AND (${req:sqlstring} = '' OR request_id::text=${req:sqlstring})"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "Передано человеку",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "support-db"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) FILTER(WHERE route='admin') as value FROM support_decisions WHERE $__timeFilter(at) AND (${req:sqlstring} = '' OR request_id::text=${req:sqlstring})"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "События лимитов",
+      "type": "stat",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "support-db"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) FILTER(WHERE alert IS NOT NULL) as value FROM support_decisions WHERE $__timeFilter(at) AND (${req:sqlstring} = '' OR request_id::text=${req:sqlstring})"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "title": "Задержка сервиса · мс",
+      "type": "timeseries",
+      "id": 5,
+      "datasource": {
+        "type": "postgres",
+        "uid": "support-db"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "SELECT at AS \"time\", elapsed_ms AS \"Время обработки\" FROM support_decisions WHERE $__timeFilter(at) AND (${req:sqlstring} = '' OR request_id::text=${req:sqlstring}) ORDER BY at"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "showPoints": "always",
+            "pointSize": 6
+          }
+        }
+      },
+      "options": {}
+    },
+    {
+      "title": "Решения · нажмите request_id для фильтра",
+      "type": "table",
+      "id": 6,
+      "datasource": {
+        "type": "postgres",
+        "uid": "support-db"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT at AS \"Время\",request_id, route AS \"Маршрут\", priority AS \"Приоритет\", provider AS \"Модель\",tokens AS \"Токены\", elapsed_ms AS \"мс\",alert AS \"Лимит\" FROM support_decisions WHERE $__timeFilter(at) AND (${req:sqlstring} = '' OR request_id::text=${req:sqlstring}) ORDER BY at DESC LIMIT 100"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "request_id"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 325
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Фильтр по заявке",
+                    "url": "/d/lms4/support?var-req=${__value.raw}&from=${__from}&to=${__to}"
+                  },
+                  {
+                    "title": "Локальный журнал OpenTelemetry",
+                    "url": "http://127.0.0.1:8085/traces?request_id=${__value.raw}",
+                    "targetBlank": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "title": "Журнал приложения и оповещения",
+      "type": "table",
+      "id": 7,
+      "datasource": {
+        "type": "postgres",
+        "uid": "support-db"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT at AS \"Время\",request_id::text,component AS \"Этап\",state AS \"Событие\" FROM triage_log WHERE component in ('service','quota','guard') AND $__timeFilter(at) AND (${req:sqlstring} = '' OR request_id::text=${req:sqlstring}) ORDER BY id DESC LIMIT 100"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 24,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "request_id"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 325
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Фильтр по заявке",
+                    "url": "/d/lms4/support?var-req=${__value.raw}&from=${__from}&to=${__to}"
+                  },
+                  {
+                    "title": "Локальный журнал OpenTelemetry",
+                    "url": "http://127.0.0.1:8085/traces?request_id=${__value.raw}",
+                    "targetBlank": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "title": "Трасса вызова · все попытки",
+      "type": "table",
+      "id": 8,
+      "datasource": {
+        "type": "postgres",
+        "uid": "support-db"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT at AS \"Время\",request_id::text,component AS \"Вызов\",state AS \"Результат\",duration_ms AS \"мс\",tokens AS \"Токены\" FROM triage_log WHERE component NOT IN ('service','quota','guard') AND $__timeFilter(at) AND (${req:sqlstring} = '' OR request_id::text=${req:sqlstring}) ORDER BY id DESC LIMIT 100"
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 24,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "request_id"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 325
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Фильтр по заявке",
+                    "url": "/d/lms4/support?var-req=${__value.raw}&from=${__from}&to=${__to}"
+                  },
+                  {
+                    "title": "Локальный журнал OpenTelemetry",
+                    "url": "http://127.0.0.1:8085/traces?request_id=${__value.raw}",
+                    "targetBlank": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
+      }
+    }
+  ]
+}

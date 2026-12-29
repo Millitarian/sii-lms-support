@@ -92,7 +92,7 @@ class GuardChecks(unittest.TestCase):
             data, _ = payload(ticket(name, "Test"), text, False)
             self.assertEqual(expected, [d["id"] for d in data["evidence"]])
 
-    @patch.dict("os.environ", {"SUPPORT_MODEL": "gateway"})
+    @patch.dict("os.environ", {"SUPPORT_MODEL": "gateway", "SUPPORT_TOOL": "0"})
     @patch("ml.models.baseline.gateway", side_effect=TimeoutError())
     def test_timeout(self, mock):
         from ml.tracing.spans import dashboard
