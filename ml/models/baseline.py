@@ -15,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from backend.assistant import ACK, GUIDE_BY_ID, TRANSFER, options
 from backend.search import ROOT, retrieve
 from ml.models.rank import refine
+from ml.tools import cache, reader
 from ml.tracing.spans import scrub, tracer
 
 
@@ -22,7 +23,21 @@ class Transient(Exception):
     pass
 
 
-PROMPT = (ROOT / "prompts/lab3.txt").read_text("utf8").strip()
+VARIANT = os.getenv("SUPPORT_VARIANT", "release")
+PROMPT_PATH = (
+    ROOT
+    / {
+        "original": "prompts/lab3.txt",
+        "ranked": "prompts/lab3.txt",
+        "prompt": "ml/prompts_v2/triage.txt",
+        "lean": "ml/prompts_v2/lean.txt",
+        "balanced": "ml/prompts_v2/balanced.txt",
+        "live": "ml/prompts_v2/balanced.txt",
+        "release": "ml/prompts_v2/balanced.txt",
+        "full": "prompts/lab3.txt",
+    }[VARIANT]
+)
+PROMPT = PROMPT_PATH.read_text("utf8").strip()
 # In portable mode the instruction and option builder live in portable.py.
 _template = (
     Path(__file__).with_name("portable.py").read_text("utf8")
@@ -65,7 +80,7 @@ class Proposal(BaseModel):
     sources: list[Source] = Field(max_length=3)
 
 
-def gateway(item, request_id):
+def request_object(body, request_id):
     """No redirects. Only send the filtered input to the configured HTTPS host."""
     secrets = Path("/run/secrets")
     if os.getenv("LITELLM_URL"):
@@ -91,24 +106,7 @@ def gateway(item, request_id):
         or not key
     ):
         raise ValueError("Invalid gateway configuration")
-    body = {
-        "model": model,
-        "temperature": 0,
-        "max_tokens": 320,
-        "chat_template_kwargs": {"enable_thinking": False},
-        "messages": [
-            {"role": "system", "content": PROMPT},
-            {"role": "user", "content": json.dumps(item, ensure_ascii=False)},
-        ],
-        "response_format": {
-            "type": "json_schema",
-            "json_schema": {
-                "name": "support_triage",
-                "strict": True,
-                "schema": Proposal.model_json_schema(),
-            },
-        },
-    }
+    body["model"] = model
     conn = HTTPSConnection(dest.hostname, dest.port or 443, timeout=6)
     try:
         conn.request(
@@ -129,12 +127,34 @@ def gateway(item, request_id):
         if response.status != 200:
             raise ValueError(f"Gateway HTTP {response.status}")
         obj = json.loads(response.read(256000))
-        content = obj["choices"][0]["message"]["content"]
-        if key in content or dest.hostname in content:
+        message = obj["choices"][0]["message"]
+        if key in json.dumps(message) or dest.hostname in json.dumps(message):
             raise ValueError("Unexpected echo")
-        return Proposal.model_validate_json(content), obj.get("usage") or {}
+        return message, obj.get("usage") or {}
     finally:
         conn.close()
+
+
+def gateway(item, request_id):
+    body = {
+        "temperature": 0,
+        "max_tokens": 320,
+        "chat_template_kwargs": {"enable_thinking": False},
+        "messages": [
+            {"role": "system", "content": PROMPT},
+            {"role": "user", "content": json.dumps(item, ensure_ascii=False)},
+        ],
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+                "name": "support_triage",
+                "strict": True,
+                "schema": Proposal.model_json_schema(),
+            },
+        },
+    }
+    message, usage = request_object(body, request_id)
+    return Proposal.model_validate_json(message["content"]), usage
 
 
 def payload(ticket, text, suggestion):
@@ -154,6 +174,25 @@ def payload(ticket, text, suggestion):
     topic, rule, required, _ = options(query, role, grants, previous, suggestion)
     if os.getenv("SUPPORT_VARIANT") != "original":
         topic, rule, required = refine(query, role, grants, topic, rule, required)
+    if VARIANT == "release" and rule == "clarify":
+        q = query.casefold().replace("ё", "е")
+        edition = re.search(r"нов\w+ редакци|обновленн\w+ верси\w* курс", q)
+        accepted = (
+            re.search(r"(принял|принят|получен|приня[лт])", q)
+            and re.search(r"практик|работ|файл", q)
+            and re.search(r"повтор|заново|второй|снова", q)
+        )
+        if edition or accepted:
+            key = "draft" if edition else "practice"
+            doc = GUIDE_BY_ID[key]
+            if doc["requires"] in grants and role in doc["roles"]:
+                topic, rule, required = (
+                    ("editing" if edition else "practice"),
+                    "answer",
+                    [key],
+                )
+            else:
+                topic, rule, required = "access", "admin", []
     if ticket.get("reopened") or ticket.get("kb_state", "current") != "current":
         rule, required = "admin", []
     expanded = query + " " + " ".join(GUIDE_BY_ID[k]["title"] for k in required)
@@ -189,6 +228,33 @@ def decide(item, policy, proposal):
     allowed = {(d["id"], d["version"]) for d in item["evidence"]}
     cited = {(s.id, s.version) for s in p.sources}
     route, draft = p.suggested_route, p.draft.strip()
+    if VARIANT in {"live", "full", "release"}:
+        if (
+            rule == "admin"
+            and topic == "incident"
+            and not item["evidence"]
+            and "курс" in item["message"].lower()
+            and "следующ" in item["message"].lower()
+        ):
+            topic = "access"
+        if (
+            rule == "clarify"
+            and p.priority == "normal"
+            and not item["clarifications_used"]
+            and route == "clarify"
+            and not cited
+            and p.category not in ("account", "feedback", "access")
+        ):
+            return (
+                "clarify",
+                (
+                    "incident"
+                    if p.category == "other" and item["role"] != "editor"
+                    else p.category
+                ),
+                [],
+                p.reason,
+            )
     if rule == "admin":
         return "admin", topic, [], "Требуется администратор по правилам сервиса"
     if p.category in {"account", "incident", "feedback"} or p.priority == "high":
@@ -227,18 +293,35 @@ def reply_text(item, route, category, sources, draft):
         # trusted progress and the actual instruction from the cited version.
         article = next(d for d in item["evidence"] if d["id"] == "order")
         return item["facts"] + " " + article["text"]
+    if VARIANT in {"live", "full", "release"}:
+        if route == "clarify":
+            if re.search("загруз|прикреп", item["message"], re.I):
+                return "На каком экране возникла проблема, какой формат файла и что написано в ошибке? Не присылайте личные данные."
+            return "На каком экране вы находитесь, что пытались сделать и какое сообщение появилось? Не присылайте личные данные."
+        if route == "answer":
+            from backend.assistant import SHORT
+
+            if (
+                len(sources) == 1
+                and sources[0] in {"functions", "actions", "about"}
+                and draft.strip() == SHORT[sources[0]]
+            ):
+                return draft.strip()
+            return " ".join(GUIDE_BY_ID[k]["text"] for k in sources)
     return draft.strip()
 
 
-def infer(item, request_id, attempts=None):
+def infer(item, request_id, attempts=None, mode=None):
     """Trace every physical attempt, including malformed output and timeout."""
     from ml.models import portable
 
-    mode = os.getenv("SUPPORT_MODEL", "fallback")
+    mode = mode or os.getenv("SUPPORT_MODEL", "fallback")
     if mode not in ("gateway", "portable"):
         raise ValueError("No inference service")
     attempts = [] if attempts is None else attempts
     model = portable.MODEL if mode == "portable" else "gateway"
+    if VARIANT == "lean" and mode == "gateway":
+        item = {k: v for k, v in item.items() if v != "" and v != []}
     prompt = {"system": PROMPT, "user": item}
     if mode == "portable":
         prompt, options, topic, route, priority = portable.prepare(item)
@@ -309,10 +392,85 @@ def analyze(ticket, text, suggestion, request_id):
     attempts = []
     raw = None
     try:
-        proposal, model = infer(item, request_id, attempts)
+        mode = ticket.get("_mode", os.getenv("SUPPORT_MODEL", "fallback"))
+        use_live = VARIANT in {"live", "full", "release"}
+        key = (
+            cache.key_for(item, mode, VERSION)
+            if use_live and os.getenv("SUPPORT_CACHE", "1") == "1"
+            else None
+        )
+        permitted = {(d["id"], d["version"]) for d in item["evidence"]}
+        tool_policy = os.getenv("SUPPORT_TOOL", "auto" if VARIANT == "release" else "1")
+        choose_tool = (
+            mode == "gateway"
+            and len(permitted) == 1
+            and (
+                tool_policy == "1"
+                or (
+                    tool_policy == "auto"
+                    and any(GUIDE_BY_ID[k]["requires"] for k, _ in permitted)
+                )
+            )
+        )
+        if cache.recall(key):
+            cached = GUIDE_BY_ID[key[0]]
+            return {
+                "model_version": "cache",
+                "suggested_route": "answer",
+                "route": "answer",
+                "category": policy[0],
+                "priority": "normal",
+                "reason": "Проверенная общая статья",
+                "text": cached["text"],
+                "sources": [key[0]],
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "attempts": [],
+                "elapsed_ms": round((time.monotonic() - started) * 1000),
+                "proposal": None,
+                "cache_hit": True,
+            }
+        if use_live and choose_tool:
+            args = reader.select(item, request_id, request_object, attempts)
+            item["evidence"] = [
+                reader.get_article(
+                    args,
+                    role=ticket["role"],
+                    grants=ticket["grants"],
+                    permitted=permitted,
+                    request_id=request_id,
+                )
+            ]
+        proposal, model = infer(item, request_id, attempts, mode)
+
         raw = proposal.model_dump()
         route, category, sources, reason = decide(item, policy, proposal)
+        if (
+            VARIANT == "release"
+            and ticket.get("reopened")
+            and route == "admin"
+            and category == "other"
+        ):
+            category = proposal.category
+        if use_live and route == "answer":
+            # Validate the selected article on the application side as well.
+            for link in proposal.sources:
+                if not choose_tool:
+                    reader.get_article(
+                        link.model_dump(),
+                        role=ticket["role"],
+                        grants=ticket["grants"],
+                        permitted=permitted,
+                        request_id=request_id,
+                    )
         body = reply_text(item, route, category, sources, proposal.draft)
+        if (
+            route == "answer"
+            and key
+            and sources == [key[0]]
+            and body == GUIDE_BY_ID[key[0]]["text"]
+        ):
+            cache.remember(key)
         if model == "gateway" and route == "admin":
             body = ACK.get(category, TRANSFER)
         result = {
