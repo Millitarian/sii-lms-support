@@ -1,0 +1,36 @@
+name: Publish verified main
+on:
+  workflow_call:
+    secrets:
+      RENDER_DEPLOY_HOOK:
+        required: false
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Restore the preceding stand tree
+        required: true
+        type: choice
+        options: [rollback]
+permissions:
+  contents: write
+concurrency:
+  group: render-stand
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 22
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Advance stand, check exact deployed revision and smoke test
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          MVP_URL: https://sii-lms-support.onrender.com
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/release.py
+          python tests/mvp_smoke.py

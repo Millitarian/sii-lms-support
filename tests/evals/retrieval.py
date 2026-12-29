@@ -13,6 +13,9 @@ from ml.models.baseline import payload  # noqa: E402
 
 
 def measure(variant):
+    from ml.models import baseline
+
+    baseline.VARIANT = variant
     os.environ["SUPPORT_VARIANT"] = variant
     rows = []
     for sample in read(V1.with_name("v2.json")):
