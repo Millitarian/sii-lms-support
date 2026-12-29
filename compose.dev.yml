@@ -1,0 +1,19 @@
+services:
+  demo:
+    build: .
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-8080}:8080"
+    environment:
+      DESK_DB: /state/desk.sqlite3
+    volumes:
+      - tickets:/state
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/health', timeout=2).read()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  tickets:

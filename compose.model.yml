@@ -1,0 +1,28 @@
+# Optional CPU inference. Only the demo container can reach the model.
+services:
+  demo:
+    environment:
+      SUPPORT_MODEL: qwen
+    networks: [default, inference]
+    depends_on:
+      model:
+        condition: service_healthy
+  model:
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:f4f011fbe563d864a1cac994d9f12962c58ce6b2cc62eaf75da758a85e2fb6b2
+    networks: [inference]
+    volumes:
+      - type: bind
+        source: ${SUPPORT_GGUF:-../.local/Qwen3-0.6B-Q8_0.gguf}
+        target: /models/support.gguf
+        read_only: true
+        bind:
+          create_host_path: false
+    command: ["-m", "/models/support.gguf", "--host", "0.0.0.0", "--port", "8080", "-c", "2048", "-t", "5", "-np", "1", "--no-webui", "--log-disable"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+networks:
+  inference:
+    internal: true

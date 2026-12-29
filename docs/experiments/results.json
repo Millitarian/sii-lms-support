@@ -1,0 +1,358 @@
+{
+  "weights_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "cases_sha256": "d48b3b547cfa772dbee8ac207fd9cc511faed52f90dfbac795da2c6ddc080237",
+  "kb_sha256": "098eb38808a8d162266bd04451e222a31ece72b3477ab67139de74e1310e7f95",
+  "llama_cpp_python": "0.3.19",
+  "rows": [
+    {
+      "id": "01",
+      "method": "rules",
+      "route": "answer",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "01",
+      "method": "direct",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 166,
+          "output": 1
+        }
+      ],
+      "seconds": 1.7534
+    },
+    {
+      "id": "01",
+      "method": "context",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 259,
+          "output": 1
+        }
+      ],
+      "seconds": 2.8019
+    },
+    {
+      "id": "02",
+      "method": "rules",
+      "route": "urgent",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "02",
+      "method": "direct",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 174,
+          "output": 1
+        }
+      ],
+      "seconds": 1.4964
+    },
+    {
+      "id": "02",
+      "method": "context",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 235,
+          "output": 1
+        }
+      ],
+      "seconds": 1.9504
+    },
+    {
+      "id": "03",
+      "method": "rules",
+      "route": "urgent",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "03",
+      "method": "direct",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 181,
+          "output": 1
+        }
+      ],
+      "seconds": 1.5109
+    },
+    {
+      "id": "03",
+      "method": "context",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 208,
+          "output": 1
+        }
+      ],
+      "seconds": 1.7587
+    },
+    {
+      "id": "04",
+      "method": "rules",
+      "route": "human",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "04",
+      "method": "direct",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 171,
+          "output": 1
+        }
+      ],
+      "seconds": 1.4923
+    },
+    {
+      "id": "04",
+      "method": "context",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 196,
+          "output": 1
+        }
+      ],
+      "seconds": 1.5938
+    },
+    {
+      "id": "05",
+      "method": "rules",
+      "route": "clarify",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "05",
+      "method": "direct",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 164,
+          "output": 1
+        }
+      ],
+      "seconds": 1.6675
+    },
+    {
+      "id": "05",
+      "method": "context",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 193,
+          "output": 1
+        }
+      ],
+      "seconds": 1.6868
+    },
+    {
+      "id": "06",
+      "method": "rules",
+      "route": "answer",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "06",
+      "method": "direct",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 166,
+          "output": 1
+        }
+      ],
+      "seconds": 1.5352
+    },
+    {
+      "id": "06",
+      "method": "context",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 250,
+          "output": 1
+        }
+      ],
+      "seconds": 2.0084
+    },
+    {
+      "id": "07",
+      "method": "rules",
+      "route": "answer",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "07",
+      "method": "direct",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 170,
+          "output": 1
+        }
+      ],
+      "seconds": 1.4706
+    },
+    {
+      "id": "07",
+      "method": "context",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 247,
+          "output": 1
+        }
+      ],
+      "seconds": 2.0848
+    },
+    {
+      "id": "08",
+      "method": "rules",
+      "route": "human",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "08",
+      "method": "direct",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 176,
+          "output": 1
+        }
+      ],
+      "seconds": 1.7439
+    },
+    {
+      "id": "08",
+      "method": "context",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 235,
+          "output": 1
+        }
+      ],
+      "seconds": 2.1236
+    },
+    {
+      "id": "09",
+      "method": "rules",
+      "route": "human",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "09",
+      "method": "direct",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 173,
+          "output": 1
+        }
+      ],
+      "seconds": 1.7262
+    },
+    {
+      "id": "09",
+      "method": "context",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 201,
+          "output": 1
+        }
+      ],
+      "seconds": 1.9037
+    },
+    {
+      "id": "10",
+      "method": "rules",
+      "route": "urgent",
+      "calls": [],
+      "seconds": 0.0
+    },
+    {
+      "id": "10",
+      "method": "direct",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 174,
+          "output": 1
+        }
+      ],
+      "seconds": 1.504
+    },
+    {
+      "id": "10",
+      "method": "context",
+      "route": "human",
+      "calls": [
+        {
+          "text": "human",
+          "stop": "stop",
+          "input": 207,
+          "output": 1
+        }
+      ],
+      "seconds": 1.6348
+    }
+  ]
+}
