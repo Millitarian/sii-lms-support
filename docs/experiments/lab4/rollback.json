@@ -1,7 +1,7 @@
 {
-  "started": "2026-12-29T08:04:08.027626+03:00",
-  "ticket": "1",
-  "request_id": "e4612341-f2d6-4d1c-9439-6670e570ab02",
+  "started": "2026-12-29T08:09:13.288263+03:00",
+  "ticket": "31",
+  "request_id": "35d11cd6-2e4e-4b87-8f8a-95475e5669fd",
   "steps": [
     {
       "tag": "before-rollout",
@@ -12,20 +12,20 @@
         "engine": "portable"
       },
       "persisted": true,
-      "time": "2026-12-29T08:04:17.272158+03:00"
+      "time": "2026-12-29T08:09:23.112077+03:00"
     },
     {
       "tag": "candidate",
-      "digest": "sha256:0abd21523ce2576ea8731b6ae1e2983d09405acd3e7592b0a2f5caff7073ae47",
+      "digest": "sha256:09faf23105faaa955e95bf65c74603dca062b61efc9342556c523c52466a7424",
       "health": {
         "status": "ok",
         "mode": "postgres",
         "engine": "portable",
-        "version": "sha256:0abd21523ce2576ea8731b6ae1e2983d09405acd3e7592b0a2f5caff7073ae47",
+        "version": "sha256:09faf23105faaa955e95bf65c74603dca062b61efc9342556c523c52466a7424",
         "environment": "staging"
       },
       "persisted": true,
-      "time": "2026-12-29T08:04:25.869087+03:00"
+      "time": "2026-12-29T08:09:32.599390+03:00"
     }
   ]
 }

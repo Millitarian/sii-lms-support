@@ -19,7 +19,7 @@ class RejectRedirect(HTTPRedirectHandler):
 
 def notify(hook):
     if not hook:
-        print("Waiting for automatic deployment on stand")
+        print("Stand is ready. Waiting for Render (manual or On Commit).")
         return
     url = urlsplit(hook)
     if (
@@ -40,7 +40,12 @@ def notify(hook):
 
 
 def promote(sha, event):
-    git("fetch", "origin", "main", "stand")
+    git(
+        "fetch",
+        "origin",
+        "refs/heads/main:refs/remotes/origin/main",
+        "refs/heads/stand:refs/remotes/origin/stand",
+    )
     if git("rev-parse", "origin/main") != sha:
         raise RuntimeError("A newer main exists")
     previous = git("rev-parse", "origin/stand")

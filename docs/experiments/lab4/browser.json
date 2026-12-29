@@ -1,0 +1,136 @@
+{
+  "started": "2026-12-29T08:10:33.115362+03:00",
+  "ended": "2026-12-29T08:10:46.745020+03:00",
+  "local_build": "sha256:09faf23105faaa955e95bf65c74603dca062b61efc9342556c523c52466a7424",
+  "browser": "147.0.7727.15",
+  "stand": "http://127.0.0.1:8085/",
+  "tickets": [
+    "32",
+    "33",
+    "34"
+  ],
+  "steps": [
+    {
+      "ms": 1398,
+      "engine": "SmolLM2-135M-Instruct-Q8_0",
+      "request_id": "934179cc-bd42-4b17-ab21-dfeea52922f0",
+      "action": "create",
+      "http": 200,
+      "id": "32",
+      "status": "open",
+      "route": "answer",
+      "category": "competency",
+      "revision": 2
+    },
+    {
+      "ms": 85,
+      "engine": null,
+      "request_id": "934179cc-bd42-4b17-ab21-dfeea52922f0",
+      "action": "confirm",
+      "http": 200,
+      "id": "32",
+      "status": "closed",
+      "route": "answer",
+      "category": "competency",
+      "revision": 3
+    },
+    {
+      "ms": 796,
+      "engine": "SmolLM2-135M-Instruct-Q8_0",
+      "request_id": "954dc99c-951d-4ca3-84f6-6abdc9efdce3",
+      "action": "create",
+      "http": 200,
+      "id": "33",
+      "status": "open",
+      "route": "clarify",
+      "category": "incident",
+      "revision": 2
+    },
+    {
+      "ms": 579,
+      "engine": "SmolLM2-135M-Instruct-Q8_0",
+      "request_id": "a34758cc-c388-4f17-be6e-387bb12e1994",
+      "action": "send",
+      "http": 200,
+      "id": "33",
+      "status": "open",
+      "route": "admin",
+      "category": "incident",
+      "revision": 4
+    },
+    {
+      "ms": 1079,
+      "engine": "SmolLM2-135M-Instruct-Q8_0",
+      "request_id": "9a3ef283-c209-4cf9-8401-06ea35f6373e",
+      "action": "create",
+      "http": 200,
+      "id": "34",
+      "status": "open",
+      "route": "admin",
+      "category": "account",
+      "revision": 2
+    },
+    {
+      "ms": 87,
+      "engine": null,
+      "request_id": "9a3ef283-c209-4cf9-8401-06ea35f6373e",
+      "action": "send",
+      "http": 200,
+      "id": "34",
+      "status": "open",
+      "route": "admin",
+      "category": "account",
+      "revision": 3
+    },
+    {
+      "ms": 88,
+      "engine": null,
+      "request_id": "9a3ef283-c209-4cf9-8401-06ea35f6373e",
+      "action": "close",
+      "http": 200,
+      "id": "34",
+      "status": "closed",
+      "route": "admin",
+      "category": "account",
+      "revision": 4
+    },
+    {
+      "ms": 68,
+      "engine": null,
+      "request_id": "9a3ef283-c209-4cf9-8401-06ea35f6373e",
+      "action": "reopen",
+      "http": 200,
+      "id": "34",
+      "status": "open",
+      "route": "admin",
+      "category": "account",
+      "revision": 5
+    },
+    {
+      "ms": 96,
+      "engine": null,
+      "request_id": "9a3ef283-c209-4cf9-8401-06ea35f6373e",
+      "action": "send",
+      "http": 200,
+      "id": "34",
+      "status": "open",
+      "route": "admin",
+      "category": "account",
+      "revision": 6
+    }
+  ],
+  "screens": [
+    "01-source",
+    "01-confirm",
+    "02-question",
+    "02-inbox",
+    "03-transfer",
+    "03-inbox",
+    "04-closed",
+    "04-inbox",
+    "04-settled",
+    "04-refresh"
+  ],
+  "http_or_page_errors": [],
+  "observations": []
+}
