@@ -8,6 +8,9 @@ from psycopg.rows import dict_row
 from backend import triage
 from backend.assistant import GUIDE_BY_ID
 from backend.desk import PROFILES, Conflict, ticket, update
+from backend.guards.access import visible_sources
+from backend.guards.state import current, refresh
+from backend.limits.daily import reserve, settle
 from backend.search import ROOT
 
 
@@ -55,7 +58,7 @@ def load(db, row):
             )
             t["request_id"] = msg["request_id"]
         t["messages"].append(msg)
-    return t
+    return refresh(db, row, t)
 
 
 def store_message(db, number, revision, author, text, decision=None):
@@ -112,7 +115,19 @@ def finish(db, request_id, answer):
         "SELECT * FROM tickets WHERE id=%s FOR UPDATE", (number,)
     ).fetchone()
     stale = row["revision"] != job["revision"] or row["status"] != "open"
+    if not visible_sources(
+        answer["sources"], PROFILES[row["profile"]][1], current(db, row)
+    ):
+        answer = {
+            **answer,
+            **{
+                k: v
+                for k, v in triage.unavailable("access").items()
+                if k not in ("elapsed_ms", "input_tokens", "output_tokens")
+            },
+        }
     applied = "discarded" if stale else answer["route"]
+    settle(db, request_id, answer, applied)
     decision = db.execute(
         """INSERT INTO decisions(ticket_id,revision,request_id,suggested_route,
         applied_route,priority,reason,model_version,elapsed_ms,prompt_version,input_tokens,output_tokens)
@@ -163,6 +178,9 @@ class PostgresDesk:
             if not db.execute("SELECT 1 FROM migrations WHERE version=2").fetchone():
                 db.execute((ROOT / "database/002_mvp.sql").read_text("utf8"))
                 db.execute("INSERT INTO migrations VALUES(2)")
+            if not db.execute("SELECT 1 FROM migrations WHERE version=3").fetchone():
+                db.execute((ROOT / "database/003_limits.sql").read_text("utf8"))
+                db.execute("INSERT INTO migrations VALUES(3)")
             for article in GUIDE_BY_ID.values():
                 db.execute(
                     """INSERT INTO articles VALUES (%s,%s,%s,%s,true)
@@ -206,6 +224,7 @@ class PostgresDesk:
         text="",
         suggestion=False,
         client_key=None,
+        target=None,
     ):
         admin = viewer == "admin"
         if not admin and viewer not in PROFILES:
@@ -219,8 +238,8 @@ class PostgresDesk:
                     raise ValueError("Нужны профиль и ключ новой заявки")
                 owner = space + ":" + viewer
                 row = db.execute(
-                    """INSERT INTO tickets (desk,owner_ref,profile,title,client_key,suggestion)
-                    VALUES(%s,%s,%s,%s,%s,%s) ON CONFLICT (owner_ref,client_key) DO NOTHING RETURNING *""",
+                    """INSERT INTO tickets (desk,owner_ref,profile,title,client_key,suggestion,target)
+                    VALUES(%s,%s,%s,%s,%s,%s,%s) ON CONFLICT (owner_ref,client_key) DO NOTHING RETURNING *""",
                     (
                         space,
                         owner,
@@ -228,6 +247,7 @@ class PostgresDesk:
                         " ".join(text.split())[:72],
                         client_key,
                         suggestion,
+                        target,
                     ),
                 ).fetchone()
                 if not row:
@@ -239,10 +259,12 @@ class PostgresDesk:
                     if (
                         t["messages"][0]["text"] != text
                         or row["suggestion"] != suggestion
+                        or row["target"] != target
                     ):
                         raise Conflict
                     return t
                 t = ticket(viewer, row["title"])
+                refresh(db, row, t)
                 store_status(db, row, viewer)
             else:
                 if not key.isascii() or not key.isdigit() or len(key) > 18:
@@ -274,7 +296,12 @@ class PostgresDesk:
                 "INSERT INTO analysis_jobs(request_id,ticket_id,revision) VALUES (%s,%s,%s)",
                 (request_id, number, row["revision"]),
             )
-        result = triage.analyze(t, text, suggestion, request_id)
+            mode = reserve(db, row["owner_ref"], request_id)
+        if mode == "fallback":
+            result = triage.unavailable("other")
+        else:
+            t["_mode"] = mode
+            result = triage.analyze(t, text, suggestion, request_id)
         with self.connect() as db:
             finish(db, request_id, result)
             return load(

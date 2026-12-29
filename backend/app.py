@@ -42,7 +42,17 @@ if public_demo:
 def health():
     if dsn:
         desk.check()
-        return {"status": "ok", "mode": "postgres", "engine": engine}
+        return {
+            "status": "ok",
+            "mode": "postgres",
+            "engine": engine,
+            "version": os.getenv(
+                "RENDER_GIT_COMMIT", os.getenv("APP_REVISION", "development")
+            ),
+            "environment": "render"
+            if public_demo
+            else os.getenv("SUPPORT_ENV", "local"),
+        }
     return {"status": "ok", "mode": "demo", "cases": len(TICKETS)}
 
 
