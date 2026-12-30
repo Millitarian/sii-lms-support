@@ -4,6 +4,8 @@
 
 Для ЛР4 выполните `docker compose -f compose.yml up --build --wait -d`, затем откройте [чат](http://127.0.0.1:8084/#chat) и [инбокс](http://127.0.0.1:8084/#inbox). Отдельная тестовая среда запускается через `docker compose -f compose.yml -f compose.staging.yml --profile monitor up --build --wait -d`. [Staging](http://127.0.0.1:8085/) · [Grafana](http://127.0.0.1:3004/d/lms4/support).
 
+**Второй цикл ЛР4** · [Сравнение моделей и поиска](docs/experiments/lab4-rag.md) · [Локальный запуск E5 и Qwen3.5](docs/rag-local.md). Проверка 340 обработок через сервис и предварительного отбора пяти моделей выполняется командой `python tests/evals/rag_report.py --verify`.
+
 ## Предыдущие лабораторные
 
 **[ЛР3 · Прототип и 14 критериев](docs/lab3.md)** · [ЛР2 · зафиксированная версия](https://github.com/Millitarian/sii-lms-support/tree/lab2-v1) · [PR №2](https://github.com/Millitarian/sii-lms-support/pull/2)
