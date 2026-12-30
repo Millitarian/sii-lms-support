@@ -67,7 +67,9 @@ jobs:
           python tests/lab3_http.py
           docker compose -f compose.yml exec -T app python - < tests/integration4.py
           docker compose -f compose.yml exec -T app python - < tests/guard_contract.py
+          docker compose -f compose.yml exec -T app python - < tests/rag_contract.py
           python tests/evals/ab.py
+          python tests/evals/rag_report.py --verify
       - name: Container log on failure
         if: failure()
         run: docker compose -f compose.dev.yml logs --tail=80

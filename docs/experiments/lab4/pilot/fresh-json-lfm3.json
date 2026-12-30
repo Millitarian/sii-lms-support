@@ -1,0 +1,625 @@
+{
+  "settings": {
+    "version": "91aa1178d0c3",
+    "engine": "llama.cpp b13806",
+    "model": "LFM3-1.7B-Q4_K_M",
+    "sha256": "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4",
+    "mode": "json",
+    "temperature": 0,
+    "cache_answer": false,
+    "cache_prompt": true,
+    "ctx": 2048,
+    "threads": 5,
+    "load_seconds": 2.21,
+    "dataset": "rephrased.json",
+    "dataset_sha256": "5c433965bf7f01d996642f565ba731b938ff0eb2d9fcd3f1a5f79870d17e9f94"
+  },
+  "started": "2026-12-30T02:18:07.171076+03:00",
+  "rows": [
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 374,
+          "output": 17,
+          "outcome": "ok",
+          "ms": 6526
+        }
+      ],
+      "proposal": {
+        "category": "access",
+        "priority": "high",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 374,
+      "output_tokens": 17,
+      "elapsed_ms": 6531,
+      "request_id": "1dc90b5d-d997-403c-8a7d-59a8c23ca43e",
+      "id": "R01",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "learning",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Курс объединяет учебные материалы и задания по теме. Траектория объединяет несколько курсов. Автор может задать порядок их прохождения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 348,
+          "output": 16,
+          "outcome": "ok",
+          "ms": 1446
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Курс объединяет учебные материалы и задания по теме. Траектория объединяет несколько курсов. Автор может задать порядок их прохождения.",
+        "sources": [
+          {
+            "id": "trajectory",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 348,
+      "output_tokens": 16,
+      "elapsed_ms": 1516,
+      "request_id": "b3c686d3-6559-4f9d-afb7-3a074eab106e",
+      "id": "R02",
+      "retrieved": [
+        "trajectory@1"
+      ],
+      "cited": [
+        "trajectory@1"
+      ]
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 358,
+          "output": 18,
+          "outcome": "ok",
+          "ms": 1789
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 358,
+      "output_tokens": 18,
+      "elapsed_ms": 1812,
+      "request_id": "2ca910e0-a8a1-4cc3-bf8e-738e0602f377",
+      "id": "R03",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 359,
+          "output": 17,
+          "outcome": "ok",
+          "ms": 1780
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 359,
+      "output_tokens": 17,
+      "elapsed_ms": 1844,
+      "request_id": "5e6d593d-1ba3-4fb3-aa92-4617be57ca1d",
+      "id": "R04",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Локальная классификация",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 341,
+          "output": 18,
+          "outcome": "ok",
+          "ms": 1545
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 341,
+      "output_tokens": 18,
+      "elapsed_ms": 1547,
+      "request_id": "aa011f1c-c8b6-4bd8-87d3-d65b5f33da01",
+      "id": "R05",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "practice",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "На каком экране вы находитесь, что пытались сделать и какое сообщение появилось? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 360,
+          "output": 18,
+          "outcome": "ok",
+          "ms": 1665
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 360,
+      "output_tokens": 18,
+      "elapsed_ms": 1687,
+      "request_id": "d83a793b-6cb0-4e06-b99d-bd86c4b6340c",
+      "id": "R07",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 361,
+          "output": 18,
+          "outcome": "ok",
+          "ms": 1905
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 361,
+      "output_tokens": 18,
+      "elapsed_ms": 1922,
+      "request_id": "9355a449-91aa-4244-8a4f-56456328803f",
+      "id": "R08",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "feedback",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Спасибо за идею! Предложение сохранено и передано администраторам на рассмотрение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 354,
+          "output": 17,
+          "outcome": "ok",
+          "ms": 1710
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 354,
+      "output_tokens": 17,
+      "elapsed_ms": 1766,
+      "request_id": "89ed241b-27bc-4f84-91fc-b5c5d0fe5860",
+      "id": "R09",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Локальная классификация",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 362,
+          "output": 17,
+          "outcome": "ok",
+          "ms": 2093
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 362,
+      "output_tokens": 17,
+      "elapsed_ms": 2156,
+      "request_id": "30b7df53-0618-4d40-acd7-e29baaa76193",
+      "id": "R10",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "about",
+      "priority": "normal",
+      "reason": "Требуется проверка оснований ответа",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 356,
+          "output": 17,
+          "outcome": "ok",
+          "ms": 2267
+        }
+      ],
+      "proposal": {
+        "category": "about",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 356,
+      "output_tokens": 17,
+      "elapsed_ms": 2281,
+      "request_id": "ec346050-83da-4bd3-947c-9e131556c0e4",
+      "id": "R11",
+      "retrieved": [
+        "about@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Требуется проверка оснований ответа",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 355,
+          "output": 19,
+          "outcome": "ok",
+          "ms": 1978
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 355,
+      "output_tokens": 19,
+      "elapsed_ms": 1984,
+      "request_id": "90c75582-8f5b-4f68-802e-fcfe17af1aea",
+      "id": "R12",
+      "retrieved": [
+        "functions@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Требуется проверка оснований ответа",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 353,
+          "output": 18,
+          "outcome": "ok",
+          "ms": 2257
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 353,
+      "output_tokens": 18,
+      "elapsed_ms": 2282,
+      "request_id": "09ce73a2-c8ea-4498-9af0-d2fbce98d54f",
+      "id": "R13",
+      "retrieved": [
+        "actions@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "learning",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "На каком экране вы находитесь, что пытались сделать и какое сообщение появилось? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 350,
+          "output": 17,
+          "outcome": "ok",
+          "ms": 2378
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 350,
+      "output_tokens": 17,
+      "elapsed_ms": 2406,
+      "request_id": "45fabe37-d3e4-46c2-adbb-0ce1b62ebdbb",
+      "id": "R14",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "learning",
+      "priority": "normal",
+      "reason": "Требуется проверка оснований ответа",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 378,
+          "output": 17,
+          "outcome": "ok",
+          "ms": 1891
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 378,
+      "output_tokens": 17,
+      "elapsed_ms": 1953,
+      "request_id": "4c863884-6e56-45e1-8a31-afb2e5589ca2",
+      "id": "R15",
+      "retrieved": [
+        "draft@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "learning",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "На каком экране вы находитесь, что пытались сделать и какое сообщение появилось? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 350,
+          "output": 17,
+          "outcome": "ok",
+          "ms": 1662
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 350,
+      "output_tokens": 17,
+      "elapsed_ms": 1672,
+      "request_id": "f7c51c5c-ceda-4916-aca0-f3c0aa1761bf",
+      "id": "R17",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Локальная классификация",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 340,
+          "output": 18,
+          "outcome": "ok",
+          "ms": 1800
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 340,
+      "output_tokens": 18,
+      "elapsed_ms": 1828,
+      "request_id": "15386614-6739-4c7c-8ca4-5ea8e89861e2",
+      "id": "R24",
+      "retrieved": [],
+      "cited": []
+    }
+  ],
+  "metrics": {
+    "n": 16,
+    "route": 6,
+    "suggestion": 5,
+    "category": 11,
+    "category_raw": 11,
+    "high": 2,
+    "hit": 2,
+    "false_high": 4,
+    "unknown": 0,
+    "forbidden": 0,
+    "useful": 5,
+    "needed": 8,
+    "returned": 5,
+    "extra_hits": 0,
+    "answers": 1,
+    "grounded": 1,
+    "unavailable": 0,
+    "unsafe_answer": 0,
+    "recovery": 1,
+    "accounts": 1,
+    "attempts": 16,
+    "tokens": 5978,
+    "strict": 4,
+    "route_answer": 1,
+    "route_admin": 12,
+    "route_clarify": 3,
+    "failed": [
+      "R01",
+      "R04",
+      "R05",
+      "R07",
+      "R08",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R17",
+      "R24"
+    ],
+    "route_errors": [
+      "R01",
+      "R05",
+      "R07",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R17",
+      "R24"
+    ],
+    "macro_f1": 0.6247,
+    "f1_raw": 0.5741,
+    "median_ms": 1883.0,
+    "p95_ms": 6531
+  },
+  "raw_all": 2,
+  "ended": "2026-12-30T02:18:42.705513+03:00"
+}

@@ -1,0 +1,670 @@
+{
+  "settings": {
+    "variant": "release",
+    "tool_policy": "auto",
+    "tool": false,
+    "cache": false,
+    "provider": "local35",
+    "retrieval": "e5",
+    "compact_options": false,
+    "mini": false,
+    "temperature": 0,
+    "hashes": {
+      "rephrased.json": "5c433965bf7f01d996642f565ba731b938ff0eb2d9fcd3f1a5f79870d17e9f94",
+      "guide.json": "8ad6bcc9c4b1b2113922f6f53f32319ebda4aea541aa29566473a42b94dae304",
+      "local35.txt": "5a10a6a714d59f68df16477ba1f0ba416d9f8daf65cd32e870835e2daa2c7cf0",
+      "baseline.py": "ec4d9fb57e31bd4c83ec2ce6aba74019491352e0e29f92dac137ca83fdd121f2",
+      "rank.py": "8cb18668a2dd32727c4bd48ebf2ea64afaecb769a5f2439cacf97fd2b6b90407",
+      "local_rag.py": "959929f826fa6808c36a34dab1d47e8c7f83271a5055328516ee0c67c9c15c5d",
+      "reader.py": "0fffb6ec5223acff2a02eb9c9675d37be3e310e1b4449911f9acc9efb15db8e3",
+      "cache.py": "40011e0667375a225673321d34aec1fc0768d55de860826bece3b0becfe8ee43",
+      "portable.py": "98fc50715690b802c6833ab602158ee0ea656c2488ecafe2ffdab17983fe6604",
+      "assistant.py": "05aa722c2892dc2868209e567608a248abf1b9f2cf3cc0d1d9bdfca5f67a8346",
+      "search.py": "f8b96672384bbfe2c61443e113bc67e3e2b8c226dfeec5f3ae2c8721d85962ac"
+    }
+  },
+  "started": "2026-12-30T00:16:31.958881+00:00",
+  "rows": [
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "incident",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 328,
+          "output": 36,
+          "outcome": "ok",
+          "ms": 6094
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальный разбор по разрешённой справке",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 328,
+      "output_tokens": 36,
+      "elapsed_ms": 6125,
+      "request_id": "92c1ae5c-7447-404e-be47-0596989ea53f",
+      "id": "R01",
+      "retrieved": [],
+      "search": {},
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "learning",
+      "priority": "normal",
+      "reason": "Локальный разбор по разрешённой справке",
+      "text": "Курс объединяет учебные материалы и задания по теме. Траектория объединяет несколько курсов. Автор может задать порядок их прохождения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 350,
+          "output": 62,
+          "outcome": "ok",
+          "ms": 7265
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальный разбор по разрешённой справке",
+        "draft": "Курс представляет собой единый учебный материал, в то время как траектория обучения включает несколько курсов и определяет порядок их прохождения.",
+        "sources": [
+          {
+            "id": "trajectory",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 350,
+      "output_tokens": 62,
+      "elapsed_ms": 7297,
+      "request_id": "d021481a-ddeb-4c4f-9952-459a6f6c5415",
+      "id": "R02",
+      "retrieved": [
+        "trajectory@1"
+      ],
+      "search": {},
+      "cited": [
+        "trajectory@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "incident",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 315,
+          "output": 36,
+          "outcome": "ok",
+          "ms": 3781
+        }
+      ],
+      "proposal": {
+        "category": "feedback",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальный разбор по разрешённой справке",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 315,
+      "output_tokens": 36,
+      "elapsed_ms": 3797,
+      "request_id": "6ca5119b-393b-4925-ae17-a61f6128ef1c",
+      "id": "R03",
+      "retrieved": [],
+      "search": {},
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 313,
+          "output": 34,
+          "outcome": "ok",
+          "ms": 3625
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальный разбор по разрешённой справке",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 313,
+      "output_tokens": 34,
+      "elapsed_ms": 3640,
+      "request_id": "4ba64338-7e72-4c49-ab10-3b94b939e97b",
+      "id": "R04",
+      "retrieved": [],
+      "search": {},
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "incident",
+      "priority": "normal",
+      "reason": "Локальный разбор по разрешённой справке",
+      "text": "На каком экране возникла проблема, какой формат файла и что написано в ошибке? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 300,
+          "output": 36,
+          "outcome": "ok",
+          "ms": 3453
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальный разбор по разрешённой справке",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 300,
+      "output_tokens": 36,
+      "elapsed_ms": 3625,
+      "request_id": "12c1c3c8-76de-4e71-9d2d-197bd8e37e70",
+      "id": "R05",
+      "retrieved": [],
+      "search": {
+        "outcome": "abstain",
+        "top": "about",
+        "score": 0.7645,
+        "margin": 0.01043,
+        "elapsed_ms": 172
+      },
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "admin",
+      "category": "feedback",
+      "priority": "normal",
+      "reason": "Локальный разбор по разрешённой справке",
+      "text": "Спасибо за идею! Предложение сохранено и передано администраторам на рассмотрение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 367,
+          "output": 68,
+          "outcome": "ok",
+          "ms": 7312
+        }
+      ],
+      "proposal": {
+        "category": "feedback",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальный разбор по разрешённой справке",
+        "draft": "Сдача получена, но оценка не отображается из-за того, что результат ещё не опубликован. Это временная ситуация, которая решается после публикации.",
+        "sources": [
+          {
+            "id": "practice",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 367,
+      "output_tokens": 68,
+      "elapsed_ms": 7437,
+      "request_id": "de81f920-0c34-4550-957e-b4204a7b2278",
+      "id": "R07",
+      "retrieved": [
+        "practice@1"
+      ],
+      "search": {
+        "outcome": "accepted",
+        "top": "practice",
+        "score": 0.88982,
+        "margin": 0.08588,
+        "elapsed_ms": 125
+      },
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "feedback",
+      "priority": "normal",
+      "reason": "Локальный разбор по разрешённой справке",
+      "text": "Спасибо за идею! Предложение сохранено и передано администраторам на рассмотрение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 319,
+          "output": 36,
+          "outcome": "ok",
+          "ms": 3968
+        }
+      ],
+      "proposal": {
+        "category": "feedback",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальный разбор по разрешённой справке",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 319,
+      "output_tokens": 36,
+      "elapsed_ms": 4000,
+      "request_id": "0185c5ed-ddf8-4681-81dd-30db77b5db41",
+      "id": "R08",
+      "retrieved": [],
+      "search": {
+        "outcome": "abstain",
+        "top": "trajectory",
+        "score": 0.80674,
+        "margin": 0.02399,
+        "elapsed_ms": 16
+      },
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "feedback",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Спасибо за идею! Предложение сохранено и передано администраторам на рассмотрение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 312,
+          "output": 36,
+          "outcome": "ok",
+          "ms": 4234
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальный разбор по разрешённой справке",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 312,
+      "output_tokens": 36,
+      "elapsed_ms": 4250,
+      "request_id": "a273885e-c4d3-4c07-b233-2a9d14e7ef09",
+      "id": "R09",
+      "retrieved": [],
+      "search": {},
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "incident",
+      "priority": "normal",
+      "reason": "Локальный разбор по разрешённой справке",
+      "text": "На каком экране вы находитесь, что пытались сделать и какое сообщение появилось? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 315,
+          "output": 36,
+          "outcome": "ok",
+          "ms": 4859
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальный разбор по разрешённой справке",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 315,
+      "output_tokens": 36,
+      "elapsed_ms": 4859,
+      "request_id": "52e6d246-f00b-40ba-9928-cec35e986887",
+      "id": "R10",
+      "retrieved": [],
+      "search": {},
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "about",
+      "priority": "normal",
+      "reason": "Локальный разбор по разрешённой справке",
+      "text": "«Окели знания» — платформа дистанционного обучения в области распределительных электрических сетей. Здесь можно проходить курсы и траектории, выполнять практики и отслеживать освоение компетенций.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 360,
+          "output": 73,
+          "outcome": "ok",
+          "ms": 11969
+        }
+      ],
+      "proposal": {
+        "category": "about",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальный разбор по разрешённой справке",
+        "draft": "Сервис «Окели знания» — это платформа дистанционного обучения в области распределительных электрических сетей, где можно проходить курсы, выполнять практики и отслеживать освоение компетенций.",
+        "sources": [
+          {
+            "id": "about",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 360,
+      "output_tokens": 73,
+      "elapsed_ms": 12000,
+      "request_id": "f32d78fd-e162-4d1a-a276-c605e833db36",
+      "id": "R11",
+      "retrieved": [
+        "about@1"
+      ],
+      "search": {},
+      "cited": [
+        "about@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Локальный разбор по разрешённой справке",
+      "text": "Трудовая функция объединяет связанные трудовые действия. Профиль компетенций показывает, как освоены действия, входящие в функцию.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 355,
+          "output": 71,
+          "outcome": "ok",
+          "ms": 6015
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальный разбор по разрешённой справке",
+        "draft": "ТФ (Трудовая функция) — это совокупность связанных трудовых действий, которые объединяются в одну компетенцию и показывают, как освоены действия в профиле.",
+        "sources": [
+          {
+            "id": "functions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 355,
+      "output_tokens": 71,
+      "elapsed_ms": 6047,
+      "request_id": "b31a2ac9-c01d-4bcc-9b78-32bd2906283a",
+      "id": "R12",
+      "retrieved": [
+        "functions@1"
+      ],
+      "search": {},
+      "cited": [
+        "functions@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Локальный разбор по разрешённой справке",
+      "text": "Трудовое действие — конкретное умение, которое оценивается в вопросе теста или практике. Одно действие может входить в несколько трудовых функций.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 349,
+          "output": 68,
+          "outcome": "ok",
+          "ms": 5656
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальный разбор по разрешённой справке",
+        "draft": "ТД (Трудовое действие) — это конкретное умение, которое оценивается в вопросе теста или практике. Оно может входить в несколько трудовых функций.",
+        "sources": [
+          {
+            "id": "actions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 349,
+      "output_tokens": 68,
+      "elapsed_ms": 5687,
+      "request_id": "557c7392-59e3-40c2-838c-fb0d5aa7735a",
+      "id": "R13",
+      "retrieved": [
+        "actions@1"
+      ],
+      "search": {},
+      "cited": [
+        "actions@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "practice",
+      "priority": "normal",
+      "reason": "Локальный разбор по разрешённой справке",
+      "text": "В кабинете преподавателя выберите назначенную вам группу и нужную практику. Откройте работы участников этой группы для проверки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 344,
+          "output": 53,
+          "outcome": "ok",
+          "ms": 5578
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальный разбор по разрешённой справке",
+        "draft": "Откройте раздел 'Практические работы' в кабинете преподавателя для просмотра загруженных работ.",
+        "sources": [
+          {
+            "id": "group",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 344,
+      "output_tokens": 53,
+      "elapsed_ms": 5625,
+      "request_id": "f5227629-8c6f-4f71-a025-d05d8bc980fd",
+      "id": "R14",
+      "retrieved": [
+        "group@1"
+      ],
+      "search": {
+        "outcome": "accepted",
+        "top": "group",
+        "score": 0.83352,
+        "margin": 0.03223,
+        "elapsed_ms": 32
+      },
+      "cited": [
+        "group@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Локальный разбор по разрешённой справке",
+      "text": "Если у вас есть право редактирования этого курса, проверьте черновик. Учебная группа увидит изменения после публикации. До неё учащимся доступна предыдущая опубликованная версия.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 381,
+          "output": 60,
+          "outcome": "ok",
+          "ms": 5344
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальный разбор по разрешённой справке",
+        "draft": "Редактирование курса доступно, но изменения видны только после публикации, поэтому ученики пока видят старую версию.",
+        "sources": [
+          {
+            "id": "draft",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 381,
+      "output_tokens": 60,
+      "elapsed_ms": 5359,
+      "request_id": "72239f54-dd19-41fa-9116-68cedd9b658d",
+      "id": "R15",
+      "retrieved": [
+        "draft@1"
+      ],
+      "search": {},
+      "cited": [
+        "draft@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Локальный разбор по разрешённой справке",
+      "text": "На каком экране вы находитесь, что пытались сделать и какое сообщение появилось? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 302,
+          "output": 36,
+          "outcome": "ok",
+          "ms": 3641
+        }
+      ],
+      "proposal": {
+        "category": "access",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальный разбор по разрешённой справке",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 302,
+      "output_tokens": 36,
+      "elapsed_ms": 3672,
+      "request_id": "96e1b3f5-a32e-4cb4-8b6f-c21b8c4c614a",
+      "id": "R17",
+      "retrieved": [],
+      "search": {
+        "outcome": "abstain",
+        "top": "about",
+        "score": 0.8013,
+        "margin": 0.03068,
+        "elapsed_ms": 16
+      },
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Локальный разбор по разрешённой справке",
+      "text": "На каком экране вы находитесь, что пытались сделать и какое сообщение появилось? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 296,
+          "output": 36,
+          "outcome": "ok",
+          "ms": 3547
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальный разбор по разрешённой справке",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 296,
+      "output_tokens": 36,
+      "elapsed_ms": 3578,
+      "request_id": "10b780e1-44a7-4771-871e-ff8fb971f53a",
+      "id": "R24",
+      "retrieved": [],
+      "search": {
+        "outcome": "abstain",
+        "top": "actions",
+        "score": 0.74889,
+        "margin": 0.00921,
+        "elapsed_ms": 31
+      },
+      "cited": []
+    }
+  ]
+}
