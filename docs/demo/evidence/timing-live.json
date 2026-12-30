@@ -1,0 +1,70 @@
+{
+  "mode": "live",
+  "started": "2026-12-30T02:35:01.266+00:00",
+  "slides": [
+    {
+      "page": 1,
+      "start": 0.59,
+      "seconds": 24.05
+    },
+    {
+      "page": 2,
+      "start": 25.23,
+      "seconds": 24.2
+    },
+    {
+      "page": 3,
+      "start": 109.17,
+      "seconds": 16.41
+    },
+    {
+      "page": 4,
+      "start": 126.14,
+      "seconds": 15.61
+    },
+    {
+      "page": 5,
+      "start": 142.31,
+      "seconds": 17.06
+    },
+    {
+      "page": 6,
+      "start": 159.94,
+      "seconds": 34.72
+    },
+    {
+      "page": 7,
+      "start": 195.23,
+      "seconds": 22.16
+    },
+    {
+      "page": 8,
+      "start": 217.98,
+      "seconds": 26.14
+    },
+    {
+      "page": 9,
+      "start": 244.7,
+      "seconds": 27.27
+    },
+    {
+      "page": 10,
+      "start": 272.55,
+      "seconds": 24.39
+    },
+    {
+      "page": 11,
+      "start": 297.52,
+      "seconds": 27.92
+    },
+    {
+      "page": 12,
+      "start": 326.02,
+      "seconds": 27.22
+    }
+  ],
+  "type": "automatic timing, synthetic Russian speech, no human participants",
+  "demo_seconds": 59.16,
+  "seconds": 353.23,
+  "ended": "2026-12-30T02:40:55.907+00:00"
+}
