@@ -1,0 +1,1633 @@
+{
+  "model": "multilingual-e5-small-q8_0",
+  "articles": 9,
+  "dim": 384,
+  "v3": {
+    "stats": {
+      "needed": 30,
+      "total": 69,
+      "median_ms": 25.4,
+      "release": {
+        "top1": 30,
+        "top3": 30,
+        "no_answer_candidates": 0,
+        "missed": []
+      },
+      "lexical": {
+        "top1": 21,
+        "top3": 25,
+        "no_answer_candidates": 13,
+        "missed": [
+          "19",
+          "33",
+          "34",
+          "50",
+          "53"
+        ]
+      },
+      "e5": {
+        "top1": 28,
+        "top3": 30,
+        "no_answer_candidates": 39,
+        "missed": []
+      },
+      "release_plus_e5": {
+        "top1": 30,
+        "top3": 30,
+        "no_answer_candidates": 39,
+        "missed": []
+      }
+    },
+    "rows": [
+      {
+        "id": "01",
+        "local_ms": 33.0,
+        "release": [
+          "order"
+        ],
+        "lexical": [
+          "order",
+          "trajectory"
+        ],
+        "e5": [
+          "order",
+          "trajectory",
+          "about"
+        ],
+        "release_plus_e5": [
+          "order",
+          "trajectory",
+          "about"
+        ]
+      },
+      {
+        "id": "02",
+        "local_ms": 44.6,
+        "release": [
+          "trajectory"
+        ],
+        "lexical": [
+          "trajectory"
+        ],
+        "e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ]
+      },
+      {
+        "id": "03",
+        "local_ms": 57.5,
+        "release": [],
+        "lexical": [
+          "about"
+        ],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ]
+      },
+      {
+        "id": "04",
+        "local_ms": 62.3,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ]
+      },
+      {
+        "id": "05",
+        "local_ms": 54.1,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ]
+      },
+      {
+        "id": "06",
+        "local_ms": 30.7,
+        "release": [],
+        "lexical": [
+          "trajectory"
+        ],
+        "e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ]
+      },
+      {
+        "id": "07",
+        "local_ms": 28.3,
+        "release": [
+          "practice"
+        ],
+        "lexical": [
+          "practice"
+        ],
+        "e5": [
+          "practice",
+          "about",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "practice",
+          "about",
+          "actions"
+        ]
+      },
+      {
+        "id": "08",
+        "local_ms": 46.9,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "trajectory",
+          "about",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "trajectory",
+          "about",
+          "functions"
+        ]
+      },
+      {
+        "id": "09",
+        "local_ms": 29.1,
+        "release": [],
+        "lexical": [
+          "draft"
+        ],
+        "e5": [
+          "draft",
+          "trajectory",
+          "pool"
+        ],
+        "release_plus_e5": [
+          "draft",
+          "trajectory",
+          "pool"
+        ]
+      },
+      {
+        "id": "10",
+        "local_ms": 29.2,
+        "release": [],
+        "lexical": [
+          "actions",
+          "trajectory"
+        ],
+        "e5": [
+          "group",
+          "about",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "group",
+          "about",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "11",
+        "local_ms": 30.5,
+        "release": [
+          "about"
+        ],
+        "lexical": [
+          "about"
+        ],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ]
+      },
+      {
+        "id": "12",
+        "local_ms": 14.3,
+        "release": [
+          "functions"
+        ],
+        "lexical": [
+          "functions"
+        ],
+        "e5": [
+          "functions",
+          "actions",
+          "about"
+        ],
+        "release_plus_e5": [
+          "functions",
+          "actions",
+          "about"
+        ]
+      },
+      {
+        "id": "13",
+        "local_ms": 27.9,
+        "release": [
+          "actions"
+        ],
+        "lexical": [
+          "actions"
+        ],
+        "e5": [
+          "actions",
+          "functions",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "actions",
+          "functions",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "14",
+        "local_ms": 25.0,
+        "release": [
+          "group"
+        ],
+        "lexical": [
+          "group",
+          "about"
+        ],
+        "e5": [
+          "group",
+          "about",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "group",
+          "about",
+          "actions"
+        ]
+      },
+      {
+        "id": "15",
+        "local_ms": 33.3,
+        "release": [
+          "draft"
+        ],
+        "lexical": [
+          "draft"
+        ],
+        "e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ],
+        "release_plus_e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ]
+      },
+      {
+        "id": "16",
+        "local_ms": 33.9,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "trajectory",
+          "about",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "trajectory",
+          "about",
+          "functions"
+        ]
+      },
+      {
+        "id": "17",
+        "local_ms": 30.8,
+        "release": [],
+        "lexical": [
+          "about"
+        ],
+        "e5": [
+          "about",
+          "actions",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "actions",
+          "functions"
+        ]
+      },
+      {
+        "id": "18",
+        "local_ms": 42.5,
+        "release": [
+          "pool"
+        ],
+        "lexical": [
+          "pool",
+          "actions",
+          "trajectory"
+        ],
+        "e5": [
+          "pool",
+          "about",
+          "draft"
+        ],
+        "release_plus_e5": [
+          "pool",
+          "about",
+          "draft"
+        ]
+      },
+      {
+        "id": "19",
+        "local_ms": 28.3,
+        "release": [
+          "draft"
+        ],
+        "lexical": [],
+        "e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ],
+        "release_plus_e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ]
+      },
+      {
+        "id": "20",
+        "local_ms": 38.9,
+        "release": [
+          "practice"
+        ],
+        "lexical": [
+          "practice"
+        ],
+        "e5": [
+          "practice",
+          "actions",
+          "about"
+        ],
+        "release_plus_e5": [
+          "practice",
+          "actions",
+          "about"
+        ]
+      },
+      {
+        "id": "21",
+        "local_ms": 33.9,
+        "release": [
+          "actions"
+        ],
+        "lexical": [
+          "actions"
+        ],
+        "e5": [
+          "about",
+          "functions",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "actions",
+          "about",
+          "functions"
+        ]
+      },
+      {
+        "id": "22",
+        "local_ms": 26.7,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ]
+      },
+      {
+        "id": "23",
+        "local_ms": 27.4,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "pool",
+          "about",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "pool",
+          "about",
+          "actions"
+        ]
+      },
+      {
+        "id": "24",
+        "local_ms": 31.2,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "trajectory",
+          "functions"
+        ]
+      },
+      {
+        "id": "25",
+        "local_ms": 30.2,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ]
+      },
+      {
+        "id": "26",
+        "local_ms": 13.0,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "group",
+          "about",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "group",
+          "about",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "27",
+        "local_ms": 28.5,
+        "release": [],
+        "lexical": [
+          "about"
+        ],
+        "e5": [
+          "about",
+          "actions",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "actions",
+          "functions"
+        ]
+      },
+      {
+        "id": "28",
+        "local_ms": 28.4,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ],
+        "release_plus_e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ]
+      },
+      {
+        "id": "29",
+        "local_ms": 25.4,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "trajectory",
+          "functions"
+        ]
+      },
+      {
+        "id": "30",
+        "local_ms": 22.3,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "group",
+          "about",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "group",
+          "about",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "31",
+        "local_ms": 32.3,
+        "release": [
+          "functions"
+        ],
+        "lexical": [
+          "actions",
+          "functions",
+          "trajectory"
+        ],
+        "e5": [
+          "functions",
+          "actions",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "functions",
+          "actions",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "32",
+        "local_ms": 32.1,
+        "release": [
+          "pool"
+        ],
+        "lexical": [
+          "pool"
+        ],
+        "e5": [
+          "pool",
+          "actions",
+          "draft"
+        ],
+        "release_plus_e5": [
+          "pool",
+          "actions",
+          "draft"
+        ]
+      },
+      {
+        "id": "33",
+        "local_ms": 28.7,
+        "release": [
+          "trajectory"
+        ],
+        "lexical": [
+          "about"
+        ],
+        "e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ]
+      },
+      {
+        "id": "34",
+        "local_ms": 24.6,
+        "release": [
+          "about"
+        ],
+        "lexical": [
+          "trajectory"
+        ],
+        "e5": [
+          "about",
+          "actions",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "actions",
+          "functions"
+        ]
+      },
+      {
+        "id": "35",
+        "local_ms": 49.3,
+        "release": [
+          "pool"
+        ],
+        "lexical": [
+          "draft",
+          "pool"
+        ],
+        "e5": [
+          "pool",
+          "draft",
+          "about"
+        ],
+        "release_plus_e5": [
+          "pool",
+          "draft",
+          "about"
+        ]
+      },
+      {
+        "id": "36",
+        "local_ms": 29.4,
+        "release": [
+          "actions"
+        ],
+        "lexical": [
+          "actions",
+          "trajectory"
+        ],
+        "e5": [
+          "actions",
+          "functions",
+          "about"
+        ],
+        "release_plus_e5": [
+          "actions",
+          "functions",
+          "about"
+        ]
+      },
+      {
+        "id": "37",
+        "local_ms": 8.9,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "about",
+          "actions",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "about",
+          "actions",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "38",
+        "local_ms": 9.1,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "draft",
+          "about",
+          "pool"
+        ],
+        "release_plus_e5": [
+          "draft",
+          "about",
+          "pool"
+        ]
+      },
+      {
+        "id": "39",
+        "local_ms": 21.6,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "draft",
+          "about",
+          "pool"
+        ],
+        "release_plus_e5": [
+          "draft",
+          "about",
+          "pool"
+        ]
+      },
+      {
+        "id": "40",
+        "local_ms": 12.5,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "about",
+          "functions",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "about",
+          "functions",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "41",
+        "local_ms": 13.2,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "actions",
+          "trajectory",
+          "about"
+        ],
+        "release_plus_e5": [
+          "actions",
+          "trajectory",
+          "about"
+        ]
+      },
+      {
+        "id": "42",
+        "local_ms": 11.6,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ]
+      },
+      {
+        "id": "43",
+        "local_ms": 13.3,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "group",
+          "about",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "group",
+          "about",
+          "functions"
+        ]
+      },
+      {
+        "id": "44",
+        "local_ms": 26.8,
+        "release": [],
+        "lexical": [
+          "actions",
+          "trajectory"
+        ],
+        "e5": [
+          "actions",
+          "about",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "actions",
+          "about",
+          "functions"
+        ]
+      },
+      {
+        "id": "45",
+        "local_ms": 30.1,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "trajectory",
+          "functions"
+        ]
+      },
+      {
+        "id": "46",
+        "local_ms": 12.4,
+        "release": [
+          "draft"
+        ],
+        "lexical": [
+          "draft"
+        ],
+        "e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ],
+        "release_plus_e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ]
+      },
+      {
+        "id": "47",
+        "local_ms": 10.6,
+        "release": [],
+        "lexical": [
+          "practice"
+        ],
+        "e5": [
+          "practice",
+          "about",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "practice",
+          "about",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "48",
+        "local_ms": 12.0,
+        "release": [
+          "order"
+        ],
+        "lexical": [
+          "order",
+          "trajectory"
+        ],
+        "e5": [
+          "order",
+          "trajectory",
+          "about"
+        ],
+        "release_plus_e5": [
+          "order",
+          "trajectory",
+          "about"
+        ]
+      },
+      {
+        "id": "49",
+        "local_ms": 12.0,
+        "release": [],
+        "lexical": [
+          "about"
+        ],
+        "e5": [
+          "draft",
+          "about",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "draft",
+          "about",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "50",
+        "local_ms": 10.1,
+        "release": [
+          "functions"
+        ],
+        "lexical": [
+          "actions"
+        ],
+        "e5": [
+          "actions",
+          "functions",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "functions",
+          "actions",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "51",
+        "local_ms": 33.7,
+        "release": [],
+        "lexical": [
+          "group"
+        ],
+        "e5": [
+          "group",
+          "about",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "group",
+          "about",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "52",
+        "local_ms": 13.0,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "trajectory",
+          "actions",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "trajectory",
+          "actions",
+          "functions"
+        ]
+      },
+      {
+        "id": "53",
+        "local_ms": 12.3,
+        "release": [
+          "practice"
+        ],
+        "lexical": [],
+        "e5": [
+          "practice",
+          "about",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "practice",
+          "about",
+          "actions"
+        ]
+      },
+      {
+        "id": "54",
+        "local_ms": 11.2,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "trajectory",
+          "functions",
+          "about"
+        ],
+        "release_plus_e5": [
+          "trajectory",
+          "functions",
+          "about"
+        ]
+      },
+      {
+        "id": "55",
+        "local_ms": 9.5,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "draft",
+          "about",
+          "pool"
+        ],
+        "release_plus_e5": [
+          "draft",
+          "about",
+          "pool"
+        ]
+      },
+      {
+        "id": "56",
+        "local_ms": 11.6,
+        "release": [
+          "practice"
+        ],
+        "lexical": [
+          "practice"
+        ],
+        "e5": [
+          "practice",
+          "about",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "practice",
+          "about",
+          "actions"
+        ]
+      },
+      {
+        "id": "57",
+        "local_ms": 14.1,
+        "release": [],
+        "lexical": [
+          "group"
+        ],
+        "e5": [
+          "group",
+          "about",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "group",
+          "about",
+          "functions"
+        ]
+      },
+      {
+        "id": "58",
+        "local_ms": 11.0,
+        "release": [
+          "draft"
+        ],
+        "lexical": [
+          "draft"
+        ],
+        "e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ],
+        "release_plus_e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ]
+      },
+      {
+        "id": "59",
+        "local_ms": 12.9,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "draft",
+          "about",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "draft",
+          "about",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "60",
+        "local_ms": 13.7,
+        "release": [
+          "functions"
+        ],
+        "lexical": [
+          "actions",
+          "about",
+          "functions"
+        ],
+        "e5": [
+          "functions",
+          "actions",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "functions",
+          "actions",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "61",
+        "local_ms": 13.2,
+        "release": [],
+        "lexical": [
+          "actions"
+        ],
+        "e5": [
+          "actions",
+          "trajectory",
+          "about"
+        ],
+        "release_plus_e5": [
+          "actions",
+          "trajectory",
+          "about"
+        ]
+      },
+      {
+        "id": "62",
+        "local_ms": 10.0,
+        "release": [
+          "order"
+        ],
+        "lexical": [
+          "trajectory",
+          "order"
+        ],
+        "e5": [
+          "order",
+          "trajectory",
+          "about"
+        ],
+        "release_plus_e5": [
+          "order",
+          "trajectory",
+          "about"
+        ]
+      },
+      {
+        "id": "63",
+        "local_ms": 11.5,
+        "release": [],
+        "lexical": [
+          "about"
+        ],
+        "e5": [
+          "about",
+          "actions",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "about",
+          "actions",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "64",
+        "local_ms": 11.7,
+        "release": [
+          "trajectory"
+        ],
+        "lexical": [
+          "trajectory",
+          "actions"
+        ],
+        "e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ]
+      },
+      {
+        "id": "65",
+        "local_ms": 9.2,
+        "release": [
+          "group"
+        ],
+        "lexical": [
+          "group"
+        ],
+        "e5": [
+          "group",
+          "actions",
+          "about"
+        ],
+        "release_plus_e5": [
+          "group",
+          "actions",
+          "about"
+        ]
+      },
+      {
+        "id": "66",
+        "local_ms": 10.5,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "about",
+          "actions",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "actions",
+          "functions"
+        ]
+      },
+      {
+        "id": "67",
+        "local_ms": 11.9,
+        "release": [
+          "functions"
+        ],
+        "lexical": [
+          "functions"
+        ],
+        "e5": [
+          "functions",
+          "actions",
+          "about"
+        ],
+        "release_plus_e5": [
+          "functions",
+          "actions",
+          "about"
+        ]
+      },
+      {
+        "id": "68",
+        "local_ms": 33.2,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "draft",
+          "pool",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "draft",
+          "pool",
+          "functions"
+        ]
+      },
+      {
+        "id": "69",
+        "local_ms": 11.2,
+        "release": [
+          "actions"
+        ],
+        "lexical": [
+          "actions"
+        ],
+        "e5": [
+          "actions",
+          "functions",
+          "about"
+        ],
+        "release_plus_e5": [
+          "actions",
+          "functions",
+          "about"
+        ]
+      }
+    ]
+  },
+  "fresh": {
+    "stats": {
+      "needed": 8,
+      "total": 16,
+      "median_ms": 15.95,
+      "release": {
+        "top1": 5,
+        "top3": 5,
+        "no_answer_candidates": 0,
+        "missed": [
+          "R01",
+          "R07",
+          "R14"
+        ]
+      },
+      "lexical": {
+        "top1": 5,
+        "top3": 6,
+        "no_answer_candidates": 2,
+        "missed": [
+          "R02",
+          "R07"
+        ]
+      },
+      "e5": {
+        "top1": 8,
+        "top3": 8,
+        "no_answer_candidates": 8,
+        "missed": []
+      },
+      "release_plus_e5": {
+        "top1": 8,
+        "top3": 8,
+        "no_answer_candidates": 8,
+        "missed": []
+      }
+    },
+    "rows": [
+      {
+        "id": "R01",
+        "local_ms": 14.6,
+        "release": [],
+        "lexical": [
+          "trajectory",
+          "order"
+        ],
+        "e5": [
+          "order",
+          "trajectory",
+          "about"
+        ],
+        "release_plus_e5": [
+          "order",
+          "trajectory",
+          "about"
+        ]
+      },
+      {
+        "id": "R02",
+        "local_ms": 34.8,
+        "release": [
+          "trajectory"
+        ],
+        "lexical": [
+          "about"
+        ],
+        "e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ]
+      },
+      {
+        "id": "R03",
+        "local_ms": 16.2,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "trajectory",
+          "actions",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "trajectory",
+          "actions",
+          "functions"
+        ]
+      },
+      {
+        "id": "R04",
+        "local_ms": 17.9,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "about",
+          "functions",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "about",
+          "functions",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "R05",
+        "local_ms": 10.6,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "trajectory",
+          "functions"
+        ]
+      },
+      {
+        "id": "R07",
+        "local_ms": 32.2,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "practice",
+          "about",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "practice",
+          "about",
+          "actions"
+        ]
+      },
+      {
+        "id": "R08",
+        "local_ms": 15.2,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ]
+      },
+      {
+        "id": "R09",
+        "local_ms": 14.6,
+        "release": [],
+        "lexical": [
+          "trajectory",
+          "draft"
+        ],
+        "e5": [
+          "draft",
+          "trajectory",
+          "pool"
+        ],
+        "release_plus_e5": [
+          "draft",
+          "trajectory",
+          "pool"
+        ]
+      },
+      {
+        "id": "R10",
+        "local_ms": 43.9,
+        "release": [],
+        "lexical": [
+          "group"
+        ],
+        "e5": [
+          "group",
+          "about",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "group",
+          "about",
+          "actions"
+        ]
+      },
+      {
+        "id": "R11",
+        "local_ms": 32.6,
+        "release": [
+          "about"
+        ],
+        "lexical": [
+          "about"
+        ],
+        "e5": [
+          "about",
+          "trajectory",
+          "functions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "trajectory",
+          "functions"
+        ]
+      },
+      {
+        "id": "R12",
+        "local_ms": 14.5,
+        "release": [
+          "functions"
+        ],
+        "lexical": [
+          "functions"
+        ],
+        "e5": [
+          "functions",
+          "about",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "functions",
+          "about",
+          "actions"
+        ]
+      },
+      {
+        "id": "R13",
+        "local_ms": 13.9,
+        "release": [
+          "actions"
+        ],
+        "lexical": [
+          "actions",
+          "trajectory"
+        ],
+        "e5": [
+          "actions",
+          "functions",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "actions",
+          "functions",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "R14",
+        "local_ms": 13.5,
+        "release": [],
+        "lexical": [
+          "group"
+        ],
+        "e5": [
+          "group",
+          "about",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "group",
+          "about",
+          "trajectory"
+        ]
+      },
+      {
+        "id": "R15",
+        "local_ms": 18.2,
+        "release": [
+          "draft"
+        ],
+        "lexical": [
+          "draft",
+          "trajectory"
+        ],
+        "e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ],
+        "release_plus_e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ]
+      },
+      {
+        "id": "R17",
+        "local_ms": 15.7,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "release_plus_e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ]
+      },
+      {
+        "id": "R24",
+        "local_ms": 39.7,
+        "release": [],
+        "lexical": [],
+        "e5": [
+          "actions",
+          "about",
+          "trajectory"
+        ],
+        "release_plus_e5": [
+          "actions",
+          "about",
+          "trajectory"
+        ]
+      }
+    ]
+  }
+}

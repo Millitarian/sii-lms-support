@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: lms support
+    type: file
+    editable: false
+    options:
+      path: /monitoring/dashboards

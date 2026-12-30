@@ -42,6 +42,7 @@ class Analysis(BaseModel):
                 not article
                 or article["version"] != d.version
                 or article["text"] != d.text
+                or article["requires"]
                 or (article["roles"] and self.role not in article["roles"])
             ):
                 raise ValueError("Используйте актуальный разрешённый фрагмент справки")

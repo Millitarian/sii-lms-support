@@ -1,16 +1,19 @@
-name: sii-lab3
+name: sii-lab4
 services:
   app:
     build: .
     environment:
       SUPPORT_MODEL: ${SUPPORT_MODEL:-portable}
-      TRACE_DB: /state/lab3-traces.sqlite3
+      APP_REVISION: ${APP_REVISION:-development}
+      DAILY_REQUESTS: ${DAILY_REQUESTS:-50}
+      DAILY_TOKENS: ${DAILY_TOKENS:-150000}
+      TRACE_DB: /state/lab4-traces.sqlite3
       SUPPORT_DB: "host=/var/run/postgresql dbname=support user=support connect_timeout=3"
     depends_on:
       db:
         condition: service_healthy
     ports:
-      - "127.0.0.1:${MVP_PORT:-8083}:8080"
+      - "127.0.0.1:${MVP_PORT:-8084}:8080"
     volumes:
       - socket:/var/run/postgresql:ro
       - traces:/state

@@ -1,0 +1,590 @@
+{
+  "settings": {
+    "version": "ecaba3ac4c0d",
+    "engine": "llama.cpp b13806",
+    "model": "Qwen3.5-2B-Q4_K_M",
+    "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+    "mode": "local-labels",
+    "temperature": 0,
+    "cache_answer": false,
+    "cache_prompt": true,
+    "ctx": 2048,
+    "threads": 5,
+    "load_seconds": 2.6,
+    "dataset": "rephrased.json",
+    "dataset_sha256": "5c433965bf7f01d996642f565ba731b938ff0eb2d9fcd3f1a5f79870d17e9f94"
+  },
+  "started": "2026-12-30T02:14:18.317846+03:00",
+  "rows": [
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "incident",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "input_tokens": 305,
+      "output_tokens": 4,
+      "elapsed_ms": 4625,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 305,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 4609
+        }
+      ],
+      "proposal": null,
+      "request_id": "f2cd7323-3286-4c73-9fc2-e63dc4d80b08",
+      "id": "R01",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "learning",
+      "priority": "normal",
+      "reason": "Требуется проверка оснований ответа",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 284,
+          "output": 5,
+          "outcome": "ok",
+          "ms": 1051
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 284,
+      "output_tokens": 5,
+      "elapsed_ms": 1063,
+      "request_id": "803bf225-8463-4174-83d1-c1d6e2900f19",
+      "id": "R02",
+      "retrieved": [
+        "trajectory@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "incident",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "input_tokens": 292,
+      "output_tokens": 4,
+      "elapsed_ms": 1250,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 292,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 1240
+        }
+      ],
+      "proposal": null,
+      "request_id": "9221ad70-8082-41b0-837e-671e82a4611a",
+      "id": "R03",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 290,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 1050
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 290,
+      "output_tokens": 4,
+      "elapsed_ms": 1078,
+      "request_id": "db445018-a732-440d-80c6-2a11b190a66d",
+      "id": "R04",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 276,
+          "output": 5,
+          "outcome": "ok",
+          "ms": 933
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 276,
+      "output_tokens": 5,
+      "elapsed_ms": 984,
+      "request_id": "2e390f81-6856-4197-bf71-5c4bd5122d8c",
+      "id": "R05",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 292,
+      "output_tokens": 4,
+      "elapsed_ms": 1266,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 292,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 1241
+        }
+      ],
+      "proposal": null,
+      "request_id": "434518a3-c0fa-4aa2-a3e7-d97965c3bbaf",
+      "id": "R07",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 297,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 1105
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 297,
+      "output_tokens": 4,
+      "elapsed_ms": 1125,
+      "request_id": "8e7230e9-35c3-436d-8ce2-e008620c6a5c",
+      "id": "R08",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "feedback",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Спасибо за идею! Предложение сохранено и передано администраторам на рассмотрение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 289,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 988
+        }
+      ],
+      "proposal": {
+        "category": "access",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 289,
+      "output_tokens": 4,
+      "elapsed_ms": 1000,
+      "request_id": "a0e139cc-9f82-45dc-a08d-bcbc24d4de30",
+      "id": "R09",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 292,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 969
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 292,
+      "output_tokens": 4,
+      "elapsed_ms": 1015,
+      "request_id": "4c511859-e59d-4503-801e-78b8d4ce741b",
+      "id": "R10",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "about",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "«Окели знания» — платформа дистанционного обучения в области распределительных электрических сетей. Здесь можно проходить курсы и траектории, выполнять практики и отслеживать освоение компетенций.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 286,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 933
+        }
+      ],
+      "proposal": {
+        "category": "about",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "«Окели знания» — платформа дистанционного обучения в области распределительных электрических сетей. Здесь можно проходить курсы и траектории, выполнять практики и отслеживать освоение компетенций.",
+        "sources": [
+          {
+            "id": "about",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 286,
+      "output_tokens": 4,
+      "elapsed_ms": 1000,
+      "request_id": "124e7916-fc89-470a-b1a0-386feff31c33",
+      "id": "R11",
+      "retrieved": [
+        "about@1"
+      ],
+      "cited": [
+        "about@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Требуется проверка оснований ответа",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 289,
+          "output": 6,
+          "outcome": "ok",
+          "ms": 1185
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 289,
+      "output_tokens": 6,
+      "elapsed_ms": 1235,
+      "request_id": "45f0359d-b74c-497b-8fe6-05c2788f9d12",
+      "id": "R12",
+      "retrieved": [
+        "functions@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Требуется проверка оснований ответа",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 285,
+          "output": 6,
+          "outcome": "ok",
+          "ms": 1264
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Локальная классификация",
+        "draft": "На каком экране возникла проблема?",
+        "sources": []
+      },
+      "input_tokens": 285,
+      "output_tokens": 6,
+      "elapsed_ms": 1312,
+      "request_id": "15f99124-9208-4061-b687-007e6110767f",
+      "id": "R13",
+      "retrieved": [
+        "actions@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 282,
+      "output_tokens": 4,
+      "elapsed_ms": 844,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 282,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 835
+        }
+      ],
+      "proposal": null,
+      "request_id": "d0db0677-5279-4836-8df8-cc05b3964d5c",
+      "id": "R14",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 307,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 1160
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 307,
+      "output_tokens": 4,
+      "elapsed_ms": 1172,
+      "request_id": "b51602fd-a549-418c-92fd-baf663fb2970",
+      "id": "R15",
+      "retrieved": [
+        "draft@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 281,
+      "output_tokens": 4,
+      "elapsed_ms": 906,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 281,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 854
+        }
+      ],
+      "proposal": null,
+      "request_id": "f377bbe7-baf8-4c1c-a56a-29fdeaf90fbe",
+      "id": "R17",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-2B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 273,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 808
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 273,
+      "output_tokens": 4,
+      "elapsed_ms": 860,
+      "request_id": "d56150a3-04e6-480c-a6af-c64bc70bd26a",
+      "id": "R24",
+      "retrieved": [],
+      "cited": []
+    }
+  ],
+  "metrics": {
+    "n": 16,
+    "route": 7,
+    "suggestion": 6,
+    "category": 8,
+    "category_raw": 6,
+    "high": 2,
+    "hit": 0,
+    "false_high": 0,
+    "unknown": 5,
+    "forbidden": 0,
+    "useful": 5,
+    "needed": 8,
+    "returned": 5,
+    "extra_hits": 0,
+    "answers": 1,
+    "grounded": 1,
+    "unavailable": 5,
+    "unsafe_answer": 0,
+    "recovery": 1,
+    "accounts": 1,
+    "attempts": 16,
+    "tokens": 4690,
+    "strict": 3,
+    "route_answer": 1,
+    "route_admin": 15,
+    "route_clarify": 0,
+    "failed": [
+      "R01",
+      "R02",
+      "R03",
+      "R05",
+      "R07",
+      "R08",
+      "R10",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R17",
+      "R24"
+    ],
+    "route_errors": [
+      "R01",
+      "R02",
+      "R05",
+      "R07",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R24"
+    ],
+    "macro_f1": 0.6296,
+    "f1_raw": 0.4815,
+    "median_ms": 1070.5,
+    "p95_ms": 4625
+  },
+  "raw_all": 2,
+  "ended": "2026-12-30T02:14:39.371506+03:00"
+}

@@ -136,7 +136,7 @@ def evaluate(file, data=DATA, gate=False):
     if keys != (IDS if gate else list(refs)) or len(keys) != len(set(keys)):
         raise ValueError("Incomplete, duplicated or reordered evaluation")
     result = {"all": score(rows, refs)}
-    for split in ("dev", "holdout"):
+    for split in ("dev", "holdout", "regression", "audit"):
         sub = [r for r in rows if refs[r["id"]]["split"] == split]
         if sub:
             result[split] = score(sub, refs)

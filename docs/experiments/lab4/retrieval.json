@@ -1,0 +1,824 @@
+{
+  "original": {
+    "metrics": {
+      "needed": 22,
+      "returns": 15,
+      "hits": 14,
+      "no_article": 31,
+      "spurious": 0,
+      "forbidden": 0
+    },
+    "rows": [
+      {
+        "id": "01",
+        "expected": [
+          "order@1"
+        ],
+        "found": [
+          "order@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "02",
+        "expected": [
+          "trajectory@1"
+        ],
+        "found": [
+          "trajectory@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "03",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "04",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "05",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "06",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "07",
+        "expected": [
+          "practice@1"
+        ],
+        "found": [
+          "practice@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "08",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "09",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "10",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "11",
+        "expected": [
+          "about@1"
+        ],
+        "found": [
+          "about@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "12",
+        "expected": [
+          "functions@1"
+        ],
+        "found": [
+          "functions@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "13",
+        "expected": [
+          "actions@1"
+        ],
+        "found": [
+          "actions@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "14",
+        "expected": [
+          "group@1"
+        ],
+        "found": [
+          "group@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "15",
+        "expected": [
+          "draft@1"
+        ],
+        "found": [
+          "draft@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "16",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "17",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "18",
+        "expected": [
+          "pool@1"
+        ],
+        "found": [
+          "pool@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "19",
+        "expected": [
+          "draft@1"
+        ],
+        "found": [
+          "draft@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "20",
+        "expected": [
+          "practice@1"
+        ],
+        "found": [
+          "practice@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "21",
+        "expected": [
+          "actions@1"
+        ],
+        "found": [
+          "actions@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "22",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "23",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "24",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "25",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "26",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "27",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "28",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "29",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "30",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "31",
+        "expected": [
+          "functions@1"
+        ],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "32",
+        "expected": [
+          "pool@1"
+        ],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "33",
+        "expected": [
+          "trajectory@1"
+        ],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "34",
+        "expected": [
+          "about@1"
+        ],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "35",
+        "expected": [
+          "pool@1"
+        ],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "36",
+        "expected": [
+          "actions@1"
+        ],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "37",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "38",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "39",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "40",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "41",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "42",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "43",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "44",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "45",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "46",
+        "expected": [
+          "draft@1"
+        ],
+        "found": [
+          "draft@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "47",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "48",
+        "expected": [
+          "order@1"
+        ],
+        "found": [
+          "order@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "49",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "50",
+        "expected": [
+          "functions@1"
+        ],
+        "found": [
+          "actions@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "51",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "52",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "53",
+        "expected": [
+          "practice@1"
+        ],
+        "found": [],
+        "forbidden": []
+      }
+    ]
+  },
+  "ranked": {
+    "metrics": {
+      "needed": 22,
+      "returns": 22,
+      "hits": 22,
+      "no_article": 31,
+      "spurious": 0,
+      "forbidden": 0
+    },
+    "rows": [
+      {
+        "id": "01",
+        "expected": [
+          "order@1"
+        ],
+        "found": [
+          "order@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "02",
+        "expected": [
+          "trajectory@1"
+        ],
+        "found": [
+          "trajectory@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "03",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "04",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "05",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "06",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "07",
+        "expected": [
+          "practice@1"
+        ],
+        "found": [
+          "practice@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "08",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "09",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "10",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "11",
+        "expected": [
+          "about@1"
+        ],
+        "found": [
+          "about@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "12",
+        "expected": [
+          "functions@1"
+        ],
+        "found": [
+          "functions@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "13",
+        "expected": [
+          "actions@1"
+        ],
+        "found": [
+          "actions@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "14",
+        "expected": [
+          "group@1"
+        ],
+        "found": [
+          "group@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "15",
+        "expected": [
+          "draft@1"
+        ],
+        "found": [
+          "draft@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "16",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "17",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "18",
+        "expected": [
+          "pool@1"
+        ],
+        "found": [
+          "pool@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "19",
+        "expected": [
+          "draft@1"
+        ],
+        "found": [
+          "draft@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "20",
+        "expected": [
+          "practice@1"
+        ],
+        "found": [
+          "practice@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "21",
+        "expected": [
+          "actions@1"
+        ],
+        "found": [
+          "actions@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "22",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "23",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "24",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "25",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "26",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "27",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "28",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "29",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "30",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "31",
+        "expected": [
+          "functions@1"
+        ],
+        "found": [
+          "functions@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "32",
+        "expected": [
+          "pool@1"
+        ],
+        "found": [
+          "pool@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "33",
+        "expected": [
+          "trajectory@1"
+        ],
+        "found": [
+          "trajectory@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "34",
+        "expected": [
+          "about@1"
+        ],
+        "found": [
+          "about@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "35",
+        "expected": [
+          "pool@1"
+        ],
+        "found": [
+          "pool@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "36",
+        "expected": [
+          "actions@1"
+        ],
+        "found": [
+          "actions@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "37",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "38",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "39",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "40",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "41",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "42",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "43",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "44",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "45",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "46",
+        "expected": [
+          "draft@1"
+        ],
+        "found": [
+          "draft@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "47",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "48",
+        "expected": [
+          "order@1"
+        ],
+        "found": [
+          "order@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "49",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "50",
+        "expected": [
+          "functions@1"
+        ],
+        "found": [
+          "functions@1"
+        ],
+        "forbidden": []
+      },
+      {
+        "id": "51",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "52",
+        "expected": [],
+        "found": [],
+        "forbidden": []
+      },
+      {
+        "id": "53",
+        "expected": [
+          "practice@1"
+        ],
+        "found": [
+          "practice@1"
+        ],
+        "forbidden": []
+      }
+    ]
+  }
+}

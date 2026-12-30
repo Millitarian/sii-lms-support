@@ -46,14 +46,16 @@ export type Message = {
     | "qwen"
     | "guide"
     | "sample"
+    | "cache"
     | "fallback"
     | "gateway"
+    | "Qwen3.5-2B-Q4_K_M"
     | "SmolLM2-135M-Instruct-Q8_0";
 };
 type Snapshot = {
   tickets: Ticket[];
   profiles: Record<string, { name: string; role: Ticket["role"] }>;
-  engine: "qwen" | "guide" | "gateway" | "portable" | "fallback";
+  engine: "local35" | "qwen" | "guide" | "gateway" | "portable" | "fallback";
 };
 export type Action =
   | "create"

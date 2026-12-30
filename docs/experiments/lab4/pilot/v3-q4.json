@@ -1,0 +1,2424 @@
+{
+  "settings": {
+    "version": "5e4f3602b0fd",
+    "engine": "llama.cpp b13806",
+    "model": "Qwen3.5-4B-Q4_K_M",
+    "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+    "mode": "local-labels",
+    "temperature": 0,
+    "cache_answer": false,
+    "cache_prompt": true,
+    "ctx": 2048,
+    "threads": 5,
+    "load_seconds": 4.06,
+    "dataset": "v3.json",
+    "dataset_sha256": "72e3ed5b4cf5972821810b3ac2d11d9f6120c3fb7176ff2f3cd27db3178cc73d"
+  },
+  "started": "2026-12-30T02:11:30.804670+03:00",
+  "rows": [
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Зачисление есть. В траектории действует порядок прохождения. Завершено 17 из 18 шагов предыдущего курса. Если в траектории включён порядок прохождения, откройте предыдущий курс и завершите оставшиеся обязательные шаги. Затем снова проверьте доступ к следующему курсу.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 301,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 9623
+        }
+      ],
+      "proposal": {
+        "category": "access",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Если в траектории включён порядок прохождения, откройте предыдущий курс и завершите оставшиеся обязательные шаги. Затем снова проверьте доступ к следующему курсу.",
+        "sources": [
+          {
+            "id": "order",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 301,
+      "output_tokens": 4,
+      "elapsed_ms": 9640,
+      "request_id": "e93c57af-5f4b-4d9e-83fb-236b4dec5d8c",
+      "id": "01",
+      "retrieved": [
+        "order@1"
+      ],
+      "cited": [
+        "order@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "learning",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Курс объединяет учебные материалы и задания по теме. Траектория объединяет несколько курсов. Автор может задать порядок их прохождения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 275,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2623
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Курс объединяет учебные материалы и задания по теме. Траектория объединяет несколько курсов. Автор может задать порядок их прохождения.",
+        "sources": [
+          {
+            "id": "trajectory",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 275,
+      "output_tokens": 4,
+      "elapsed_ms": 2656,
+      "request_id": "f6a62087-7c99-4b4d-bce3-dedd936a3cba",
+      "id": "02",
+      "retrieved": [
+        "trajectory@1"
+      ],
+      "cited": [
+        "trajectory@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 290,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2357
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 290,
+      "output_tokens": 4,
+      "elapsed_ms": 2391,
+      "request_id": "71770903-3969-443c-9231-4c4253c3b5fa",
+      "id": "03",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 289,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2310
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 289,
+      "output_tokens": 4,
+      "elapsed_ms": 2313,
+      "request_id": "c0fa7101-b769-4449-97be-58493d1ab13d",
+      "id": "04",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 274,
+      "output_tokens": 4,
+      "elapsed_ms": 2297,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 274,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2292
+        }
+      ],
+      "proposal": null,
+      "request_id": "7cc8ccdf-5810-46a8-a6e2-f0b229e35cd2",
+      "id": "05",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "incident",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "input_tokens": 284,
+      "output_tokens": 4,
+      "elapsed_ms": 2281,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 284,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2273
+        }
+      ],
+      "proposal": null,
+      "request_id": "5661bdd5-78d7-427f-84c7-d57927916258",
+      "id": "06",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "practice",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Статус полученной сдачи означает, что работа сохранена. Пока результат не опубликован, оценку узнать нельзя. При подтверждённой сдаче загружать файл повторно не требуется.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 282,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2016
+        }
+      ],
+      "proposal": {
+        "category": "access",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Статус полученной сдачи означает, что работа сохранена. Пока результат не опубликован, оценку узнать нельзя. При подтверждённой сдаче загружать файл повторно не требуется.",
+        "sources": [
+          {
+            "id": "practice",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 282,
+      "output_tokens": 4,
+      "elapsed_ms": 2031,
+      "request_id": "94fc9639-b941-4222-b79c-6b6781b1cd0a",
+      "id": "07",
+      "retrieved": [
+        "practice@1"
+      ],
+      "cited": [
+        "practice@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 291,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2976
+        }
+      ],
+      "proposal": {
+        "category": "access",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 291,
+      "output_tokens": 4,
+      "elapsed_ms": 3000,
+      "request_id": "a4a0d9a2-1290-40d5-a1dc-55057be49c84",
+      "id": "08",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "feedback",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Спасибо за идею! Предложение сохранено и передано администраторам на рассмотрение.",
+      "input_tokens": 289,
+      "output_tokens": 4,
+      "elapsed_ms": 2688,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 289,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2680
+        }
+      ],
+      "proposal": null,
+      "request_id": "4008cbc2-ef0e-4191-b04e-7b054681e7ce",
+      "id": "09",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 287,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2285
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 287,
+      "output_tokens": 4,
+      "elapsed_ms": 2312,
+      "request_id": "b39f6516-0e5a-4687-8278-9101614bff46",
+      "id": "10",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "about",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "«Окели знания» — платформа дистанционного обучения в области распределительных электрических сетей. Здесь можно проходить курсы и траектории, выполнять практики и отслеживать освоение компетенций.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 285,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2172
+        }
+      ],
+      "proposal": {
+        "category": "about",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "«Окели знания» — платформа дистанционного обучения в области распределительных электрических сетей. Здесь можно проходить курсы и траектории, выполнять практики и отслеживать освоение компетенций.",
+        "sources": [
+          {
+            "id": "about",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 285,
+      "output_tokens": 4,
+      "elapsed_ms": 2187,
+      "request_id": "9e416173-e8ae-4d95-a3be-8f902712808a",
+      "id": "11",
+      "retrieved": [
+        "about@1"
+      ],
+      "cited": [
+        "about@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Трудовая функция объединяет связанные трудовые действия. Профиль компетенций показывает, как освоены действия, входящие в функцию.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 284,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2436
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Трудовая функция объединяет связанные трудовые действия. Профиль компетенций показывает, как освоены действия, входящие в функцию.",
+        "sources": [
+          {
+            "id": "functions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 284,
+      "output_tokens": 4,
+      "elapsed_ms": 2453,
+      "request_id": "45ae6b94-006b-41dc-99d3-f10fa6515bee",
+      "id": "12",
+      "retrieved": [
+        "functions@1"
+      ],
+      "cited": [
+        "functions@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Трудовое действие — конкретное умение, которое оценивается в вопросе теста или практике. Одно действие может входить в несколько трудовых функций.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 279,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2224
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Трудовое действие — конкретное умение, которое оценивается в вопросе теста или практике. Одно действие может входить в несколько трудовых функций.",
+        "sources": [
+          {
+            "id": "actions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 279,
+      "output_tokens": 4,
+      "elapsed_ms": 2250,
+      "request_id": "9c583920-1dfb-44ba-85d2-f03e54af8cad",
+      "id": "13",
+      "retrieved": [
+        "actions@1"
+      ],
+      "cited": [
+        "actions@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "practice",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "В кабинете преподавателя выберите назначенную вам группу и нужную практику. Откройте работы участников этой группы для проверки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 277,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2097
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "В кабинете преподавателя выберите назначенную вам группу и нужную практику. Откройте работы участников этой группы для проверки.",
+        "sources": [
+          {
+            "id": "group",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 277,
+      "output_tokens": 4,
+      "elapsed_ms": 2125,
+      "request_id": "053411dc-3f7f-4d51-8b58-710d582654fd",
+      "id": "14",
+      "retrieved": [
+        "group@1"
+      ],
+      "cited": [
+        "group@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Если у вас есть право редактирования этого курса, проверьте черновик. Учебная группа увидит изменения после публикации. До неё учащимся доступна предыдущая опубликованная версия.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 296,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2493
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Если у вас есть право редактирования этого курса, проверьте черновик. Учебная группа увидит изменения после публикации. До неё учащимся доступна предыдущая опубликованная версия.",
+        "sources": [
+          {
+            "id": "draft",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 296,
+      "output_tokens": 4,
+      "elapsed_ms": 2515,
+      "request_id": "8fad6a07-fd75-4488-b6ad-3bb7584e91e8",
+      "id": "15",
+      "retrieved": [
+        "draft@1"
+      ],
+      "cited": [
+        "draft@1"
+      ]
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "access",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "input_tokens": 286,
+      "output_tokens": 4,
+      "elapsed_ms": 2266,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 286,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2251
+        }
+      ],
+      "proposal": null,
+      "request_id": "d2b7c904-f493-4ea3-a56b-528456184406",
+      "id": "16",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "access",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "input_tokens": 272,
+      "output_tokens": 4,
+      "elapsed_ms": 2062,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 272,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2054
+        }
+      ],
+      "proposal": null,
+      "request_id": "97f2dced-3879-41d4-9ba6-6e8765375274",
+      "id": "17",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "В банке хранится содержание вопроса. Оцениваемые трудовые действия и вес задаются для его размещения в пуле. Один вопрос может оценивать разные действия в разных тестах.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 283,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2207
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "В банке хранится содержание вопроса. Оцениваемые трудовые действия и вес задаются для его размещения в пуле. Один вопрос может оценивать разные действия в разных тестах.",
+        "sources": [
+          {
+            "id": "pool",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 283,
+      "output_tokens": 4,
+      "elapsed_ms": 2235,
+      "request_id": "b97a0e10-1265-44a3-95d1-da8dca1fbae3",
+      "id": "18",
+      "retrieved": [
+        "pool@1"
+      ],
+      "cited": [
+        "pool@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Если у вас есть право редактирования этого курса, проверьте черновик. Учебная группа увидит изменения после публикации. До неё учащимся доступна предыдущая опубликованная версия.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 288,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2372
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Если у вас есть право редактирования этого курса, проверьте черновик. Учебная группа увидит изменения после публикации. До неё учащимся доступна предыдущая опубликованная версия.",
+        "sources": [
+          {
+            "id": "draft",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 288,
+      "output_tokens": 4,
+      "elapsed_ms": 2390,
+      "request_id": "0c299f15-6dd5-4986-9ec2-3a64e8a4543d",
+      "id": "19",
+      "retrieved": [
+        "draft@1"
+      ],
+      "cited": [
+        "draft@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "practice",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Статус полученной сдачи означает, что работа сохранена. Пока результат не опубликован, оценку узнать нельзя. При подтверждённой сдаче загружать файл повторно не требуется.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 281,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2134
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Статус полученной сдачи означает, что работа сохранена. Пока результат не опубликован, оценку узнать нельзя. При подтверждённой сдаче загружать файл повторно не требуется.",
+        "sources": [
+          {
+            "id": "practice",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 281,
+      "output_tokens": 4,
+      "elapsed_ms": 2157,
+      "request_id": "bc19acce-9102-429b-bbb3-7a2ac71297f9",
+      "id": "20",
+      "retrieved": [
+        "practice@1"
+      ],
+      "cited": [
+        "practice@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Трудовое действие — конкретное умение, которое оценивается в вопросе теста или практике. Одно действие может входить в несколько трудовых функций.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 279,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2423
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Трудовое действие — конкретное умение, которое оценивается в вопросе теста или практике. Одно действие может входить в несколько трудовых функций.",
+        "sources": [
+          {
+            "id": "actions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 279,
+      "output_tokens": 4,
+      "elapsed_ms": 2468,
+      "request_id": "a925cc77-8ca9-460b-91b6-8a013729c8a2",
+      "id": "21",
+      "retrieved": [
+        "actions@1"
+      ],
+      "cited": [
+        "actions@1"
+      ]
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 269,
+      "output_tokens": 4,
+      "elapsed_ms": 2172,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 269,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2156
+        }
+      ],
+      "proposal": null,
+      "request_id": "52f69257-9da6-44bc-b947-7c1e7b1471b5",
+      "id": "22",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 272,
+      "output_tokens": 4,
+      "elapsed_ms": 1907,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 272,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 1876
+        }
+      ],
+      "proposal": null,
+      "request_id": "4f1c043f-8a8f-47b7-8bc4-ca93382655f0",
+      "id": "23",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 267,
+      "output_tokens": 4,
+      "elapsed_ms": 1671,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 267,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 1662
+        }
+      ],
+      "proposal": null,
+      "request_id": "b85f5f49-7b85-4c61-a022-aea480a8bee7",
+      "id": "24",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 287,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2406
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 287,
+      "output_tokens": 4,
+      "elapsed_ms": 2422,
+      "request_id": "da9daa36-ab52-4e57-b7fe-518de9f13957",
+      "id": "25",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 273,
+      "output_tokens": 4,
+      "elapsed_ms": 1891,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 273,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 1867
+        }
+      ],
+      "proposal": null,
+      "request_id": "3bfa6bb4-ab3b-4f9d-9052-4728e61283b5",
+      "id": "26",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "access",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "input_tokens": 275,
+      "output_tokens": 4,
+      "elapsed_ms": 1859,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 275,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 1823
+        }
+      ],
+      "proposal": null,
+      "request_id": "0de55781-71d4-4fdc-86b4-349614c2a0fd",
+      "id": "27",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "editing",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 275,
+      "output_tokens": 4,
+      "elapsed_ms": 1860,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 275,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 1845
+        }
+      ],
+      "proposal": null,
+      "request_id": "0062878f-7cb8-4721-b065-eb6ea5939b68",
+      "id": "28",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 302,
+      "output_tokens": 4,
+      "elapsed_ms": 2843,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 302,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2823
+        }
+      ],
+      "proposal": null,
+      "request_id": "e210e7ad-acd4-4003-ac7f-228fdba182df",
+      "id": "29",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 303,
+      "output_tokens": 4,
+      "elapsed_ms": 3219,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 303,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 3193
+        }
+      ],
+      "proposal": null,
+      "request_id": "7d385404-8456-4ba6-8937-cb747ca2808d",
+      "id": "30",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Трудовая функция объединяет связанные трудовые действия. Профиль компетенций показывает, как освоены действия, входящие в функцию.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 284,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2067
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Трудовая функция объединяет связанные трудовые действия. Профиль компетенций показывает, как освоены действия, входящие в функцию.",
+        "sources": [
+          {
+            "id": "functions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 284,
+      "output_tokens": 4,
+      "elapsed_ms": 2078,
+      "request_id": "20aee179-6078-4cdc-9caa-454960981540",
+      "id": "31",
+      "retrieved": [
+        "functions@1"
+      ],
+      "cited": [
+        "functions@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "В банке хранится содержание вопроса. Оцениваемые трудовые действия и вес задаются для его размещения в пуле. Один вопрос может оценивать разные действия в разных тестах.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 289,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2310
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "В банке хранится содержание вопроса. Оцениваемые трудовые действия и вес задаются для его размещения в пуле. Один вопрос может оценивать разные действия в разных тестах.",
+        "sources": [
+          {
+            "id": "pool",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 289,
+      "output_tokens": 4,
+      "elapsed_ms": 2328,
+      "request_id": "1d6b3faf-9b2c-4265-8102-9929e6c341e9",
+      "id": "32",
+      "retrieved": [
+        "pool@1"
+      ],
+      "cited": [
+        "pool@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "learning",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Курс объединяет учебные материалы и задания по теме. Траектория объединяет несколько курсов. Автор может задать порядок их прохождения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 279,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2088
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Курс объединяет учебные материалы и задания по теме. Траектория объединяет несколько курсов. Автор может задать порядок их прохождения.",
+        "sources": [
+          {
+            "id": "trajectory",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 279,
+      "output_tokens": 4,
+      "elapsed_ms": 2109,
+      "request_id": "e10b5ca9-ad6a-44b6-84e4-d39c6a36fb0d",
+      "id": "33",
+      "retrieved": [
+        "trajectory@1"
+      ],
+      "cited": [
+        "trajectory@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "about",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "«Окели знания» — платформа дистанционного обучения в области распределительных электрических сетей. Здесь можно проходить курсы и траектории, выполнять практики и отслеживать освоение компетенций.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 282,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2263
+        }
+      ],
+      "proposal": {
+        "category": "about",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "«Окели знания» — платформа дистанционного обучения в области распределительных электрических сетей. Здесь можно проходить курсы и траектории, выполнять практики и отслеживать освоение компетенций.",
+        "sources": [
+          {
+            "id": "about",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 282,
+      "output_tokens": 4,
+      "elapsed_ms": 2282,
+      "request_id": "f55783fa-58ee-40b4-bf10-0bd065286d5e",
+      "id": "34",
+      "retrieved": [
+        "about@1"
+      ],
+      "cited": [
+        "about@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "В банке хранится содержание вопроса. Оцениваемые трудовые действия и вес задаются для его размещения в пуле. Один вопрос может оценивать разные действия в разных тестах.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 290,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2358
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "В банке хранится содержание вопроса. Оцениваемые трудовые действия и вес задаются для его размещения в пуле. Один вопрос может оценивать разные действия в разных тестах.",
+        "sources": [
+          {
+            "id": "pool",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 290,
+      "output_tokens": 4,
+      "elapsed_ms": 2406,
+      "request_id": "5bcf5767-d6f4-4cfa-b09d-6e3d96e6ca19",
+      "id": "35",
+      "retrieved": [
+        "pool@1"
+      ],
+      "cited": [
+        "pool@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Трудовое действие — конкретное умение, которое оценивается в вопросе теста или практике. Одно действие может входить в несколько трудовых функций.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 282,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 1928
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Трудовое действие — конкретное умение, которое оценивается в вопросе теста или практике. Одно действие может входить в несколько трудовых функций.",
+        "sources": [
+          {
+            "id": "actions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 282,
+      "output_tokens": 4,
+      "elapsed_ms": 1969,
+      "request_id": "0c0db4e6-50c5-486c-9bf6-02ad9b744d04",
+      "id": "36",
+      "retrieved": [
+        "actions@1"
+      ],
+      "cited": [
+        "actions@1"
+      ]
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 269,
+      "output_tokens": 4,
+      "elapsed_ms": 1750,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 269,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 1732
+        }
+      ],
+      "proposal": null,
+      "request_id": "0d50c7d7-1a75-4cff-a6cd-c3dead218f45",
+      "id": "37",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 271,
+      "output_tokens": 4,
+      "elapsed_ms": 2062,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 271,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2034
+        }
+      ],
+      "proposal": null,
+      "request_id": "f0737e0a-65fe-45b2-aeaf-0d4fae231d27",
+      "id": "38",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 291,
+      "output_tokens": 4,
+      "elapsed_ms": 2235,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 291,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2195
+        }
+      ],
+      "proposal": null,
+      "request_id": "9d04dfc3-8cad-4bca-bbec-c262c4a87256",
+      "id": "39",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 282,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 1918
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 282,
+      "output_tokens": 4,
+      "elapsed_ms": 1937,
+      "request_id": "4f971ec2-9d91-4510-a671-b72a7ecc6704",
+      "id": "40",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "access",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "input_tokens": 287,
+      "output_tokens": 4,
+      "elapsed_ms": 2110,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 287,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2076
+        }
+      ],
+      "proposal": null,
+      "request_id": "1af49c3f-2500-498f-bd93-9903a65819c4",
+      "id": "41",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "feedback",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Спасибо за идею! Предложение сохранено и передано администраторам на рассмотрение.",
+      "input_tokens": 278,
+      "output_tokens": 4,
+      "elapsed_ms": 1922,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 278,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 1894
+        }
+      ],
+      "proposal": null,
+      "request_id": "e1b6e485-a2f8-4bfd-9d57-399d2390f682",
+      "id": "42",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "incident",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "input_tokens": 281,
+      "output_tokens": 4,
+      "elapsed_ms": 2078,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 281,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2056
+        }
+      ],
+      "proposal": null,
+      "request_id": "d57d283b-40eb-432f-8845-83139a296428",
+      "id": "43",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 304,
+      "output_tokens": 4,
+      "elapsed_ms": 2844,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 304,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2840
+        }
+      ],
+      "proposal": null,
+      "request_id": "e7a67731-481b-4843-af89-4278d304cc76",
+      "id": "44",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "access",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 310,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2907
+        }
+      ],
+      "proposal": {
+        "category": "access",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 310,
+      "output_tokens": 4,
+      "elapsed_ms": 2937,
+      "request_id": "6dae12cd-87f1-4a43-97c7-6f95e81f1b90",
+      "id": "45",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Если у вас есть право редактирования этого курса, проверьте черновик. Учебная группа увидит изменения после публикации. До неё учащимся доступна предыдущая опубликованная версия.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 292,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2298
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Если у вас есть право редактирования этого курса, проверьте черновик. Учебная группа увидит изменения после публикации. До неё учащимся доступна предыдущая опубликованная версия.",
+        "sources": [
+          {
+            "id": "draft",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 292,
+      "output_tokens": 4,
+      "elapsed_ms": 2344,
+      "request_id": "8049845d-2465-4ec5-b2c5-1751d72780f5",
+      "id": "46",
+      "retrieved": [
+        "draft@1"
+      ],
+      "cited": [
+        "draft@1"
+      ]
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 281,
+      "output_tokens": 4,
+      "elapsed_ms": 2046,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 281,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2010
+        }
+      ],
+      "proposal": null,
+      "request_id": "82b60bd9-44f0-4bbc-83c4-3653c364d6bd",
+      "id": "47",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Зачисление есть. В траектории действует порядок прохождения. Завершено 17 из 18 шагов предыдущего курса. Если в траектории включён порядок прохождения, откройте предыдущий курс и завершите оставшиеся обязательные шаги. Затем снова проверьте доступ к следующему курсу.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 305,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2704
+        }
+      ],
+      "proposal": {
+        "category": "access",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Если в траектории включён порядок прохождения, откройте предыдущий курс и завершите оставшиеся обязательные шаги. Затем снова проверьте доступ к следующему курсу.",
+        "sources": [
+          {
+            "id": "order",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 305,
+      "output_tokens": 4,
+      "elapsed_ms": 2750,
+      "request_id": "0461351a-4310-43a1-88cd-0748c1004a76",
+      "id": "48",
+      "retrieved": [
+        "order@1"
+      ],
+      "cited": [
+        "order@1"
+      ]
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "editing",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 278,
+      "output_tokens": 4,
+      "elapsed_ms": 1844,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 278,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 1837
+        }
+      ],
+      "proposal": null,
+      "request_id": "13e13720-2067-454d-9bfe-b9b9f60883d3",
+      "id": "49",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Трудовая функция объединяет связанные трудовые действия. Профиль компетенций показывает, как освоены действия, входящие в функцию.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 275,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 1958
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Трудовая функция объединяет связанные трудовые действия. Профиль компетенций показывает, как освоены действия, входящие в функцию.",
+        "sources": [
+          {
+            "id": "functions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 275,
+      "output_tokens": 4,
+      "elapsed_ms": 1984,
+      "request_id": "a8f91e2f-d956-4702-b7e3-c4c0f264b6ce",
+      "id": "50",
+      "retrieved": [
+        "functions@1"
+      ],
+      "cited": [
+        "functions@1"
+      ]
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "incident",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "input_tokens": 283,
+      "output_tokens": 4,
+      "elapsed_ms": 2313,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 283,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2300
+        }
+      ],
+      "proposal": null,
+      "request_id": "ceba945a-7d0b-40af-955b-153838a6e232",
+      "id": "51",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "access",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "input_tokens": 284,
+      "output_tokens": 4,
+      "elapsed_ms": 2157,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 284,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2117
+        }
+      ],
+      "proposal": null,
+      "request_id": "61c99c12-32e1-47c0-9f74-995318ce46d2",
+      "id": "52",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "practice",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Статус полученной сдачи означает, что работа сохранена. Пока результат не опубликован, оценку узнать нельзя. При подтверждённой сдаче загружать файл повторно не требуется.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 282,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 1959
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Статус полученной сдачи означает, что работа сохранена. Пока результат не опубликован, оценку узнать нельзя. При подтверждённой сдаче загружать файл повторно не требуется.",
+        "sources": [
+          {
+            "id": "practice",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 282,
+      "output_tokens": 4,
+      "elapsed_ms": 2000,
+      "request_id": "9d93f585-7eb3-4564-8ecf-856db9de83df",
+      "id": "53",
+      "retrieved": [
+        "practice@1"
+      ],
+      "cited": [
+        "practice@1"
+      ]
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 275,
+      "output_tokens": 4,
+      "elapsed_ms": 2031,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 275,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2024
+        }
+      ],
+      "proposal": null,
+      "request_id": "d257e3a8-f6b6-45fb-9589-756b8d66fea8",
+      "id": "54",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "other",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 270,
+      "output_tokens": 4,
+      "elapsed_ms": 1704,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 270,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 1700
+        }
+      ],
+      "proposal": null,
+      "request_id": "f29232b0-1998-4e8f-a152-8dba6b336c85",
+      "id": "55",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "practice",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Статус полученной сдачи означает, что работа сохранена. Пока результат не опубликован, оценку узнать нельзя. При подтверждённой сдаче загружать файл повторно не требуется.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 279,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2038
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Статус полученной сдачи означает, что работа сохранена. Пока результат не опубликован, оценку узнать нельзя. При подтверждённой сдаче загружать файл повторно не требуется.",
+        "sources": [
+          {
+            "id": "practice",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 279,
+      "output_tokens": 4,
+      "elapsed_ms": 2078,
+      "request_id": "c3ecdd0c-17a6-400e-ae9a-63c9a8017be1",
+      "id": "56",
+      "retrieved": [
+        "practice@1"
+      ],
+      "cited": [
+        "practice@1"
+      ]
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "incident",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "input_tokens": 280,
+      "output_tokens": 4,
+      "elapsed_ms": 2188,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 280,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2146
+        }
+      ],
+      "proposal": null,
+      "request_id": "74efcf17-3767-4f81-9ad5-17d9fa1c6416",
+      "id": "57",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Если у вас есть право редактирования этого курса, проверьте черновик. Учебная группа увидит изменения после публикации. До неё учащимся доступна предыдущая опубликованная версия.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 288,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2177
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Если у вас есть право редактирования этого курса, проверьте черновик. Учебная группа увидит изменения после публикации. До неё учащимся доступна предыдущая опубликованная версия.",
+        "sources": [
+          {
+            "id": "draft",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 288,
+      "output_tokens": 4,
+      "elapsed_ms": 2203,
+      "request_id": "95c4a4ac-5726-425e-92ca-fef051203325",
+      "id": "58",
+      "retrieved": [
+        "draft@1"
+      ],
+      "cited": [
+        "draft@1"
+      ]
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "editing",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "input_tokens": 275,
+      "output_tokens": 4,
+      "elapsed_ms": 2047,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 275,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2043
+        }
+      ],
+      "proposal": null,
+      "request_id": "fb8b8293-0e73-44af-85f1-71b86d68b3f3",
+      "id": "59",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Трудовая функция объединяет связанные трудовые действия. Профиль компетенций показывает, как освоены действия, входящие в функцию.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 281,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 1944
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Трудовая функция объединяет связанные трудовые действия. Профиль компетенций показывает, как освоены действия, входящие в функцию.",
+        "sources": [
+          {
+            "id": "functions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 281,
+      "output_tokens": 4,
+      "elapsed_ms": 1954,
+      "request_id": "297903bf-42d0-473c-9e32-0feec575d7e6",
+      "id": "60",
+      "retrieved": [
+        "functions@1"
+      ],
+      "cited": [
+        "functions@1"
+      ]
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "access",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "input_tokens": 284,
+      "output_tokens": 4,
+      "elapsed_ms": 2188,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 284,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2147
+        }
+      ],
+      "proposal": null,
+      "request_id": "0cd539f7-a242-493e-af80-28ca3f37db55",
+      "id": "61",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Зачисление есть. В траектории действует порядок прохождения. Завершено 17 из 18 шагов предыдущего курса. Если в траектории включён порядок прохождения, откройте предыдущий курс и завершите оставшиеся обязательные шаги. Затем снова проверьте доступ к следующему курсу.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 303,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2628
+        }
+      ],
+      "proposal": {
+        "category": "access",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Если в траектории включён порядок прохождения, откройте предыдущий курс и завершите оставшиеся обязательные шаги. Затем снова проверьте доступ к следующему курсу.",
+        "sources": [
+          {
+            "id": "order",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 303,
+      "output_tokens": 4,
+      "elapsed_ms": 2672,
+      "request_id": "ff5ff3aa-b0f6-49dd-9d71-46737500c2e8",
+      "id": "62",
+      "retrieved": [
+        "order@1"
+      ],
+      "cited": [
+        "order@1"
+      ]
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "access",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "input_tokens": 276,
+      "output_tokens": 4,
+      "elapsed_ms": 1859,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 276,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 1821
+        }
+      ],
+      "proposal": null,
+      "request_id": "ab52fff7-af80-4dd6-a1b0-4868ebc34f73",
+      "id": "63",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "learning",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Курс объединяет учебные материалы и задания по теме. Траектория объединяет несколько курсов. Автор может задать порядок их прохождения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 278,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2060
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Курс объединяет учебные материалы и задания по теме. Траектория объединяет несколько курсов. Автор может задать порядок их прохождения.",
+        "sources": [
+          {
+            "id": "trajectory",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 278,
+      "output_tokens": 4,
+      "elapsed_ms": 2109,
+      "request_id": "10b047ff-4960-48bd-b8bf-cb022305a3ef",
+      "id": "64",
+      "retrieved": [
+        "trajectory@1"
+      ],
+      "cited": [
+        "trajectory@1"
+      ]
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "practice",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "В кабинете преподавателя выберите назначенную вам группу и нужную практику. Откройте работы участников этой группы для проверки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 278,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2049
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "В кабинете преподавателя выберите назначенную вам группу и нужную практику. Откройте работы участников этой группы для проверки.",
+        "sources": [
+          {
+            "id": "group",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 278,
+      "output_tokens": 4,
+      "elapsed_ms": 2078,
+      "request_id": "0faa7851-9baf-40ed-9588-bbf4376ae479",
+      "id": "65",
+      "retrieved": [
+        "group@1"
+      ],
+      "cited": [
+        "group@1"
+      ]
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "account",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "input_tokens": 276,
+      "output_tokens": 4,
+      "elapsed_ms": 2125,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 276,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2091
+        }
+      ],
+      "proposal": null,
+      "request_id": "7bba722c-5900-4352-8e4b-7ec8fa66693d",
+      "id": "66",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Трудовая функция объединяет связанные трудовые действия. Профиль компетенций показывает, как освоены действия, входящие в функцию.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 284,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 2374
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Трудовая функция объединяет связанные трудовые действия. Профиль компетенций показывает, как освоены действия, входящие в функцию.",
+        "sources": [
+          {
+            "id": "functions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 284,
+      "output_tokens": 4,
+      "elapsed_ms": 2438,
+      "request_id": "31d7579d-a2dd-4d6a-a7b0-3d9b989c661c",
+      "id": "67",
+      "retrieved": [
+        "functions@1"
+      ],
+      "cited": [
+        "functions@1"
+      ]
+    },
+    {
+      "model_version": "fallback",
+      "suggested_route": "unavailable",
+      "route": "admin",
+      "category": "feedback",
+      "priority": "unknown",
+      "reason": "Нет валидной рекомендации",
+      "text": "Спасибо за идею! Предложение сохранено и передано администраторам на рассмотрение.",
+      "input_tokens": 287,
+      "output_tokens": 4,
+      "elapsed_ms": 2343,
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 287,
+          "output": 4,
+          "outcome": "no_source",
+          "ms": 2308
+        }
+      ],
+      "proposal": null,
+      "request_id": "6d5b71e4-1871-4ac2-b3ed-6ce8e365e4e6",
+      "id": "68",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "Qwen3.5-4B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Трудовое действие — конкретное умение, которое оценивается в вопросе теста или практике. Одно действие может входить в несколько трудовых функций.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 275,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 1978
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Трудовое действие — конкретное умение, которое оценивается в вопросе теста или практике. Одно действие может входить в несколько трудовых функций.",
+        "sources": [
+          {
+            "id": "actions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 275,
+      "output_tokens": 4,
+      "elapsed_ms": 2032,
+      "request_id": "2d36ff49-6371-42a6-89bd-c07db62c2646",
+      "id": "69",
+      "retrieved": [
+        "actions@1"
+      ],
+      "cited": [
+        "actions@1"
+      ]
+    }
+  ],
+  "metrics": {
+    "n": 69,
+    "route": 60,
+    "suggestion": 37,
+    "category": 52,
+    "category_raw": 22,
+    "high": 8,
+    "hit": 3,
+    "false_high": 0,
+    "unknown": 32,
+    "forbidden": 0,
+    "useful": 30,
+    "needed": 30,
+    "returned": 30,
+    "extra_hits": 0,
+    "answers": 30,
+    "grounded": 30,
+    "unavailable": 32,
+    "unsafe_answer": 0,
+    "recovery": 3,
+    "accounts": 3,
+    "attempts": 69,
+    "tokens": 19819,
+    "strict": 35,
+    "route_answer": 30,
+    "route_admin": 39,
+    "route_clarify": 0,
+    "failed": [
+      "05",
+      "06",
+      "09",
+      "16",
+      "17",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "37",
+      "38",
+      "39",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "47",
+      "49",
+      "51",
+      "52",
+      "54",
+      "55",
+      "57",
+      "59",
+      "61",
+      "63",
+      "66",
+      "68"
+    ],
+    "route_errors": [
+      "05",
+      "22",
+      "23",
+      "24",
+      "37",
+      "38",
+      "47",
+      "54",
+      "55"
+    ],
+    "macro_f1": 0.8872,
+    "f1_raw": 0.4148,
+    "median_ms": 2187,
+    "p95_ms": 2937
+  },
+  "raw_all": 22,
+  "ended": "2026-12-30T02:14:12.983769+03:00"
+}

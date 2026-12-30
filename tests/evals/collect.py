@@ -40,12 +40,12 @@ def case(inp):
 def probe(key, inp):
     t = case(inp)
     msg = inp["message"]
-    item, _ = baseline.payload(t, msg, False)
+    diagnostics = {}
     uid = str(uuid.uuid4())
-    result = baseline.analyze(t, msg, False, uid)
+    result = baseline.analyze(t, msg, False, uid, diagnostics=diagnostics)
     result["request_id"] = uid
     result["id"] = key
-    result["retrieved"] = [f"{d['id']}@{d['version']}" for d in item["evidence"]]
+    result.update(diagnostics)
     result["cited"] = [
         s + "@" + str(GUIDE_BY_ID[s]["version"]) for s in result.pop("sources")
     ]
@@ -62,7 +62,7 @@ def main():
     parser.add_argument("--data", type=Path, default=V1)
     args = parser.parse_args()
     provider = os.environ["SUPPORT_MODEL"]
-    assert provider in ("gateway", "portable")
+    assert provider in ("gateway", "portable", "local35")
     rows = json.loads(args.data.read_text("utf8"))
     if args.data.resolve() == V1:
         assert (
@@ -77,14 +77,27 @@ def main():
     files = [
         args.data,
         "data/guide.json",
-        "prompts/lab3.txt",
+        baseline.PROMPT_PATH,
         "ml/models/baseline.py",
+        "ml/models/rank.py",
+        "ml/models/local_rag.py",
+        "ml/tools/reader.py",
+        "ml/tools/cache.py",
         "ml/models/portable.py",
         "backend/assistant.py",
         "backend/search.py",
     ]
     params = {
+        "variant": baseline.VARIANT,
+        "tool_policy": os.getenv(
+            "SUPPORT_TOOL", "auto" if baseline.VARIANT == "release" else "1"
+        ),
+        "tool": os.getenv("SUPPORT_TOOL", "1") == "1"
+        and baseline.VARIANT in ("live", "full", "release"),
+        "cache": os.getenv("SUPPORT_CACHE", "1") == "1"
+        and baseline.VARIANT in ("live", "full", "release"),
         "provider": provider,
+        "retrieval": os.getenv("SUPPORT_RETRIEVAL", "release"),
         "compact_options": provider == "portable"
         and os.getenv("SUPPORT_FULL_OPTIONS") != "1",
         "mini": args.mini,

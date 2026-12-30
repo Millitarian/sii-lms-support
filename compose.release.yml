@@ -1,0 +1,4 @@
+services:
+  app:
+    image: ${RELEASE_IMAGE:?Use a locally verified release image}
+    pull_policy: never

@@ -1,0 +1,34 @@
+test_UC01_group_revoked_and_foreign (__main__.Integration.test_UC01_group_revoked_and_foreign) ... llama_context: n_ctx_seq (1024) < n_ctx_train (8192) -- the full capacity of the model will not be utilized
+decision ae7740c1-11e7-40a8-b0ce-fb14f8250be2 18 answer 2217
+decision 7d360dac-afa7-46fd-9d6d-47869fdc68f3 19 admin 1275
+decision 0e0b0bf0-2797-4615-ac52-92368820d7c7 20 admin 284
+ok
+decision fee89a50-63ef-46a0-8f08-73e39b581048 21 clarify 1701
+decision d1e4658e-365c-4b34-a8ad-a59c5e6fe8ca 21 admin 506
+test_UC02_single_question (__main__.Integration.test_UC02_single_question) ... ok
+decision 09b58994-415d-413e-af07-4711f1dc57a1 22 admin 832
+decision 40e187c1-360f-495a-87a7-de95f7e5a396 23 admin 785
+decision 2aab4336-5b9c-48e1-8c9b-da96799d06da 24 admin 1000
+test_UC03_urgency_and_missing_evidence (__main__.Integration.test_UC03_urgency_and_missing_evidence) ... ok
+decision 92c88df7-70d1-48b4-af5f-481c355aaf2e 25 admin 1180
+test_UC04_reopen_keeps_number (__main__.Integration.test_UC04_reopen_keeps_number) ... ok
+ALERT request_limit b719a12b-cfba-477d-b7dc-e30c6f8c4330
+decision b719a12b-cfba-477d-b7dc-e30c6f8c4330 27 admin 0
+decision e6e762e4-dec9-4af4-9c16-fd6a8e9c8849 26 answer 834
+test_request_ceiling_atomic (__main__.Integration.test_request_ceiling_atomic) ... ok
+triage unavailable 15d5d382-4dd6-4b43-94dc-abdd2e6d8585 TimeoutError
+decision 15d5d382-4dd6-4b43-94dc-abdd2e6d8585 28 admin 143
+test_service_timeout_persisted (__main__.Integration.test_service_timeout_persisted) ... ok
+ALERT token_downgrade 3f52e71d-dc0f-4559-a6bb-3ad71687fd20
+decision 3f52e71d-dc0f-4559-a6bb-3ad71687fd20 29 answer 1181
+ALERT token_limit bf0f53ec-4d73-4484-afb1-519c93606b18
+decision bf0f53ec-4d73-4484-afb1-519c93606b18 30 admin 0
+test_token_downgrade_and_limit (__main__.Integration.test_token_downgrade_and_limit) ... ok
+test_contact_and_cache (__main__.Tool.test_contact_and_cache) ... ok
+triage unavailable 9c7344a4-31a7-438c-959b-bdf1515b4604 TimeoutError
+test_permissions_schema_deadline (__main__.Tool.test_permissions_schema_deadline) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 13.892s
+
+OK

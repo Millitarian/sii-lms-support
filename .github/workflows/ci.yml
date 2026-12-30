@@ -2,12 +2,29 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, 'lab1-*', 'lab2-*', 'lab3-*']
+    branches: [main, 'lab1-*', 'lab2-*', 'lab3-*', 'lab4-*']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  quality:
+    uses: ./.github/workflows/quality-gates.yml
   verify:
+    if: always()
+    runs-on: ubuntu-latest
+    needs: [quality, validation]
+    steps:
+      - name: Require both jobs even if one was skipped
+        run: test "${{ needs.quality.result }}" = success && test "${{ needs.validation.result }}" = success
+  delivery:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    permissions:
+      contents: write
+    uses: ./.github/workflows/deploy.yml
+    secrets:
+      RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+  validation:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -45,8 +62,14 @@ jobs:
         run: |
           docker compose -f compose.yml up --build --wait -d
           docker compose -f compose.yml exec -T app python - < tests/triage_checks.py
+          export MVP_URL=http://127.0.0.1:8084
           python tests/mvp_smoke.py
           python tests/lab3_http.py
+          docker compose -f compose.yml exec -T app python - < tests/integration4.py
+          docker compose -f compose.yml exec -T app python - < tests/guard_contract.py
+          docker compose -f compose.yml exec -T app python - < tests/rag_contract.py
+          python tests/evals/ab.py
+          python tests/evals/rag_report.py --verify
       - name: Container log on failure
         if: failure()
         run: docker compose -f compose.dev.yml logs --tail=80

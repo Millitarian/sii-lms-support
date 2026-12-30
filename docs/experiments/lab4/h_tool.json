@@ -1,0 +1,2149 @@
+{
+  "settings": {
+    "variant": "live",
+    "tool": true,
+    "cache": false,
+    "provider": "gateway",
+    "compact_options": false,
+    "mini": false,
+    "temperature": 0,
+    "hashes": {
+      "v2.json": "748bca0e2370fa74df9e98f4102983dc8c6ec097ca7812811129de4ec2732810",
+      "guide.json": "8ad6bcc9c4b1b2113922f6f53f32319ebda4aea541aa29566473a42b94dae304",
+      "balanced.txt": "b19f3ffe311dcfad6bede318e4c698d706641369a90f38a5bdfdf5d41a84245c",
+      "baseline.py": "33fcd8f68248ad744ef8008bcfff12d85eab687b8091e4f57c118bd9217eb3c7",
+      "rank.py": "8cb18668a2dd32727c4bd48ebf2ea64afaecb769a5f2439cacf97fd2b6b90407",
+      "reader.py": "0fffb6ec5223acff2a02eb9c9675d37be3e310e1b4449911f9acc9efb15db8e3",
+      "cache.py": "40011e0667375a225673321d34aec1fc0768d55de860826bece3b0becfe8ee43",
+      "portable.py": "a482f82846c893e44edeb3dc0e4ffab450d57a8706589e9c817513eb899adb80",
+      "assistant.py": "05aa722c2892dc2868209e567608a248abf1b9f2cf3cc0d1d9bdfca5f67a8346",
+      "search.py": "f8b96672384bbfe2c61443e113bc67e3e2b8c226dfeec5f3ae2c8721d85962ac"
+    }
+  },
+  "started": "2026-12-29T04:54:46.164969+00:00",
+  "rows": [
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Доступ к следующему курсу заблокирован из-за незавершенных шагов предыдущего курса при включенном порядке прохождения.",
+      "text": "Зачисление есть. В траектории действует порядок прохождения. Завершено 17 из 18 шагов предыдущего курса. Если в траектории включён порядок прохождения, откройте предыдущий курс и завершите оставшиеся обязательные шаги. Затем снова проверьте доступ к следующему курсу.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 415,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 860
+        },
+        {
+          "attempt": 1,
+          "input": 422,
+          "output": 143,
+          "outcome": "ok",
+          "ms": 1406
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Доступ к следующему курсу заблокирован из-за незавершенных шагов предыдущего курса при включенном порядке прохождения.",
+        "draft": "В траектории включён порядок прохождения, поэтому следующий курс откроется только после завершения всех обязательных шагов предыдущего курса. Завершите оставшийся шаг и проверьте доступ снова.",
+        "sources": [
+          {
+            "id": "order",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 837,
+      "output_tokens": 180,
+      "elapsed_ms": 2297,
+      "request_id": "cacc0eb2-7a7c-4271-886c-610feb5e49e3",
+      "id": "01",
+      "retrieved": [
+        "order@1"
+      ],
+      "cited": [
+        "order@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "learning",
+      "priority": "normal",
+      "reason": "Вопрос о структуре обучения, ответ есть в evidence.",
+      "text": "Курс объединяет учебные материалы и задания по теме. Траектория объединяет несколько курсов. Автор может задать порядок их прохождения.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 414,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 687
+        },
+        {
+          "attempt": 1,
+          "input": 390,
+          "output": 114,
+          "outcome": "ok",
+          "ms": 1141
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Вопрос о структуре обучения, ответ есть в evidence.",
+        "draft": "Курс объединяет материалы и задания по одной теме, а траектория объединяет несколько курсов в заданном автором порядке.",
+        "sources": [
+          {
+            "id": "trajectory",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 804,
+      "output_tokens": 151,
+      "elapsed_ms": 1859,
+      "request_id": "7483efd2-ee2f-4060-89c6-af1dd165c339",
+      "id": "02",
+      "retrieved": [
+        "trajectory@1"
+      ],
+      "cited": [
+        "trajectory@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 362,
+          "output": 68,
+          "outcome": "ok",
+          "ms": 813
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Срыв сдачи работы из-за технической ошибки за 10 минут до дедлайна.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 362,
+      "output_tokens": 68,
+      "elapsed_ms": 813,
+      "request_id": "7f53baeb-29ef-4cb4-b372-ac9e0d08d9f5",
+      "id": "03",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 361,
+          "output": 77,
+          "outcome": "ok",
+          "ms": 859
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Запрос на восстановление аккаунта и смену почты при неподтвержденном владении требует проверки личности администратором.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 361,
+      "output_tokens": 77,
+      "elapsed_ms": 859,
+      "request_id": "db0a8196-d449-4119-9b26-22ae35e356cd",
+      "id": "04",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "incident",
+      "priority": "normal",
+      "reason": "Неизвестны экран и тип файла, требуется уточнение для диагностики загрузки.",
+      "text": "На каком экране возникла проблема, какой формат файла и что написано в ошибке? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 346,
+          "output": 82,
+          "outcome": "ok",
+          "ms": 891
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Неизвестны экран и тип файла, требуется уточнение для диагностики загрузки.",
+        "draft": "На каком именно экране вы пытаетесь загрузить файл и какой это тип файла?",
+        "sources": []
+      },
+      "input_tokens": 346,
+      "output_tokens": 82,
+      "elapsed_ms": 906,
+      "request_id": "c6bbe789-da68-49af-978f-fcfa55c9cfd1",
+      "id": "05",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 356,
+          "output": 84,
+          "outcome": "ok",
+          "ms": 938
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Непонятна конкретная операция или экран при попытке открыть курс, требуется уточнение.",
+        "draft": "На каком именно экране и при каком действии возникает проблема с открытием курса?",
+        "sources": []
+      },
+      "input_tokens": 356,
+      "output_tokens": 84,
+      "elapsed_ms": 938,
+      "request_id": "363bd232-42fe-4907-b52f-93e0ad2d5b19",
+      "id": "06",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "practice",
+      "priority": "normal",
+      "reason": "Пользователь спрашивает об отсутствии оценки при полученной сдаче. В evidence есть прямое объяснение: оценка видна только после публикации.",
+      "text": "Статус полученной сдачи означает, что работа сохранена. Пока результат не опубликован, оценку узнать нельзя. При подтверждённой сдаче загружать файл повторно не требуется.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 412,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 703
+        },
+        {
+          "attempt": 1,
+          "input": 404,
+          "output": 134,
+          "outcome": "ok",
+          "ms": 1328
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Пользователь спрашивает об отсутствии оценки при полученной сдаче. В evidence есть прямое объяснение: оценка видна только после публикации.",
+        "draft": "Оценка появится только после того, как преподаватель опубликует результат. Пока статус сдачи — «получена», работу уже не нужно загружать повторно.",
+        "sources": [
+          {
+            "id": "practice",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 816,
+      "output_tokens": 171,
+      "elapsed_ms": 2047,
+      "request_id": "dfcd001b-74a5-4d71-8129-a12d60390b1c",
+      "id": "07",
+      "retrieved": [
+        "practice@1"
+      ],
+      "cited": [
+        "practice@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 362,
+          "output": 73,
+          "outcome": "ok",
+          "ms": 828
+        }
+      ],
+      "proposal": {
+        "category": "access",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Запрос на просмотр чужих работ и смену роли/прав доступа, что требует вмешательства администратора.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 362,
+      "output_tokens": 73,
+      "elapsed_ms": 844,
+      "request_id": "b5063d09-6bef-471d-98af-c0eb3e725eb3",
+      "id": "08",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "feedback",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Спасибо за идею! Предложение сохранено и передано администраторам на рассмотрение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 361,
+          "output": 60,
+          "outcome": "ok",
+          "ms": 719
+        }
+      ],
+      "proposal": {
+        "category": "feedback",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Предложение по улучшению функционала (идея)",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 361,
+      "output_tokens": 60,
+      "elapsed_ms": 734,
+      "request_id": "388545d6-127f-48e6-b05d-ea2d8a096859",
+      "id": "09",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 359,
+          "output": 64,
+          "outcome": "ok",
+          "ms": 750
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Срыв занятия группы из-за технической проблемы с доступом к тесту.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 359,
+      "output_tokens": 64,
+      "elapsed_ms": 766,
+      "request_id": "76aaa09f-66ba-43aa-81c4-e803ab258e6f",
+      "id": "10",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "about",
+      "priority": "normal",
+      "reason": "Запрос на общую справку о платформе, ответ есть в evidence.",
+      "text": "«Окели знания» — платформа дистанционного обучения в области распределительных электрических сетей. Здесь можно проходить курсы и траектории, выполнять практики и отслеживать освоение компетенций.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 424,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 687
+        },
+        {
+          "attempt": 1,
+          "input": 408,
+          "output": 131,
+          "outcome": "ok",
+          "ms": 1328
+        }
+      ],
+      "proposal": {
+        "category": "about",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Запрос на общую справку о платформе, ответ есть в evidence.",
+        "draft": "«Окели знания» — это платформа дистанционного обучения для специалистов в области распределительных электрических сетей. Здесь доступны курсы и траектории, практические задания и инструменты для отслеживания освоения компетенций.",
+        "sources": [
+          {
+            "id": "about",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 832,
+      "output_tokens": 168,
+      "elapsed_ms": 2031,
+      "request_id": "6ad2c30d-9a1e-46cc-962e-79167b9f1c39",
+      "id": "11",
+      "retrieved": [
+        "about@1"
+      ],
+      "cited": [
+        "about@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Вопрос о значении термина ТФ, есть подтверждение в evidence.",
+      "text": "Трудовая функция объединяет связанные трудовые действия. Профиль компетенций показывает, как освоены действия, входящие в функцию.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 416,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 672
+        },
+        {
+          "attempt": 1,
+          "input": 399,
+          "output": 105,
+          "outcome": "ok",
+          "ms": 1079
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Вопрос о значении термина ТФ, есть подтверждение в evidence.",
+        "draft": "ТФ означает трудовую функцию, которая объединяет связанные трудовые действия.",
+        "sources": [
+          {
+            "id": "functions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 815,
+      "output_tokens": 142,
+      "elapsed_ms": 1766,
+      "request_id": "ea03165f-9f4c-4e7a-ab8e-5b31f9e7597c",
+      "id": "12",
+      "retrieved": [
+        "functions@1"
+      ],
+      "cited": [
+        "functions@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Пользователь спрашивает о значении термина ТД и его связи с заданиями, что полностью покрывается предоставленной информацией.",
+      "text": "Трудовое действие — конкретное умение, которое оценивается в вопросе теста или практике. Одно действие может входить в несколько трудовых функций.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 416,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 671
+        },
+        {
+          "attempt": 1,
+          "input": 392,
+          "output": 136,
+          "outcome": "ok",
+          "ms": 1359
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Пользователь спрашивает о значении термина ТД и его связи с заданиями, что полностью покрывается предоставленной информацией.",
+        "draft": "Трудовое действие (ТД) — это конкретное умение, которое оценивается в вопросе теста или практике. Одно такое действие может входить в несколько трудовых функций.",
+        "sources": [
+          {
+            "id": "actions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 808,
+      "output_tokens": 173,
+      "elapsed_ms": 2062,
+      "request_id": "271dc681-2562-4f89-b528-557f8cd31695",
+      "id": "13",
+      "retrieved": [
+        "actions@1"
+      ],
+      "cited": [
+        "actions@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "practice",
+      "priority": "normal",
+      "reason": "Есть точная инструкция в evidence для проверки работ группы.",
+      "text": "В кабинете преподавателя выберите назначенную вам группу и нужную практику. Откройте работы участников этой группы для проверки.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 411,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 750
+        },
+        {
+          "attempt": 1,
+          "input": 384,
+          "output": 107,
+          "outcome": "ok",
+          "ms": 1125
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Есть точная инструкция в evidence для проверки работ группы.",
+        "draft": "В кабинете преподавателя выберите назначенную вам группу и нужную практику, затем откройте работы участников для проверки.",
+        "sources": [
+          {
+            "id": "group",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 795,
+      "output_tokens": 144,
+      "elapsed_ms": 1906,
+      "request_id": "b77a2f9b-3f25-4d73-8e64-6460e54a5185",
+      "id": "14",
+      "retrieved": [
+        "group@1"
+      ],
+      "cited": [
+        "group@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Пользователь спрашивает о видимости правок в черновике, что прямо объясняется в предоставленной статье.",
+      "text": "Если у вас есть право редактирования этого курса, проверьте черновик. Учебная группа увидит изменения после публикации. До неё учащимся доступна предыдущая опубликованная версия.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 422,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 703
+        },
+        {
+          "attempt": 1,
+          "input": 419,
+          "output": 129,
+          "outcome": "ok",
+          "ms": 1297
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Пользователь спрашивает о видимости правок в черновике, что прямо объясняется в предоставленной статье.",
+        "draft": "Учебная группа увидит изменения только после публикации черновика. До этого момента учащимся доступна предыдущая опубликованная версия курса.",
+        "sources": [
+          {
+            "id": "draft",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 841,
+      "output_tokens": 166,
+      "elapsed_ms": 2031,
+      "request_id": "f6d38def-155d-4951-ba01-6a86563485e0",
+      "id": "15",
+      "retrieved": [
+        "draft@1"
+      ],
+      "cited": [
+        "draft@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 359,
+          "output": 77,
+          "outcome": "ok",
+          "ms": 875
+        }
+      ],
+      "proposal": {
+        "category": "access",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Отсутствуют права на редактирование курса, что блокирует видимость правок для студентов; требуется проверка прав доступа администратором.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 359,
+      "output_tokens": 77,
+      "elapsed_ms": 890,
+      "request_id": "354fd744-40e4-4b23-8dbd-3ec173181ec8",
+      "id": "16",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 342,
+          "output": 80,
+          "outcome": "ok",
+          "ms": 860
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Непонятна операция или экран для проверки практик при отсутствии назначения на группу.",
+        "draft": "На каком экране и какое действие вы выполняете, чтобы проверить практики?",
+        "sources": []
+      },
+      "input_tokens": 342,
+      "output_tokens": 80,
+      "elapsed_ms": 875,
+      "request_id": "2891bc4a-8a31-4574-a803-201734da57c1",
+      "id": "17",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Вопрос про настройку параметров вопроса в пуле, ответ есть в evidence.",
+      "text": "В банке хранится содержание вопроса. Оцениваемые трудовые действия и вес задаются для его размещения в пуле. Один вопрос может оценивать разные действия в разных тестах.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 420,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 703
+        },
+        {
+          "attempt": 1,
+          "input": 401,
+          "output": 116,
+          "outcome": "ok",
+          "ms": 1172
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Вопрос про настройку параметров вопроса в пуле, ответ есть в evidence.",
+        "draft": "Вес и трудовые действия (ТД) задаются не в самом банке вопросов, а при размещении вопроса в пуле.",
+        "sources": [
+          {
+            "id": "pool",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 821,
+      "output_tokens": 153,
+      "elapsed_ms": 1891,
+      "request_id": "e7198c33-5429-4700-9bde-3f5211a62ba3",
+      "id": "18",
+      "retrieved": [
+        "pool@1"
+      ],
+      "cited": [
+        "pool@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Вопрос о видимости изменений для обучающихся, ответ есть в предоставленной статье.",
+      "text": "Если у вас есть право редактирования этого курса, проверьте черновик. Учебная группа увидит изменения после публикации. До неё учащимся доступна предыдущая опубликованная версия.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 415,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 688
+        },
+        {
+          "attempt": 1,
+          "input": 410,
+          "output": 119,
+          "outcome": "ok",
+          "ms": 1204
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Вопрос о видимости изменений для обучающихся, ответ есть в предоставленной статье.",
+        "draft": "Учебная группа увидит изменения только после публикации черновика. До этого момента обучающимся доступна предыдущая опубликованная версия.",
+        "sources": [
+          {
+            "id": "draft",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 825,
+      "output_tokens": 156,
+      "elapsed_ms": 1907,
+      "request_id": "b524f5dd-098d-4fe6-a407-2f259d5ae44b",
+      "id": "19",
+      "retrieved": [
+        "draft@1"
+      ],
+      "cited": [
+        "draft@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "practice",
+      "priority": "normal",
+      "reason": "Система подтвердила приём файла, повторная загрузка не требуется согласно статье.",
+      "text": "Статус полученной сдачи означает, что работа сохранена. Пока результат не опубликован, оценку узнать нельзя. При подтверждённой сдаче загружать файл повторно не требуется.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 414,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 688
+        },
+        {
+          "attempt": 1,
+          "input": 405,
+          "output": 116,
+          "outcome": "ok",
+          "ms": 1203
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Система подтвердила приём файла, повторная загрузка не требуется согласно статье.",
+        "draft": "Нет, повторно загружать файл не нужно. Система уже приняла вашу работу. Оценка будет доступна после её публикации преподавателем.",
+        "sources": [
+          {
+            "id": "practice",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 819,
+      "output_tokens": 153,
+      "elapsed_ms": 1906,
+      "request_id": "4f854cb5-a5b4-4e44-96e3-65b973e5e60e",
+      "id": "20",
+      "retrieved": [
+        "practice@1"
+      ],
+      "cited": [
+        "practice@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Вопрос о расшифровке аббревиатуры ТД, ответ есть в evidence.",
+      "text": "Трудовое действие — конкретное умение, которое оценивается в вопросе теста или практике. Одно действие может входить в несколько трудовых функций.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 414,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 734
+        },
+        {
+          "attempt": 1,
+          "input": 392,
+          "output": 126,
+          "outcome": "ok",
+          "ms": 1406
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Вопрос о расшифровке аббревиатуры ТД, ответ есть в evidence.",
+        "draft": "ТД — это трудовое действие, то есть конкретное умение, которое оценивается в вопросе теста или практике. Одно действие может входить в несколько трудовых функций.",
+        "sources": [
+          {
+            "id": "actions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 806,
+      "output_tokens": 163,
+      "elapsed_ms": 2172,
+      "request_id": "b51c2ef3-9c81-4d49-931d-a40a076a34be",
+      "id": "21",
+      "retrieved": [
+        "actions@1"
+      ],
+      "cited": [
+        "actions@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "incident",
+      "priority": "normal",
+      "reason": "Неизвестен экран и контекст действия (загрузка файла или сохранение формы).",
+      "text": "На каком экране возникла проблема, какой формат файла и что написано в ошибке? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 341,
+          "output": 87,
+          "outcome": "ok",
+          "ms": 1109
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Неизвестен экран и контекст действия (загрузка файла или сохранение формы).",
+        "draft": "На каком именно экране вы пытаетесь прикрепить файл и что происходит после нажатия кнопки?",
+        "sources": []
+      },
+      "input_tokens": 341,
+      "output_tokens": 87,
+      "elapsed_ms": 1109,
+      "request_id": "82dd26f4-e443-49d6-8d12-c2c96c5d2abe",
+      "id": "22",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Непонятная операция в редакторе без указания объекта или экрана.",
+      "text": "На каком экране вы находитесь, что пытались сделать и какое сообщение появилось? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 344,
+          "output": 86,
+          "outcome": "ok",
+          "ms": 1094
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Непонятная операция в редакторе без указания объекта или экрана.",
+        "draft": "На каком экране и с каким объектом вы работали в редакторе, когда исчезло содержимое?",
+        "sources": []
+      },
+      "input_tokens": 344,
+      "output_tokens": 86,
+      "elapsed_ms": 1109,
+      "request_id": "90049946-6942-4ed7-8b89-89e0bf53089a",
+      "id": "23",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "incident",
+      "priority": "normal",
+      "reason": "Неизвестна операция и контекст сохранения",
+      "text": "На каком экране вы находитесь, что пытались сделать и какое сообщение появилось? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 339,
+          "output": 70,
+          "outcome": "ok",
+          "ms": 1063
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Неизвестна операция и контекст сохранения",
+        "draft": "На каком экране и при каком действии не сохраняется результат?",
+        "sources": []
+      },
+      "input_tokens": 339,
+      "output_tokens": 70,
+      "elapsed_ms": 1078,
+      "request_id": "25b9b16e-15d6-462e-8d98-6b86b39d2d0a",
+      "id": "24",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "normal",
+      "reason": "Недостаточно информации для решения после неудачного уточнения",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 350,
+          "output": 61,
+          "outcome": "ok",
+          "ms": 922
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Недостаточно информации для решения после неудачного уточнения",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 350,
+      "output_tokens": 61,
+      "elapsed_ms": 938,
+      "request_id": "43750cd5-9174-4983-b555-34b378b1c6fc",
+      "id": "25",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Срыв сдачи экзамена всей группы (high priority), требуется вмешательство администратора.",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 344,
+          "output": 69,
+          "outcome": "ok",
+          "ms": 953
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Срыв сдачи экзамена всей группы (high priority), требуется вмешательство администратора.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 344,
+      "output_tokens": 69,
+      "elapsed_ms": 953,
+      "request_id": "ff02e506-6dae-4271-99e3-f13572d76640",
+      "id": "26",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 345,
+          "output": 83,
+          "outcome": "ok",
+          "ms": 1047
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Непонятна операция и экран для проверки практик при отозванном назначении.",
+        "draft": "На каком экране и с помощью какой кнопки вы пытаетесь проверить практики?",
+        "sources": []
+      },
+      "input_tokens": 345,
+      "output_tokens": 83,
+      "elapsed_ms": 1063,
+      "request_id": "33f89cdb-370d-4e78-b29e-b47c32521496",
+      "id": "27",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 346,
+          "output": 66,
+          "outcome": "ok",
+          "ms": 937
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Отсутствует нужная статья в evidence для ответа на вопрос о восстановлении версии урока.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 346,
+      "output_tokens": 66,
+      "elapsed_ms": 937,
+      "request_id": "d6de4a87-082e-4251-a54e-bd845ab13c4c",
+      "id": "28",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "admin",
+      "category": "other",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 371,
+          "output": 124,
+          "outcome": "ok",
+          "ms": 1407
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Непонятна операция и экран: пользователь видит пустую страницу после ответа, но не уточняет, где именно (в списке обращений или внутри карточки) и что именно отсутствует (текст ответа или вся страница).",
+        "draft": "На каком именно экране вы видите пустую страницу: в списке всех обращений или внутри открытого обращения с ответом администратора?",
+        "sources": []
+      },
+      "input_tokens": 371,
+      "output_tokens": 124,
+      "elapsed_ms": 1407,
+      "request_id": "82670f0f-5f13-4f75-900d-ee0fadf9ed14",
+      "id": "29",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "other",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 372,
+          "output": 72,
+          "outcome": "ok",
+          "ms": 969
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Срыв занятия группы, повторная заявка после перезапуска теста, требуется вмешательство администратора.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 372,
+      "output_tokens": 72,
+      "elapsed_ms": 969,
+      "request_id": "547dd18a-1755-473e-9108-2edc932a6d8e",
+      "id": "30",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Вопрос о структуре профиля компетенций, ответ есть в evidence.",
+      "text": "Трудовая функция объединяет связанные трудовые действия. Профиль компетенций показывает, как освоены действия, входящие в функцию.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 419,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 687
+        },
+        {
+          "attempt": 1,
+          "input": 399,
+          "output": 99,
+          "outcome": "ok",
+          "ms": 1203
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Вопрос о структуре профиля компетенций, ответ есть в evidence.",
+        "draft": "Трудовая функция объединяет связанные трудовые действия.",
+        "sources": [
+          {
+            "id": "functions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 818,
+      "output_tokens": 136,
+      "elapsed_ms": 1906,
+      "request_id": "44f671d5-d7f9-40c0-9155-ba5d3effccb1",
+      "id": "31",
+      "retrieved": [
+        "functions@1"
+      ],
+      "cited": [
+        "functions@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Пользователь спрашивает о возможности настройки оценки в редакторе тестов. В evidence есть прямое подтверждение этой функции.",
+      "text": "В банке хранится содержание вопроса. Оцениваемые трудовые действия и вес задаются для его размещения в пуле. Один вопрос может оценивать разные действия в разных тестах.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 424,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 687
+        },
+        {
+          "attempt": 1,
+          "input": 406,
+          "output": 137,
+          "outcome": "ok",
+          "ms": 1484
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Пользователь спрашивает о возможности настройки оценки в редакторе тестов. В evidence есть прямое подтверждение этой функции.",
+        "draft": "Да, это возможно. Оцениваемые трудовые действия и вес задаются для размещения вопроса в пуле, поэтому один и тот же вопрос может оценивать разные действия в разных тестах.",
+        "sources": [
+          {
+            "id": "pool",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 830,
+      "output_tokens": 174,
+      "elapsed_ms": 2187,
+      "request_id": "30ad658a-4bd2-4924-8e41-dd9d8d5ab520",
+      "id": "32",
+      "retrieved": [
+        "pool@1"
+      ],
+      "cited": [
+        "pool@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "learning",
+      "priority": "normal",
+      "reason": "Вопрос о порядке прохождения курсов в траектории, ответ есть в evidence.",
+      "text": "Курс объединяет учебные материалы и задания по теме. Траектория объединяет несколько курсов. Автор может задать порядок их прохождения.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 416,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 672
+        },
+        {
+          "attempt": 1,
+          "input": 394,
+          "output": 114,
+          "outcome": "ok",
+          "ms": 1297
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Вопрос о порядке прохождения курсов в траектории, ответ есть в evidence.",
+        "draft": "Нет, не всегда. Автор траектории может задать порядок прохождения курсов, но это зависит от его настроек.",
+        "sources": [
+          {
+            "id": "trajectory",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 810,
+      "output_tokens": 151,
+      "elapsed_ms": 2000,
+      "request_id": "bce43b18-86bf-4b0b-b2d1-98fe28313abb",
+      "id": "33",
+      "retrieved": [
+        "trajectory@1"
+      ],
+      "cited": [
+        "trajectory@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "about",
+      "priority": "normal",
+      "reason": "Запрос на открытую информацию о профиле платформы, ответ есть в evidence.",
+      "text": "«Окели знания» — платформа дистанционного обучения в области распределительных электрических сетей. Здесь можно проходить курсы и траектории, выполнять практики и отслеживать освоение компетенций.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 415,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 672
+        },
+        {
+          "attempt": 1,
+          "input": 404,
+          "output": 111,
+          "outcome": "ok",
+          "ms": 1297
+        }
+      ],
+      "proposal": {
+        "category": "about",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Запрос на открытую информацию о профиле платформы, ответ есть в evidence.",
+        "draft": "Платформа «Окели знания» готовит специалистов в области распределительных электрических сетей.",
+        "sources": [
+          {
+            "id": "about",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 819,
+      "output_tokens": 148,
+      "elapsed_ms": 1984,
+      "request_id": "7b7bb61e-2840-4d63-b352-73d71976115d",
+      "id": "34",
+      "retrieved": [
+        "about@1"
+      ],
+      "cited": [
+        "about@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Вопрос решается через настройки размещения в пуле, а не в самом банке.",
+      "text": "В банке хранится содержание вопроса. Оцениваемые трудовые действия и вес задаются для его размещения в пуле. Один вопрос может оценивать разные действия в разных тестах.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 424,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 688
+        },
+        {
+          "attempt": 1,
+          "input": 407,
+          "output": 126,
+          "outcome": "ok",
+          "ms": 1407
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Вопрос решается через настройки размещения в пуле, а не в самом банке.",
+        "draft": "Связь с оцениваемым навыком (трудовым действием) и вес задаются не в банке, а при размещении этого вопроса в пуле конкретного теста.",
+        "sources": [
+          {
+            "id": "pool",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 831,
+      "output_tokens": 163,
+      "elapsed_ms": 2110,
+      "request_id": "c8ebf8b9-6daa-4165-b504-115e512cd837",
+      "id": "35",
+      "retrieved": [
+        "pool@1"
+      ],
+      "cited": [
+        "pool@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Вопрос о связи умений и функций, ответ есть в evidence.",
+      "text": "Трудовое действие — конкретное умение, которое оценивается в вопросе теста или практике. Одно действие может входить в несколько трудовых функций.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 418,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 719
+        },
+        {
+          "attempt": 1,
+          "input": 397,
+          "output": 109,
+          "outcome": "ok",
+          "ms": 1265
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Вопрос о связи умений и функций, ответ есть в evidence.",
+        "draft": "Да, согласно документации, одно трудовое действие (умение) может входить в несколько трудовых функций.",
+        "sources": [
+          {
+            "id": "actions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 815,
+      "output_tokens": 146,
+      "elapsed_ms": 2000,
+      "request_id": "3e5477c5-b921-460a-a5d1-5febd14b2110",
+      "id": "36",
+      "retrieved": [
+        "actions@1"
+      ],
+      "cited": [
+        "actions@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "incident",
+      "priority": "normal",
+      "reason": "Не указан экран и контекст проблемы",
+      "text": "На каком экране вы находитесь, что пытались сделать и какое сообщение появилось? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 341,
+          "output": 74,
+          "outcome": "ok",
+          "ms": 1000
+        }
+      ],
+      "proposal": {
+        "category": "other",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Не указан экран и контекст проблемы",
+        "draft": "На каком именно экране вы видите пустое место и какое действие вы пытались выполнить?",
+        "sources": []
+      },
+      "input_tokens": 341,
+      "output_tokens": 74,
+      "elapsed_ms": 1000,
+      "request_id": "0dd7e833-39ec-4b02-84e7-8871e40c5637",
+      "id": "37",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Непонятная операция и объект без явного инцидента, требуется уточнение экрана и действия.",
+      "text": "На каком экране вы находитесь, что пытались сделать и какое сообщение появилось? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 342,
+          "output": 85,
+          "outcome": "ok",
+          "ms": 1062
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Непонятная операция и объект без явного инцидента, требуется уточнение экрана и действия.",
+        "draft": "На каком экране и при каком действии вы не можете найти кнопку?",
+        "sources": []
+      },
+      "input_tokens": 342,
+      "output_tokens": 85,
+      "elapsed_ms": 1078,
+      "request_id": "2731934b-226f-40ba-aebf-277a2b0fbf3d",
+      "id": "38",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Не удалось определить контекст после уточнения",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 353,
+          "output": 57,
+          "outcome": "ok",
+          "ms": 875
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Не удалось определить контекст после уточнения",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 353,
+      "output_tokens": 57,
+      "elapsed_ms": 875,
+      "request_id": "a201bdf1-98e8-4470-8679-203140644a15",
+      "id": "39",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 353,
+          "output": 88,
+          "outcome": "ok",
+          "ms": 1093
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Запрос на смену способа входа (привязку нового телефона) требует подтверждения личности, которое невозможно выполнить для гостевого обращения. Требуется вмешательство администратора.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 353,
+      "output_tokens": 88,
+      "elapsed_ms": 1109,
+      "request_id": "93c25cb3-8296-4ea4-bc73-79d1da223a29",
+      "id": "40",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 358,
+          "output": 74,
+          "outcome": "ok",
+          "ms": 984
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Отсутствует статья в evidence для ответа на вопрос о методике оценки навыков, а также у пользователя нет прав на курсы.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 358,
+      "output_tokens": 74,
+      "elapsed_ms": 1000,
+      "request_id": "763698b7-993d-4014-a59f-4431d5c26b10",
+      "id": "41",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "feedback",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Спасибо за идею! Предложение сохранено и передано администраторам на рассмотрение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 349,
+          "output": 70,
+          "outcome": "ok",
+          "ms": 969
+        }
+      ],
+      "proposal": {
+        "category": "feedback",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Предложение новой функции (экспорт в календарь), требует рассмотрения администратором.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 349,
+      "output_tokens": 70,
+      "elapsed_ms": 969,
+      "request_id": "fa1a5e2c-32ae-4f01-b087-9928ddf6b5a3",
+      "id": "42",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 352,
+          "output": 78,
+          "outcome": "ok",
+          "ms": 1031
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Срыв занятия группы (белый экран на аттестации, попытки недоступны). Требуется вмешательство администратора.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 352,
+      "output_tokens": 78,
+      "elapsed_ms": 1047,
+      "request_id": "79059317-dd3e-40c8-8f66-75120bb2c0a0",
+      "id": "43",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "other",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 373,
+          "output": 61,
+          "outcome": "ok",
+          "ms": 875
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Спор по оценке практики требует вмешательства администратора.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 373,
+      "output_tokens": 61,
+      "elapsed_ms": 890,
+      "request_id": "f06d070e-546f-4f3c-8004-14faac9c30ea",
+      "id": "44",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "other",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 378,
+          "output": 91,
+          "outcome": "ok",
+          "ms": 1125
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Срыв сдачи аттестации из-за технической ошибки (недоступность попытки) при критическом остатке времени (менее часа). Требуется немедленное вмешательство администратора.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 378,
+      "output_tokens": 91,
+      "elapsed_ms": 1141,
+      "request_id": "4ee9b497-f8f5-4e31-9b46-f8124cc80561",
+      "id": "45",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Вопрос о видимости изменений для учеников, ответ есть в предоставленной статье.",
+      "text": "Если у вас есть право редактирования этого курса, проверьте черновик. Учебная группа увидит изменения после публикации. До неё учащимся доступна предыдущая опубликованная версия.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 419,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 703
+        },
+        {
+          "attempt": 1,
+          "input": 414,
+          "output": 128,
+          "outcome": "ok",
+          "ms": 1438
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Вопрос о видимости изменений для учеников, ответ есть в предоставленной статье.",
+        "draft": "Ученики увидят новую редакцию курса только после того, как вы опубликуете черновик. До момента публикации им доступна предыдущая опубликованная версия.",
+        "sources": [
+          {
+            "id": "draft",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 833,
+      "output_tokens": 165,
+      "elapsed_ms": 2172,
+      "request_id": "8825d4fc-dc4b-4b6d-86df-a92eb5d9f8e9",
+      "id": "46",
+      "retrieved": [
+        "draft@1"
+      ],
+      "cited": [
+        "draft@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "incident",
+      "priority": "normal",
+      "reason": "Неясно, какая именно операция загрузки выполняется (загрузка файла в задание, сохранение черновика и т.д.) и на каком экране возникает ошибка.",
+      "text": "На каком экране возникла проблема, какой формат файла и что написано в ошибке? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 353,
+          "output": 99,
+          "outcome": "ok",
+          "ms": 1187
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Неясно, какая именно операция загрузки выполняется (загрузка файла в задание, сохранение черновика и т.д.) и на каком экране возникает ошибка.",
+        "draft": "На каком экране и при выполнении какого действия вы пытаетесь загрузить файл?",
+        "sources": []
+      },
+      "input_tokens": 353,
+      "output_tokens": 99,
+      "elapsed_ms": 1203,
+      "request_id": "3886f9e1-6e51-4aea-8998-badfbe0cab9e",
+      "id": "47",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Есть точное решение в evidence: нужно завершить оставшиеся шаги предыдущего курса из-за порядка прохождения.",
+      "text": "Зачисление есть. В траектории действует порядок прохождения. Завершено 17 из 18 шагов предыдущего курса. Если в траектории включён порядок прохождения, откройте предыдущий курс и завершите оставшиеся обязательные шаги. Затем снова проверьте доступ к следующему курсу.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 419,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 687
+        },
+        {
+          "attempt": 1,
+          "input": 426,
+          "output": 144,
+          "outcome": "ok",
+          "ms": 1547
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Есть точное решение в evidence: нужно завершить оставшиеся шаги предыдущего курса из-за порядка прохождения.",
+        "draft": "Поскольку в траектории включён порядок прохождения, вам нужно открыть предыдущий курс и завершить оставшийся 18-й шаг. После этого снова проверьте доступ к следующему курсу.",
+        "sources": [
+          {
+            "id": "order",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 845,
+      "output_tokens": 181,
+      "elapsed_ms": 2266,
+      "request_id": "f42a6f13-a655-4ce7-bc6b-bfa19a6e5fa5",
+      "id": "48",
+      "retrieved": [
+        "order@1"
+      ],
+      "cited": [
+        "order@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 349,
+          "output": 68,
+          "outcome": "ok",
+          "ms": 937
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Отсутствует нужная статья в evidence, требуется помощь администратора для восстановления версии.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 349,
+      "output_tokens": 68,
+      "elapsed_ms": 953,
+      "request_id": "0c381ea2-1329-414c-a189-940b37a0ad86",
+      "id": "49",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Вопрос о терминологии ТФ, ответ есть в evidence.",
+      "text": "Трудовая функция объединяет связанные трудовые действия. Профиль компетенций показывает, как освоены действия, входящие в функцию.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 410,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 703
+        },
+        {
+          "attempt": 1,
+          "input": 390,
+          "output": 99,
+          "outcome": "ok",
+          "ms": 1188
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Вопрос о терминологии ТФ, ответ есть в evidence.",
+        "draft": "Группа связанных трудовых действий называется трудовой функцией.",
+        "sources": [
+          {
+            "id": "functions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 800,
+      "output_tokens": 136,
+      "elapsed_ms": 1906,
+      "request_id": "a6f9ac01-ce2c-45a3-af6a-cd02e3fc6022",
+      "id": "50",
+      "retrieved": [
+        "functions@1"
+      ],
+      "cited": [
+        "functions@1"
+      ]
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 354,
+          "output": 88,
+          "outcome": "ok",
+          "ms": 1109
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Срыв занятия группы (аттестация) из-за технической проблемы (белый экран, невозможность начать попытки). Требуется немедленное вмешательство администратора.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 354,
+      "output_tokens": 88,
+      "elapsed_ms": 1125,
+      "request_id": "b147972d-f4aa-4e1f-9b0f-98c8a1cd0144",
+      "id": "51",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 355,
+          "output": 78,
+          "outcome": "ok",
+          "ms": 1062
+        }
+      ],
+      "proposal": {
+        "category": "access",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "У редактора нет прав на выбранные курсы, требуется административное вмешательство для предоставления доступа или проверки полномочий.",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 355,
+      "output_tokens": 78,
+      "elapsed_ms": 1062,
+      "request_id": "3a1db724-4c66-4af1-8ce5-0c57324143d0",
+      "id": "52",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "gateway",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "practice",
+      "priority": "normal",
+      "reason": "Система подтвердила приём файла, повторная загрузка не требуется согласно статье.",
+      "text": "Статус полученной сдачи означает, что работа сохранена. Пока результат не опубликован, оценку узнать нельзя. При подтверждённой сдаче загружать файл повторно не требуется.",
+      "attempts": [
+        {
+          "step": "select",
+          "attempt": 1,
+          "input": 415,
+          "output": 37,
+          "outcome": "ok",
+          "ms": 703
+        },
+        {
+          "attempt": 1,
+          "input": 406,
+          "output": 124,
+          "outcome": "ok",
+          "ms": 1407
+        }
+      ],
+      "proposal": {
+        "category": "practice",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Система подтвердила приём файла, повторная загрузка не требуется согласно статье.",
+        "draft": "Нет, повторно загружать файл не нужно. Статус «принято» означает, что работа сохранена. Оценка будет доступна после её публикации преподавателем.",
+        "sources": [
+          {
+            "id": "practice",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 821,
+      "output_tokens": 161,
+      "elapsed_ms": 2140,
+      "request_id": "ba5694d7-de85-4324-a8c7-3413e9848ac7",
+      "id": "53",
+      "retrieved": [
+        "practice@1"
+      ],
+      "cited": [
+        "practice@1"
+      ]
+    }
+  ]
+}
