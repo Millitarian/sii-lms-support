@@ -80,6 +80,7 @@ def main():
         baseline.PROMPT_PATH,
         "ml/models/baseline.py",
         "ml/models/rank.py",
+        "ml/models/context.py",
         "ml/models/local_rag.py",
         "ml/tools/reader.py",
         "ml/tools/cache.py",
