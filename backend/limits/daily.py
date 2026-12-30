@@ -4,6 +4,7 @@ import os
 
 PORTABLE_RESERVE = 512
 GATEWAY_RESERVE = 64000
+LOCAL_RESERVE = 2048
 
 
 def reserve(db, owner, uid):
@@ -22,6 +23,8 @@ def reserve(db, owner, uid):
     left = tokens - u["tokens"] - u["reserved"]
     alert = None
     hold = GATEWAY_RESERVE if mode == "gateway" else PORTABLE_RESERVE
+    if mode == "local35":
+        hold = LOCAL_RESERVE
     if u["requests"] >= cap:
         mode, hold, alert = "fallback", 0, "request_limit"
     elif (

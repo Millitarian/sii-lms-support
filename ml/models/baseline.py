@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from backend.assistant import ACK, GUIDE_BY_ID, TRANSFER, options
 from backend.search import ROOT, retrieve
+from ml.models import local_rag
 from ml.models.rank import refine
 from ml.tools import cache, reader
 from ml.tracing.spans import scrub, tracer
@@ -44,6 +45,11 @@ _template = (
     if os.getenv("SUPPORT_MODEL") == "portable"
     else PROMPT
 )
+if os.getenv("SUPPORT_MODEL") == "local35":
+    PROMPT_PATH = local_rag.PROMPT
+    PROMPT = _template = PROMPT_PATH.read_text("utf8").strip()
+if os.getenv("SUPPORT_RETRIEVAL") == "e5":
+    _template += Path(local_rag.__file__).read_text("utf8")
 VERSION = hashlib.sha256(_template.encode()).hexdigest()[:12]
 FACTS = {
     "previous_locked": "В траектории задан порядок прохождения. В предыдущем курсе выполнено 17 из 18 обязательных шагов.",
@@ -157,7 +163,7 @@ def gateway(item, request_id):
     return Proposal.model_validate_json(message["content"]), usage
 
 
-def payload(ticket, text, suggestion):
+def payload(ticket, text, suggestion, search=None):
     prior = ticket["messages"][-3:]
     used = ticket.get("clarified", False) or any(
         m.get("clarification") for m in ticket["messages"]
@@ -195,6 +201,19 @@ def payload(ticket, text, suggestion):
                 topic, rule, required = "access", "admin", []
     if ticket.get("reopened") or ticket.get("kb_state", "current") != "current":
         rule, required = "admin", []
+    if search is None:
+        search = {}
+    if (
+        VARIANT == "release"
+        and os.getenv("SUPPORT_RETRIEVAL") == "e5"
+        and not used
+        and not prior
+        and not suggestion
+        and ticket.get("_mode") != "fallback"
+    ):
+        topic, rule, required = local_rag.supplement(
+            query, role, grants, (topic, rule, required), search
+        )
     expanded = query + " " + " ".join(GUIDE_BY_ID[k]["title"] for k in required)
     # A profile can have many independent facts. A vague upload complaint must
     # not inherit the status of an unrelated submission or the next course.
@@ -203,6 +222,8 @@ def payload(ticket, text, suggestion):
         for d in retrieve(GUIDE_BY_ID.values(), expanded, role, grants)
         if d["id"] in required
     ]
+    if search.get("outcome") == "accepted":
+        docs = [GUIDE_BY_ID[k] for k in required]
     relevant = {d["requires"] for d in docs}
     facts = " ".join(FACTS[k] for k in grants if k in FACTS and k in relevant)
     facts = ticket.get("facts", facts)
@@ -316,10 +337,16 @@ def infer(item, request_id, attempts=None, mode=None):
     from ml.models import portable
 
     mode = mode or os.getenv("SUPPORT_MODEL", "fallback")
-    if mode not in ("gateway", "portable"):
+    if mode not in ("gateway", "portable", "local35"):
         raise ValueError("No inference service")
     attempts = [] if attempts is None else attempts
-    model = portable.MODEL if mode == "portable" else "gateway"
+    model = (
+        portable.MODEL
+        if mode == "portable"
+        else local_rag.MODEL
+        if mode == "local35"
+        else "gateway"
+    )
     if VARIANT == "lean" and mode == "gateway":
         item = {k: v for k, v in item.items() if v != "" and v != []}
     prompt = {"system": PROMPT, "user": item}
@@ -355,6 +382,8 @@ def infer(item, request_id, attempts=None, mode=None):
                             for d in item["evidence"]
                         ],
                     )
+                elif mode == "local35":
+                    proposal, usage = local_rag.propose(item, PROMPT)
                 else:
                     proposal, usage = gateway(item, request_id)
                 metrics.update(
@@ -372,7 +401,8 @@ def infer(item, request_id, attempts=None, mode=None):
             except Exception as exc:
                 metrics["outcome"] = type(exc).__name__
                 if (
-                    attempt == 2
+                    mode == "local35"
+                    or attempt == 2
                     or isinstance(exc, (ValueError, FileNotFoundError, PermissionError))
                     or not isinstance(exc, (OSError, ConnectionError, Transient))
                 ):
@@ -384,10 +414,16 @@ def infer(item, request_id, attempts=None, mode=None):
     raise RuntimeError("exhausted")
 
 
-def analyze(ticket, text, suggestion, request_id):
+def analyze(ticket, text, suggestion, request_id, diagnostics=None):
     started = time.monotonic()
-    item, policy = payload(ticket, text, suggestion)
-    if os.getenv("SUPPORT_MODEL") not in ("gateway", "portable"):
+    search = {}
+    item, policy = payload(ticket, text, suggestion, search)
+    if diagnostics is not None:
+        diagnostics["retrieved"] = [
+            f"{d['id']}@{d['version']}" for d in item["evidence"]
+        ]
+        diagnostics["search"] = search
+    if os.getenv("SUPPORT_MODEL") not in ("gateway", "portable", "local35"):
         return unavailable(policy[0])
     attempts = []
     raw = None

@@ -130,7 +130,9 @@ if dsn:
     from backend.routers.tickets import routes
 
     configured = os.getenv("SUPPORT_MODEL")
-    engine = configured if configured in ("gateway", "portable") else "fallback"
+    engine = (
+        configured if configured in ("gateway", "portable", "local35") else "fallback"
+    )
     # Synthetic session cookies and debug tooling never ship on the shared web service.
     if not public_demo:
         from backend.routers.ai import router as ai_router
