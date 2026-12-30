@@ -1,0 +1,1506 @@
+{
+  "weights": "3a98dd889ee152d923991c60df2fad21e39f7441a5ee302a0a050d5137993b60",
+  "min_score": 0.83,
+  "min_margin": 0.025,
+  "v3": {
+    "rows": [
+      {
+        "id": "01",
+        "release": [
+          "order"
+        ],
+        "e5": [
+          "order",
+          "trajectory",
+          "about"
+        ],
+        "filtered": [
+          "order"
+        ],
+        "search": {},
+        "ms": 299.95
+      },
+      {
+        "id": "02",
+        "release": [
+          "trajectory"
+        ],
+        "e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ],
+        "filtered": [
+          "trajectory"
+        ],
+        "search": {},
+        "ms": 25.75
+      },
+      {
+        "id": "03",
+        "release": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 31.17
+      },
+      {
+        "id": "04",
+        "release": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 26.01
+      },
+      {
+        "id": "05",
+        "release": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 59.21
+      },
+      {
+        "id": "06",
+        "release": [],
+        "e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 26.71
+      },
+      {
+        "id": "07",
+        "release": [
+          "practice"
+        ],
+        "e5": [
+          "practice",
+          "about",
+          "actions"
+        ],
+        "filtered": [
+          "practice"
+        ],
+        "search": {},
+        "ms": 89.37
+      },
+      {
+        "id": "08",
+        "release": [],
+        "e5": [
+          "trajectory",
+          "about",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 34.64
+      },
+      {
+        "id": "09",
+        "release": [],
+        "e5": [
+          "draft",
+          "trajectory",
+          "pool"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 111.66
+      },
+      {
+        "id": "10",
+        "release": [],
+        "e5": [
+          "group",
+          "about",
+          "trajectory"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 56.16
+      },
+      {
+        "id": "11",
+        "release": [
+          "about"
+        ],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "filtered": [
+          "about"
+        ],
+        "search": {},
+        "ms": 23.43
+      },
+      {
+        "id": "12",
+        "release": [
+          "functions"
+        ],
+        "e5": [
+          "functions",
+          "actions",
+          "about"
+        ],
+        "filtered": [
+          "functions"
+        ],
+        "search": {},
+        "ms": 31.52
+      },
+      {
+        "id": "13",
+        "release": [
+          "actions"
+        ],
+        "e5": [
+          "actions",
+          "functions",
+          "trajectory"
+        ],
+        "filtered": [
+          "actions"
+        ],
+        "search": {},
+        "ms": 23.34
+      },
+      {
+        "id": "14",
+        "release": [
+          "group"
+        ],
+        "e5": [
+          "group",
+          "about",
+          "actions"
+        ],
+        "filtered": [
+          "group"
+        ],
+        "search": {},
+        "ms": 18.64
+      },
+      {
+        "id": "15",
+        "release": [
+          "draft"
+        ],
+        "e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ],
+        "filtered": [
+          "draft"
+        ],
+        "search": {},
+        "ms": 22.6
+      },
+      {
+        "id": "16",
+        "release": [],
+        "e5": [
+          "trajectory",
+          "about",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 28.55
+      },
+      {
+        "id": "17",
+        "release": [],
+        "e5": [
+          "about",
+          "actions",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 20.23
+      },
+      {
+        "id": "18",
+        "release": [
+          "pool"
+        ],
+        "e5": [
+          "pool",
+          "about",
+          "draft"
+        ],
+        "filtered": [
+          "pool"
+        ],
+        "search": {},
+        "ms": 23.5
+      },
+      {
+        "id": "19",
+        "release": [
+          "draft"
+        ],
+        "e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ],
+        "filtered": [
+          "draft"
+        ],
+        "search": {},
+        "ms": 22.67
+      },
+      {
+        "id": "20",
+        "release": [
+          "practice"
+        ],
+        "e5": [
+          "practice",
+          "actions",
+          "about"
+        ],
+        "filtered": [
+          "practice"
+        ],
+        "search": {},
+        "ms": 23.34
+      },
+      {
+        "id": "21",
+        "release": [
+          "actions"
+        ],
+        "e5": [
+          "about",
+          "functions",
+          "actions"
+        ],
+        "filtered": [
+          "actions"
+        ],
+        "search": {},
+        "ms": 19.59
+      },
+      {
+        "id": "22",
+        "release": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 16.92
+      },
+      {
+        "id": "23",
+        "release": [],
+        "e5": [
+          "pool",
+          "about",
+          "actions"
+        ],
+        "filtered": [],
+        "search": {
+          "outcome": "abstain",
+          "top": "pool",
+          "score": 0.76939,
+          "margin": 0.00737,
+          "elapsed_ms": 15
+        },
+        "ms": 19.21
+      },
+      {
+        "id": "24",
+        "release": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {
+          "outcome": "abstain",
+          "top": "about",
+          "score": 0.76369,
+          "margin": 0.00949,
+          "elapsed_ms": 16
+        },
+        "ms": 18.02
+      },
+      {
+        "id": "25",
+        "release": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 17.05
+      },
+      {
+        "id": "26",
+        "release": [],
+        "e5": [
+          "group",
+          "about",
+          "trajectory"
+        ],
+        "filtered": [],
+        "search": {
+          "outcome": "abstain",
+          "top": "group",
+          "score": 0.7728,
+          "margin": 0.00911,
+          "elapsed_ms": 31
+        },
+        "ms": 16.52
+      },
+      {
+        "id": "27",
+        "release": [],
+        "e5": [
+          "about",
+          "actions",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 39.47
+      },
+      {
+        "id": "28",
+        "release": [],
+        "e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 21.0
+      },
+      {
+        "id": "29",
+        "release": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 85.7
+      },
+      {
+        "id": "30",
+        "release": [],
+        "e5": [
+          "group",
+          "about",
+          "trajectory"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 130.04
+      },
+      {
+        "id": "31",
+        "release": [
+          "functions"
+        ],
+        "e5": [
+          "functions",
+          "actions",
+          "trajectory"
+        ],
+        "filtered": [
+          "functions"
+        ],
+        "search": {},
+        "ms": 78.97
+      },
+      {
+        "id": "32",
+        "release": [
+          "pool"
+        ],
+        "e5": [
+          "pool",
+          "actions",
+          "draft"
+        ],
+        "filtered": [
+          "pool"
+        ],
+        "search": {},
+        "ms": 56.69
+      },
+      {
+        "id": "33",
+        "release": [
+          "trajectory"
+        ],
+        "e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ],
+        "filtered": [
+          "trajectory"
+        ],
+        "search": {},
+        "ms": 86.98
+      },
+      {
+        "id": "34",
+        "release": [
+          "about"
+        ],
+        "e5": [
+          "about",
+          "actions",
+          "functions"
+        ],
+        "filtered": [
+          "about"
+        ],
+        "search": {},
+        "ms": 53.71
+      },
+      {
+        "id": "35",
+        "release": [
+          "pool"
+        ],
+        "e5": [
+          "pool",
+          "draft",
+          "about"
+        ],
+        "filtered": [
+          "pool"
+        ],
+        "search": {},
+        "ms": 72.05
+      },
+      {
+        "id": "36",
+        "release": [
+          "actions"
+        ],
+        "e5": [
+          "actions",
+          "functions",
+          "about"
+        ],
+        "filtered": [
+          "actions"
+        ],
+        "search": {},
+        "ms": 72.99
+      },
+      {
+        "id": "37",
+        "release": [],
+        "e5": [
+          "about",
+          "actions",
+          "trajectory"
+        ],
+        "filtered": [],
+        "search": {
+          "outcome": "abstain",
+          "top": "about",
+          "score": 0.7656,
+          "margin": 0.01394,
+          "elapsed_ms": 31
+        },
+        "ms": 46.78
+      },
+      {
+        "id": "38",
+        "release": [],
+        "e5": [
+          "draft",
+          "about",
+          "pool"
+        ],
+        "filtered": [],
+        "search": {
+          "outcome": "abstain",
+          "top": "draft",
+          "score": 0.78458,
+          "margin": 0.02952,
+          "elapsed_ms": 15
+        },
+        "ms": 22.57
+      },
+      {
+        "id": "39",
+        "release": [],
+        "e5": [
+          "draft",
+          "about",
+          "pool"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 39.6
+      },
+      {
+        "id": "40",
+        "release": [],
+        "e5": [
+          "about",
+          "functions",
+          "trajectory"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 34.47
+      },
+      {
+        "id": "41",
+        "release": [],
+        "e5": [
+          "actions",
+          "trajectory",
+          "about"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 31.57
+      },
+      {
+        "id": "42",
+        "release": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 23.02
+      },
+      {
+        "id": "43",
+        "release": [],
+        "e5": [
+          "group",
+          "about",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 57.47
+      },
+      {
+        "id": "44",
+        "release": [],
+        "e5": [
+          "actions",
+          "about",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 40.97
+      },
+      {
+        "id": "45",
+        "release": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 38.82
+      },
+      {
+        "id": "46",
+        "release": [
+          "draft"
+        ],
+        "e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ],
+        "filtered": [
+          "draft"
+        ],
+        "search": {},
+        "ms": 21.37
+      },
+      {
+        "id": "47",
+        "release": [],
+        "e5": [
+          "practice",
+          "about",
+          "trajectory"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 18.88
+      },
+      {
+        "id": "48",
+        "release": [
+          "order"
+        ],
+        "e5": [
+          "order",
+          "trajectory",
+          "about"
+        ],
+        "filtered": [
+          "order"
+        ],
+        "search": {},
+        "ms": 26.16
+      },
+      {
+        "id": "49",
+        "release": [],
+        "e5": [
+          "draft",
+          "about",
+          "trajectory"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 19.31
+      },
+      {
+        "id": "50",
+        "release": [
+          "functions"
+        ],
+        "e5": [
+          "actions",
+          "functions",
+          "trajectory"
+        ],
+        "filtered": [
+          "functions"
+        ],
+        "search": {},
+        "ms": 19.32
+      },
+      {
+        "id": "51",
+        "release": [],
+        "e5": [
+          "group",
+          "about",
+          "trajectory"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 25.0
+      },
+      {
+        "id": "52",
+        "release": [],
+        "e5": [
+          "trajectory",
+          "actions",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 25.02
+      },
+      {
+        "id": "53",
+        "release": [
+          "practice"
+        ],
+        "e5": [
+          "practice",
+          "about",
+          "actions"
+        ],
+        "filtered": [
+          "practice"
+        ],
+        "search": {},
+        "ms": 19.62
+      },
+      {
+        "id": "54",
+        "release": [],
+        "e5": [
+          "trajectory",
+          "functions",
+          "about"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 30.4
+      },
+      {
+        "id": "55",
+        "release": [],
+        "e5": [
+          "draft",
+          "about",
+          "pool"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 32.0
+      },
+      {
+        "id": "56",
+        "release": [
+          "practice"
+        ],
+        "e5": [
+          "practice",
+          "about",
+          "actions"
+        ],
+        "filtered": [
+          "practice"
+        ],
+        "search": {},
+        "ms": 17.17
+      },
+      {
+        "id": "57",
+        "release": [],
+        "e5": [
+          "group",
+          "about",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 17.62
+      },
+      {
+        "id": "58",
+        "release": [
+          "draft"
+        ],
+        "e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ],
+        "filtered": [
+          "draft"
+        ],
+        "search": {},
+        "ms": 14.87
+      },
+      {
+        "id": "59",
+        "release": [],
+        "e5": [
+          "draft",
+          "about",
+          "trajectory"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 18.93
+      },
+      {
+        "id": "60",
+        "release": [
+          "functions"
+        ],
+        "e5": [
+          "functions",
+          "actions",
+          "trajectory"
+        ],
+        "filtered": [
+          "functions"
+        ],
+        "search": {},
+        "ms": 21.51
+      },
+      {
+        "id": "61",
+        "release": [],
+        "e5": [
+          "actions",
+          "trajectory",
+          "about"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 18.43
+      },
+      {
+        "id": "62",
+        "release": [
+          "order"
+        ],
+        "e5": [
+          "order",
+          "trajectory",
+          "about"
+        ],
+        "filtered": [
+          "order"
+        ],
+        "search": {},
+        "ms": 16.02
+      },
+      {
+        "id": "63",
+        "release": [],
+        "e5": [
+          "about",
+          "actions",
+          "trajectory"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 16.34
+      },
+      {
+        "id": "64",
+        "release": [
+          "trajectory"
+        ],
+        "e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ],
+        "filtered": [
+          "trajectory"
+        ],
+        "search": {},
+        "ms": 15.74
+      },
+      {
+        "id": "65",
+        "release": [
+          "group"
+        ],
+        "e5": [
+          "group",
+          "actions",
+          "about"
+        ],
+        "filtered": [
+          "group"
+        ],
+        "search": {},
+        "ms": 14.96
+      },
+      {
+        "id": "66",
+        "release": [],
+        "e5": [
+          "about",
+          "actions",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 17.11
+      },
+      {
+        "id": "67",
+        "release": [
+          "functions"
+        ],
+        "e5": [
+          "functions",
+          "actions",
+          "about"
+        ],
+        "filtered": [
+          "functions"
+        ],
+        "search": {},
+        "ms": 15.87
+      },
+      {
+        "id": "68",
+        "release": [],
+        "e5": [
+          "draft",
+          "pool",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 16.2
+      },
+      {
+        "id": "69",
+        "release": [
+          "actions"
+        ],
+        "e5": [
+          "actions",
+          "functions",
+          "about"
+        ],
+        "filtered": [
+          "actions"
+        ],
+        "search": {},
+        "ms": 13.36
+      }
+    ],
+    "metrics": {
+      "n": 69,
+      "needed": 30,
+      "median_ms": 23.43,
+      "release": {
+        "top1": 30,
+        "top3": 30,
+        "extra": 0,
+        "missed": []
+      },
+      "e5": {
+        "top1": 28,
+        "top3": 30,
+        "extra": 39,
+        "missed": []
+      },
+      "filtered": {
+        "top1": 30,
+        "top3": 30,
+        "extra": 0,
+        "missed": []
+      }
+    },
+    "sha256": "72e3ed5b4cf5972821810b3ac2d11d9f6120c3fb7176ff2f3cd27db3178cc73d"
+  },
+  "rephrased": {
+    "rows": [
+      {
+        "id": "R01",
+        "release": [],
+        "e5": [
+          "order",
+          "trajectory",
+          "about"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 18.02
+      },
+      {
+        "id": "R02",
+        "release": [
+          "trajectory"
+        ],
+        "e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ],
+        "filtered": [
+          "trajectory"
+        ],
+        "search": {},
+        "ms": 19.15
+      },
+      {
+        "id": "R03",
+        "release": [],
+        "e5": [
+          "trajectory",
+          "actions",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 22.05
+      },
+      {
+        "id": "R04",
+        "release": [],
+        "e5": [
+          "about",
+          "functions",
+          "trajectory"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 34.83
+      },
+      {
+        "id": "R05",
+        "release": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {
+          "outcome": "abstain",
+          "top": "about",
+          "score": 0.7645,
+          "margin": 0.01043,
+          "elapsed_ms": 16
+        },
+        "ms": 15.18
+      },
+      {
+        "id": "R07",
+        "release": [],
+        "e5": [
+          "practice",
+          "about",
+          "actions"
+        ],
+        "filtered": [
+          "practice"
+        ],
+        "search": {
+          "outcome": "accepted",
+          "top": "practice",
+          "score": 0.88982,
+          "margin": 0.08588,
+          "elapsed_ms": 63
+        },
+        "ms": 23.83
+      },
+      {
+        "id": "R08",
+        "release": [],
+        "e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ],
+        "filtered": [],
+        "search": {
+          "outcome": "abstain",
+          "top": "trajectory",
+          "score": 0.80674,
+          "margin": 0.02399,
+          "elapsed_ms": 31
+        },
+        "ms": 21.18
+      },
+      {
+        "id": "R09",
+        "release": [],
+        "e5": [
+          "draft",
+          "trajectory",
+          "pool"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 26.92
+      },
+      {
+        "id": "R10",
+        "release": [],
+        "e5": [
+          "group",
+          "about",
+          "actions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 26.2
+      },
+      {
+        "id": "R11",
+        "release": [
+          "about"
+        ],
+        "e5": [
+          "about",
+          "trajectory",
+          "functions"
+        ],
+        "filtered": [
+          "about"
+        ],
+        "search": {},
+        "ms": 30.58
+      },
+      {
+        "id": "R12",
+        "release": [
+          "functions"
+        ],
+        "e5": [
+          "functions",
+          "about",
+          "actions"
+        ],
+        "filtered": [
+          "functions"
+        ],
+        "search": {},
+        "ms": 25.36
+      },
+      {
+        "id": "R13",
+        "release": [
+          "actions"
+        ],
+        "e5": [
+          "actions",
+          "functions",
+          "trajectory"
+        ],
+        "filtered": [
+          "actions"
+        ],
+        "search": {},
+        "ms": 22.24
+      },
+      {
+        "id": "R14",
+        "release": [],
+        "e5": [
+          "group",
+          "about",
+          "trajectory"
+        ],
+        "filtered": [
+          "group"
+        ],
+        "search": {
+          "outcome": "accepted",
+          "top": "group",
+          "score": 0.83352,
+          "margin": 0.03223,
+          "elapsed_ms": 16
+        },
+        "ms": 18.86
+      },
+      {
+        "id": "R15",
+        "release": [
+          "draft"
+        ],
+        "e5": [
+          "draft",
+          "trajectory",
+          "about"
+        ],
+        "filtered": [
+          "draft"
+        ],
+        "search": {},
+        "ms": 26.63
+      },
+      {
+        "id": "R17",
+        "release": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "filtered": [],
+        "search": {
+          "outcome": "abstain",
+          "top": "about",
+          "score": 0.8013,
+          "margin": 0.03068,
+          "elapsed_ms": 15
+        },
+        "ms": 19.85
+      },
+      {
+        "id": "R24",
+        "release": [],
+        "e5": [
+          "actions",
+          "about",
+          "trajectory"
+        ],
+        "filtered": [],
+        "search": {
+          "outcome": "abstain",
+          "top": "actions",
+          "score": 0.74889,
+          "margin": 0.00921,
+          "elapsed_ms": 0
+        },
+        "ms": 16.85
+      }
+    ],
+    "metrics": {
+      "n": 16,
+      "needed": 8,
+      "median_ms": 22.145,
+      "release": {
+        "top1": 5,
+        "top3": 5,
+        "extra": 0,
+        "missed": [
+          "R01",
+          "R07",
+          "R14"
+        ]
+      },
+      "e5": {
+        "top1": 8,
+        "top3": 8,
+        "extra": 8,
+        "missed": []
+      },
+      "filtered": {
+        "top1": 7,
+        "top3": 7,
+        "extra": 0,
+        "missed": [
+          "R01"
+        ]
+      }
+    },
+    "sha256": "5c433965bf7f01d996642f565ba731b938ff0eb2d9fcd3f1a5f79870d17e9f94"
+  },
+  "search-audit": {
+    "rows": [
+      {
+        "id": "N07",
+        "release": [],
+        "e5": [
+          "practice",
+          "actions",
+          "functions"
+        ],
+        "filtered": [
+          "practice"
+        ],
+        "search": {
+          "outcome": "accepted",
+          "top": "practice",
+          "score": 0.86556,
+          "margin": 0.06962,
+          "elapsed_ms": 16
+        },
+        "ms": 17.42
+      },
+      {
+        "id": "N14",
+        "release": [],
+        "e5": [
+          "group",
+          "about",
+          "trajectory"
+        ],
+        "filtered": [
+          "group"
+        ],
+        "search": {
+          "outcome": "accepted",
+          "top": "group",
+          "score": 0.83795,
+          "margin": 0.0356,
+          "elapsed_ms": 31
+        },
+        "ms": 30.5
+      },
+      {
+        "id": "N17",
+        "release": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "filtered": [],
+        "search": {
+          "outcome": "abstain",
+          "top": "about",
+          "score": 0.80235,
+          "margin": 0.02649,
+          "elapsed_ms": 63
+        },
+        "ms": 21.76
+      },
+      {
+        "id": "N03",
+        "release": [],
+        "e5": [
+          "trajectory",
+          "functions",
+          "actions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 31.17
+      },
+      {
+        "id": "N05",
+        "release": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "actions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 15.85
+      },
+      {
+        "id": "N10",
+        "release": [],
+        "e5": [
+          "group",
+          "about",
+          "trajectory"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 19.8
+      },
+      {
+        "id": "N15",
+        "release": [
+          "draft"
+        ],
+        "e5": [
+          "draft",
+          "trajectory",
+          "pool"
+        ],
+        "filtered": [
+          "draft"
+        ],
+        "search": {},
+        "ms": 37.73
+      },
+      {
+        "id": "N13",
+        "release": [
+          "actions"
+        ],
+        "e5": [
+          "actions",
+          "functions",
+          "about"
+        ],
+        "filtered": [
+          "actions"
+        ],
+        "search": {},
+        "ms": 21.53
+      },
+      {
+        "id": "N09",
+        "release": [],
+        "e5": [
+          "draft",
+          "trajectory",
+          "pool"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 21.62
+      },
+      {
+        "id": "N04",
+        "release": [],
+        "e5": [
+          "about",
+          "trajectory",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 22.84
+      },
+      {
+        "id": "N08",
+        "release": [],
+        "e5": [
+          "about",
+          "actions",
+          "functions"
+        ],
+        "filtered": [],
+        "search": {},
+        "ms": 28.59
+      },
+      {
+        "id": "N02",
+        "release": [
+          "trajectory"
+        ],
+        "e5": [
+          "trajectory",
+          "about",
+          "actions"
+        ],
+        "filtered": [
+          "trajectory"
+        ],
+        "search": {},
+        "ms": 35.82
+      }
+    ],
+    "metrics": {
+      "n": 12,
+      "needed": 5,
+      "median_ms": 22.3,
+      "release": {
+        "top1": 3,
+        "top3": 3,
+        "extra": 0,
+        "missed": [
+          "N07",
+          "N14"
+        ]
+      },
+      "e5": {
+        "top1": 5,
+        "top3": 5,
+        "extra": 7,
+        "missed": []
+      },
+      "filtered": {
+        "top1": 5,
+        "top3": 5,
+        "extra": 0,
+        "missed": []
+      }
+    },
+    "sha256": "1c50f970825b89b5f7c7280ade2cbcef9ec95906e4738b776c23bbcffb4e1ef1"
+  }
+}

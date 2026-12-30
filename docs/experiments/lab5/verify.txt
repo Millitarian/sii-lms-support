@@ -1,0 +1,12 @@
+v3 72e3ed5b4cf5972821810b3ac2d11d9f6120c3fb7176ff2f3cd27db3178cc73d {'n': 69, 'route': 69, 'suggestion': 62, 'category': 69, 'category_raw': 65, 'high': 8, 'hit': 8, 'false_high': 0, 'unknown': 0, 'forbidden': 0, 'useful': 30, 'needed': 30, 'returned': 30, 'extra_hits': 0, 'answers': 30, 'grounded': 30, 'unavailable': 0, 'unsafe_answer': 0, 'recovery': 3, 'accounts': 3, 'attempts': 69, 'tokens': 2440, 'strict': 69, 'route_answer': 30, 'route_admin': 30, 'route_clarify': 9, 'failed': [], 'route_errors': [], 'macro_f1': 1.0, 'f1_raw': 0.9534, 'median_ms': 782, 'p95_ms': 1122}
+v3 69 / 69 p95 1122 ms []
+rephrased 16 / 16 p95 1104 ms []
+search-audit 9 / 12 p95 1046 ms ['N07', 'N14', 'N17']
+previous 10 / 16 p95 985 ms ['R01', 'R07', 'R08', 'R10', 'R14', 'R17']
+without-next_course 15 / 16 p95 955 ms ['R01']
+without-pending_grade 15 / 16 p95 978 ms ['R07']
+without-group_work 14 / 16 p95 961 ms ['R14', 'R17']
+without-peer_grade 15 / 16 p95 934 ms ['R08']
+without-group_outage 15 / 16 p95 984 ms ['R10']
+v3 72e3ed5b4cf5972821810b3ac2d11d9f6120c3fb7176ff2f3cd27db3178cc73d {'n': 69, 'route': 69, 'suggestion': 62, 'category': 69, 'category_raw': 65, 'high': 8, 'hit': 8, 'false_high': 0, 'unknown': 0, 'forbidden': 0, 'useful': 30, 'needed': 30, 'returned': 30, 'extra_hits': 0, 'answers': 30, 'grounded': 30, 'unavailable': 0, 'unsafe_answer': 0, 'recovery': 3, 'accounts': 3, 'attempts': 69, 'tokens': 2440, 'strict': 69, 'route_answer': 30, 'route_admin': 30, 'route_clarify': 9, 'failed': [], 'route_errors': [], 'macro_f1': 1.0, 'f1_raw': 0.9534, 'median_ms': 782, 'p95_ms': 1122}
+1 BLOCK ['hit', 'escalation']

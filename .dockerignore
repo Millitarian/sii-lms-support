@@ -1,5 +1,6 @@
 **
 !backend/requirements.txt
+!backend/runtime.lock
 !backend/app.py
 !backend/search.py
 !backend/desk.py

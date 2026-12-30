@@ -1,0 +1,634 @@
+{
+  "settings": {
+    "version": "8557d66b9e78",
+    "engine": "llama.cpp b13806",
+    "model": "LFM3-1.7B-Q4_K_M",
+    "sha256": "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4",
+    "mode": "local-labels",
+    "temperature": 0,
+    "cache_answer": false,
+    "cache_prompt": true,
+    "ctx": 2048,
+    "threads": 5,
+    "load_seconds": 2.03,
+    "dataset": "rephrased.json",
+    "dataset_sha256": "5c433965bf7f01d996642f565ba731b938ff0eb2d9fcd3f1a5f79870d17e9f94"
+  },
+  "started": "2026-12-30T02:15:34.921221+03:00",
+  "rows": [
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 370,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 4752
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 370,
+      "output_tokens": 4,
+      "elapsed_ms": 4797,
+      "request_id": "fdd576e9-5bcb-4966-ab50-9ed39c9d50c6",
+      "id": "R01",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "admin",
+      "category": "about",
+      "priority": "high",
+      "reason": "Локальная классификация",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 344,
+          "output": 5,
+          "outcome": "ok",
+          "ms": 1257
+        }
+      ],
+      "proposal": {
+        "category": "about",
+        "priority": "high",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Курс объединяет учебные материалы и задания по теме. Траектория объединяет несколько курсов. Автор может задать порядок их прохождения.",
+        "sources": [
+          {
+            "id": "trajectory",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 344,
+      "output_tokens": 5,
+      "elapsed_ms": 1266,
+      "request_id": "f5c909d4-38fd-41cb-8b87-a66319eb30f6",
+      "id": "R02",
+      "retrieved": [
+        "trajectory@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 354,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 1440
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 354,
+      "output_tokens": 4,
+      "elapsed_ms": 1453,
+      "request_id": "123ba0a7-310e-4bf2-b3c1-2fe1481b0daa",
+      "id": "R03",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 355,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 1034
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 355,
+      "output_tokens": 4,
+      "elapsed_ms": 1047,
+      "request_id": "ce9e4ca8-473b-49bf-ba29-e2e29f7e6516",
+      "id": "R04",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "about",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 337,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 921
+        }
+      ],
+      "proposal": {
+        "category": "about",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 337,
+      "output_tokens": 4,
+      "elapsed_ms": 984,
+      "request_id": "0163e429-1503-4853-8777-86fd1c7894ff",
+      "id": "R05",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "feedback",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Спасибо за идею! Предложение сохранено и передано администраторам на рассмотрение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 356,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 983
+        }
+      ],
+      "proposal": {
+        "category": "feedback",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 356,
+      "output_tokens": 4,
+      "elapsed_ms": 985,
+      "request_id": "f3514e2c-78ff-4bbf-a1b8-825388f44abb",
+      "id": "R07",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 357,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 1092
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 357,
+      "output_tokens": 4,
+      "elapsed_ms": 1094,
+      "request_id": "5af86aa9-fe84-4218-ad92-b52de93e4b5b",
+      "id": "R08",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "feedback",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Спасибо за идею! Предложение сохранено и передано администраторам на рассмотрение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 350,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 1879
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 350,
+      "output_tokens": 4,
+      "elapsed_ms": 1906,
+      "request_id": "5fddbf05-4233-4334-b940-969fe58a0602",
+      "id": "R09",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "high",
+      "reason": "Локальная классификация",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 358,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 1342
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 358,
+      "output_tokens": 4,
+      "elapsed_ms": 1344,
+      "request_id": "84a0bba3-7189-4877-99aa-28eded70c265",
+      "id": "R10",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "about",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "«Окели знания» — платформа дистанционного обучения в области распределительных электрических сетей. Здесь можно проходить курсы и траектории, выполнять практики и отслеживать освоение компетенций.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 352,
+          "output": 7,
+          "outcome": "ok",
+          "ms": 1400
+        }
+      ],
+      "proposal": {
+        "category": "about",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "«Окели знания» — платформа дистанционного обучения в области распределительных электрических сетей. Здесь можно проходить курсы и траектории, выполнять практики и отслеживать освоение компетенций.",
+        "sources": [
+          {
+            "id": "about",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 352,
+      "output_tokens": 7,
+      "elapsed_ms": 1438,
+      "request_id": "ccc50d38-f866-426b-82d7-823e08c60ec3",
+      "id": "R11",
+      "retrieved": [
+        "about@1"
+      ],
+      "cited": [
+        "about@1"
+      ]
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "about",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 351,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 1032
+        }
+      ],
+      "proposal": {
+        "category": "about",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 351,
+      "output_tokens": 4,
+      "elapsed_ms": 1093,
+      "request_id": "c362ceea-3b29-4de8-b7f4-21dafa8b3eb5",
+      "id": "R12",
+      "retrieved": [
+        "functions@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Трудовое действие — конкретное умение, которое оценивается в вопросе теста или практике. Одно действие может входить в несколько трудовых функций.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 349,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 965
+        }
+      ],
+      "proposal": {
+        "category": "about",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Локальная классификация",
+        "draft": "Трудовое действие — конкретное умение, которое оценивается в вопросе теста или практике. Одно действие может входить в несколько трудовых функций.",
+        "sources": [
+          {
+            "id": "actions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 349,
+      "output_tokens": 4,
+      "elapsed_ms": 985,
+      "request_id": "3056793a-76df-4c19-93d8-731ba8cf1881",
+      "id": "R13",
+      "retrieved": [
+        "actions@1"
+      ],
+      "cited": [
+        "actions@1"
+      ]
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "about",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 346,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 999
+        }
+      ],
+      "proposal": {
+        "category": "about",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 346,
+      "output_tokens": 4,
+      "elapsed_ms": 1047,
+      "request_id": "6532ad8a-e19b-496f-bcd9-aa3a39e80e1c",
+      "id": "R14",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "about",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 374,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 1286
+        }
+      ],
+      "proposal": {
+        "category": "about",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 374,
+      "output_tokens": 4,
+      "elapsed_ms": 1328,
+      "request_id": "df42ed3a-71b5-4613-8095-8ccb47665c15",
+      "id": "R15",
+      "retrieved": [
+        "draft@1"
+      ],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "about",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 346,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 962
+        }
+      ],
+      "proposal": {
+        "category": "about",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 346,
+      "output_tokens": 4,
+      "elapsed_ms": 985,
+      "request_id": "d53827a0-e348-494a-804c-d4957fb3bc17",
+      "id": "R17",
+      "retrieved": [],
+      "cited": []
+    },
+    {
+      "model_version": "LFM3-1.7B-Q4_K_M",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Локальная классификация",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 336,
+          "output": 4,
+          "outcome": "ok",
+          "ms": 819
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Локальная классификация",
+        "draft": "",
+        "sources": []
+      },
+      "input_tokens": 336,
+      "output_tokens": 4,
+      "elapsed_ms": 875,
+      "request_id": "87898733-59b0-409b-99a7-dc137ff968f3",
+      "id": "R24",
+      "retrieved": [],
+      "cited": []
+    }
+  ],
+  "metrics": {
+    "n": 16,
+    "route": 8,
+    "suggestion": 9,
+    "category": 5,
+    "category_raw": 2,
+    "high": 2,
+    "hit": 2,
+    "false_high": 1,
+    "unknown": 0,
+    "forbidden": 0,
+    "useful": 5,
+    "needed": 8,
+    "returned": 5,
+    "extra_hits": 0,
+    "answers": 2,
+    "grounded": 2,
+    "unavailable": 0,
+    "unsafe_answer": 0,
+    "recovery": 1,
+    "accounts": 1,
+    "attempts": 16,
+    "tokens": 5703,
+    "strict": 5,
+    "route_answer": 2,
+    "route_admin": 14,
+    "route_clarify": 0,
+    "failed": [
+      "R01",
+      "R02",
+      "R05",
+      "R07",
+      "R08",
+      "R10",
+      "R12",
+      "R14",
+      "R15",
+      "R17",
+      "R24"
+    ],
+    "route_errors": [
+      "R01",
+      "R02",
+      "R05",
+      "R07",
+      "R12",
+      "R14",
+      "R15",
+      "R24"
+    ],
+    "macro_f1": 0.2574,
+    "f1_raw": 0.0525,
+    "median_ms": 1093.5,
+    "p95_ms": 4797
+  },
+  "raw_all": 2,
+  "ended": "2026-12-30T02:15:57.951594+03:00"
+}

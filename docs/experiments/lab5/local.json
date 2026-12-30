@@ -1,0 +1,84 @@
+{
+  "mode": "local",
+  "started": "2026-12-30T01:49:03.961+00:00",
+  "health": {
+    "status": "ok",
+    "mode": "postgres",
+    "engine": "portable",
+    "version": "7c7dbc0b9b2d72d37d7fbbcfebfafb8b588fcdb5",
+    "environment": "staging"
+  },
+  "UC-01": [
+    {
+      "action": "create",
+      "route": "answer",
+      "status": "open",
+      "ms": 1687,
+      "http": 200
+    },
+    {
+      "action": "confirm",
+      "route": "answer",
+      "status": "closed",
+      "ms": 63,
+      "http": 200
+    }
+  ],
+  "UC-02": [
+    {
+      "action": "create",
+      "route": "clarify",
+      "status": "open",
+      "ms": 859,
+      "http": 200
+    },
+    {
+      "action": "send",
+      "route": "admin",
+      "status": "open",
+      "ms": 547,
+      "http": 200
+    }
+  ],
+  "UC-03": [
+    {
+      "action": "create",
+      "route": "admin",
+      "status": "open",
+      "ms": 797,
+      "http": 200
+    }
+  ],
+  "UC-04": [
+    {
+      "action": "create",
+      "route": "admin",
+      "status": "open",
+      "ms": 781,
+      "http": 200
+    },
+    {
+      "action": "send",
+      "route": "admin",
+      "status": "open",
+      "ms": 47,
+      "http": 200
+    },
+    {
+      "action": "close",
+      "route": "admin",
+      "status": "closed",
+      "ms": 31,
+      "http": 200
+    },
+    {
+      "action": "reopen",
+      "route": "admin",
+      "status": "open",
+      "ms": 47,
+      "http": 200
+    }
+  ],
+  "ended": "2026-12-30T01:49:09.060+00:00",
+  "result": "pass"
+}

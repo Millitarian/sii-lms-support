@@ -5,6 +5,7 @@ import re
 from threading import Lock
 
 from backend.assistant import ACK, CLARIFY, SHORT, TOPICS, TRANSFER
+from ml.models import context
 
 _lock = Lock()
 _model = None
@@ -14,7 +15,7 @@ MODEL = "SmolLM2-135M-Instruct-Q8_0"
 def prepare(item):
     docs = item["evidence"]
     message = item["message"]
-    urgent = bool(
+    urgent = context.group_outage(message) or bool(
         re.search(
             r"вся группа|у всех|всей групп|массов|через \d+ мин|до .{0,30}\d+ мин|занятие уже|групп[аеы]?.{0,35}(начать занятие|белый экран|заблокирован)|до конца .{0,25}(пять|десять|несколько) минут",
             message + " " + item["facts"],

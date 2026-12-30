@@ -1,0 +1,9 @@
+{
+  "mode": "db-down",
+  "started": "2026-12-30T01:49:58.784+00:00",
+  "/health": 503,
+  "/api/desk?viewer=anna": 503,
+  "/api/desk": 503,
+  "ended": "2026-12-30T01:49:58.859+00:00",
+  "result": "pass"
+}

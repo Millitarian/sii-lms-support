@@ -1,0 +1,11 @@
+{
+  "count_and_sum_before": "21|236",
+  "count_and_sum_after": "21|236",
+  "health": {
+    "status": "ok",
+    "mode": "postgres",
+    "engine": "portable",
+    "version": "7c7dbc0b9b2d72d37d7fbbcfebfafb8b588fcdb5",
+    "environment": "staging"
+  }
+}
