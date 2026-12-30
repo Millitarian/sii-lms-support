@@ -1,0 +1,457 @@
+{
+  "settings": {
+    "dataset": "search-audit",
+    "disabled": [],
+    "cache": false,
+    "provider": "portable",
+    "variant": "release",
+    "prompt_version": "85a32a66d713",
+    "hashes": {
+      "search-audit.json": "1c50f970825b89b5f7c7280ade2cbcef9ec95906e4738b776c23bbcffb4e1ef1",
+      "guide.json": "8ad6bcc9c4b1b2113922f6f53f32319ebda4aea541aa29566473a42b94dae304",
+      "baseline.py": "6943015d270261986e3d234003cc27cd4960f607ddc323ecbb920cc230544338",
+      "context.py": "09fff37a224ed15e4e1f8631b2e11d568a7d67766ae4217b1fae18e959a9d821",
+      "local_rag.py": "959929f826fa6808c36a34dab1d47e8c7f83271a5055328516ee0c67c9c15c5d",
+      "portable.py": "5b2fd6e56886e61050b89199f2290c1cff1acbf85cbb38f2b6ede7acc1e399d9",
+      "rank.py": "8cb18668a2dd32727c4bd48ebf2ea64afaecb769a5f2439cacf97fd2b6b90407"
+    }
+  },
+  "started": "2026-12-30T01:50:05.130522+00:00",
+  "rows": [
+    {
+      "model_version": "SmolLM2-135M-Instruct-Q8_0",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "incident",
+      "priority": "normal",
+      "reason": "Выбрана формулировка 1",
+      "text": "На каком экране вы находитесь, что пытались сделать и какое сообщение появилось? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 34,
+          "output": 1,
+          "outcome": "ok",
+          "ms": 854
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Выбрана формулировка 1",
+        "draft": "Что вы пытаетесь сделать и на каком экране? Не присылайте личные данные.",
+        "sources": []
+      },
+      "input_tokens": 34,
+      "output_tokens": 1,
+      "elapsed_ms": 865,
+      "request_id": "1a07f66f-2d7f-4019-bb59-ce99119a7736",
+      "id": "N07",
+      "retrieved": [],
+      "search": {},
+      "cited": []
+    },
+    {
+      "model_version": "SmolLM2-135M-Instruct-Q8_0",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "incident",
+      "priority": "normal",
+      "reason": "Выбрана формулировка 1",
+      "text": "На каком экране вы находитесь, что пытались сделать и какое сообщение появилось? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 35,
+          "output": 1,
+          "outcome": "ok",
+          "ms": 1036
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Выбрана формулировка 1",
+        "draft": "Что вы пытаетесь сделать и на каком экране? Не присылайте личные данные.",
+        "sources": []
+      },
+      "input_tokens": 35,
+      "output_tokens": 1,
+      "elapsed_ms": 1046,
+      "request_id": "e99181d9-a969-4194-929e-68a1ab3d6453",
+      "id": "N14",
+      "retrieved": [],
+      "search": {},
+      "cited": []
+    },
+    {
+      "model_version": "SmolLM2-135M-Instruct-Q8_0",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "incident",
+      "priority": "normal",
+      "reason": "Выбрана формулировка 1",
+      "text": "На каком экране вы находитесь, что пытались сделать и какое сообщение появилось? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 35,
+          "output": 1,
+          "outcome": "ok",
+          "ms": 98
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Выбрана формулировка 1",
+        "draft": "Что вы пытаетесь сделать и на каком экране? Не присылайте личные данные.",
+        "sources": []
+      },
+      "input_tokens": 35,
+      "output_tokens": 1,
+      "elapsed_ms": 109,
+      "request_id": "9241cdd0-bf2f-45cb-b935-836e3c3601e2",
+      "id": "N17",
+      "retrieved": [],
+      "search": {},
+      "cited": []
+    },
+    {
+      "model_version": "SmolLM2-135M-Instruct-Q8_0",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 37,
+          "output": 1,
+          "outcome": "ok",
+          "ms": 745
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Выбрана формулировка 1",
+        "draft": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+        "sources": []
+      },
+      "input_tokens": 37,
+      "output_tokens": 1,
+      "elapsed_ms": 758,
+      "request_id": "c1124c7f-7e24-4fea-bb9a-68ae645562fe",
+      "id": "N03",
+      "retrieved": [],
+      "search": {},
+      "cited": []
+    },
+    {
+      "model_version": "SmolLM2-135M-Instruct-Q8_0",
+      "suggested_route": "clarify",
+      "route": "clarify",
+      "category": "incident",
+      "priority": "normal",
+      "reason": "Выбрана формулировка 1",
+      "text": "На каком экране возникла проблема, какой формат файла и что написано в ошибке? Не присылайте личные данные.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 29,
+          "output": 1,
+          "outcome": "ok",
+          "ms": 652
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "normal",
+        "suggested_route": "clarify",
+        "reason": "Выбрана формулировка 1",
+        "draft": "Что вы пытаетесь сделать и на каком экране? Не присылайте личные данные.",
+        "sources": []
+      },
+      "input_tokens": 29,
+      "output_tokens": 1,
+      "elapsed_ms": 661,
+      "request_id": "6955b9e2-11c1-4a6d-ad40-14fe1d373e52",
+      "id": "N05",
+      "retrieved": [],
+      "search": {},
+      "cited": []
+    },
+    {
+      "model_version": "SmolLM2-135M-Instruct-Q8_0",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "incident",
+      "priority": "high",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Передаю сообщение о сбое администратору. Здесь можно дополнить описание ошибки.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 36,
+          "output": 1,
+          "outcome": "ok",
+          "ms": 721
+        }
+      ],
+      "proposal": {
+        "category": "incident",
+        "priority": "high",
+        "suggested_route": "admin",
+        "reason": "Выбрана формулировка 1",
+        "draft": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+        "sources": []
+      },
+      "input_tokens": 36,
+      "output_tokens": 1,
+      "elapsed_ms": 730,
+      "request_id": "02e58bb0-ba56-4115-a72f-f91695716898",
+      "id": "N10",
+      "retrieved": [],
+      "search": {},
+      "cited": []
+    },
+    {
+      "model_version": "SmolLM2-135M-Instruct-Q8_0",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "editing",
+      "priority": "normal",
+      "reason": "Выбрана формулировка 1",
+      "text": "Если у вас есть право редактирования этого курса, проверьте черновик. Учебная группа увидит изменения после публикации. До неё учащимся доступна предыдущая опубликованная версия.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 34,
+          "output": 1,
+          "outcome": "ok",
+          "ms": 777
+        }
+      ],
+      "proposal": {
+        "category": "editing",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Выбрана формулировка 1",
+        "draft": "Студенты видят опубликованную версию курса. Правки в черновике станут видны после публикации.",
+        "sources": [
+          {
+            "id": "draft",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 34,
+      "output_tokens": 1,
+      "elapsed_ms": 795,
+      "request_id": "55d78133-4346-48a9-b1a4-d3e192d1cc37",
+      "id": "N15",
+      "retrieved": [
+        "draft@1"
+      ],
+      "search": {},
+      "cited": [
+        "draft@1"
+      ]
+    },
+    {
+      "model_version": "SmolLM2-135M-Instruct-Q8_0",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "competency",
+      "priority": "normal",
+      "reason": "Выбрана формулировка 1",
+      "text": "ТД — трудовое действие. Это конкретное умение, которое оценивают в тесте или практике.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 34,
+          "output": 1,
+          "outcome": "ok",
+          "ms": 674
+        }
+      ],
+      "proposal": {
+        "category": "competency",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Выбрана формулировка 1",
+        "draft": "ТД — трудовое действие. Это конкретное умение, которое оценивают в тесте или практике.",
+        "sources": [
+          {
+            "id": "actions",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 34,
+      "output_tokens": 1,
+      "elapsed_ms": 690,
+      "request_id": "d23e1c13-0df9-40fe-9f8f-b762f5d60d79",
+      "id": "N13",
+      "retrieved": [
+        "actions@1"
+      ],
+      "search": {},
+      "cited": [
+        "actions@1"
+      ]
+    },
+    {
+      "model_version": "SmolLM2-135M-Instruct-Q8_0",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "feedback",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Спасибо за идею! Предложение сохранено и передано администраторам на рассмотрение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 35,
+          "output": 1,
+          "outcome": "ok",
+          "ms": 747
+        }
+      ],
+      "proposal": {
+        "category": "feedback",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Выбрана формулировка 1",
+        "draft": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+        "sources": []
+      },
+      "input_tokens": 35,
+      "output_tokens": 1,
+      "elapsed_ms": 758,
+      "request_id": "34f66a07-fa35-4e08-a7e5-66c8f079767a",
+      "id": "N09",
+      "retrieved": [],
+      "search": {},
+      "cited": []
+    },
+    {
+      "model_version": "SmolLM2-135M-Instruct-Q8_0",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "account",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Восстановлением доступа занимается администратор. Передаю ему ваше обращение. Не присылайте пароль или коды подтверждения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 35,
+          "output": 1,
+          "outcome": "ok",
+          "ms": 706
+        }
+      ],
+      "proposal": {
+        "category": "account",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Выбрана формулировка 1",
+        "draft": "Передаю администратору. Не присылайте пароль или коды.",
+        "sources": []
+      },
+      "input_tokens": 35,
+      "output_tokens": 1,
+      "elapsed_ms": 715,
+      "request_id": "fef013e8-3e58-4a05-b1bb-03ecde8fc7d3",
+      "id": "N04",
+      "retrieved": [],
+      "search": {},
+      "cited": []
+    },
+    {
+      "model_version": "SmolLM2-135M-Instruct-Q8_0",
+      "suggested_route": "admin",
+      "route": "admin",
+      "category": "access",
+      "priority": "normal",
+      "reason": "Требуется администратор по правилам сервиса",
+      "text": "Доступ должен проверить администратор. Передаю ему ваше обращение.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 34,
+          "output": 1,
+          "outcome": "ok",
+          "ms": 693
+        }
+      ],
+      "proposal": {
+        "category": "access",
+        "priority": "normal",
+        "suggested_route": "admin",
+        "reason": "Выбрана формулировка 1",
+        "draft": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+        "sources": []
+      },
+      "input_tokens": 34,
+      "output_tokens": 1,
+      "elapsed_ms": 702,
+      "request_id": "f05aa250-8525-477d-b85f-2bdb1bf62bc4",
+      "id": "N08",
+      "retrieved": [],
+      "search": {},
+      "cited": []
+    },
+    {
+      "model_version": "SmolLM2-135M-Instruct-Q8_0",
+      "suggested_route": "answer",
+      "route": "answer",
+      "category": "learning",
+      "priority": "normal",
+      "reason": "Выбрана формулировка 1",
+      "text": "Курс объединяет учебные материалы и задания по теме. Траектория объединяет несколько курсов. Автор может задать порядок их прохождения.",
+      "attempts": [
+        {
+          "attempt": 1,
+          "input": 34,
+          "output": 1,
+          "outcome": "ok",
+          "ms": 696
+        }
+      ],
+      "proposal": {
+        "category": "learning",
+        "priority": "normal",
+        "suggested_route": "answer",
+        "reason": "Выбрана формулировка 1",
+        "draft": "Курс состоит из материалов и заданий по теме. Траектория объединяет несколько курсов, иногда в заданном порядке.",
+        "sources": [
+          {
+            "id": "trajectory",
+            "version": 1
+          }
+        ]
+      },
+      "input_tokens": 34,
+      "output_tokens": 1,
+      "elapsed_ms": 713,
+      "request_id": "5d0a9586-f867-4053-afd5-41f9d236d701",
+      "id": "N02",
+      "retrieved": [
+        "trajectory@1"
+      ],
+      "search": {},
+      "cited": [
+        "trajectory@1"
+      ]
+    }
+  ]
+}
