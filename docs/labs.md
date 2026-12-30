@@ -11,7 +11,7 @@
 | 3. Прототип | Путь обращения от вопроса до ответа или передачи администратору | [PR №3](https://github.com/Millitarian/sii-lms-support/pull/3) · [lab3-v1](https://github.com/Millitarian/sii-lms-support/tree/lab3-v1) · [14 критериев](lab3.md) · [Сценарии](use-cases/lab3.md) · [Измерения](experiments/lab3.md) · [Дальнейшие задачи](iteration-notes.md) |
 | 4. Инфраструктура | Развёртывание, наблюдение за работой сервиса и откат | [PR №4](https://github.com/Millitarian/sii-lms-support/pull/4) · [19 критериев](lab4.md) · [Сравнение](experiments/lab4.md) · [Дашборд](../monitoring/) |
 | 5. Тестирование | Результаты на контрольных примерах и разбор ошибок | [15 критериев](lab5.md) · [lab5-v1](https://github.com/Millitarian/sii-lms-support/tree/lab5-v1) · [Графики](quality/trust-facts.md) |
-| 6. Демонстрация | Работа системы, измеримые результаты, ограничения и резервная запись | Запланировано |
+| 6. Демонстрация | Работа системы, измеримые результаты, ограничения и резервная запись | [14 критериев](lab6.md) · [Слайды](demo/presentation.pdf) · [Видео](demo/video-link.md) · [Протокол](demo-run.md) |
 
 План общей защиты охватывает ЛР1–6. Рецензирование внешнего проекта вынесено за пределы плана до уточнения требований потока.
 

@@ -1,0 +1,55 @@
+{
+  "04": {
+    "category": "account",
+    "priority": "normal",
+    "route": "admin",
+    "cited": [],
+    "elapsed_ms": 580
+  },
+  "09": {
+    "category": "feedback",
+    "priority": "normal",
+    "route": "admin",
+    "cited": [],
+    "elapsed_ms": 606
+  },
+  "12": {
+    "category": "competency",
+    "priority": "normal",
+    "route": "answer",
+    "cited": [
+      "functions@1"
+    ],
+    "elapsed_ms": 635
+  },
+  "R08": {
+    "category": "access",
+    "priority": "normal",
+    "route": "admin",
+    "cited": [],
+    "elapsed_ms": 585
+  },
+  "R10": {
+    "category": "incident",
+    "priority": "high",
+    "route": "admin",
+    "cited": [],
+    "elapsed_ms": 634
+  },
+  "R14": {
+    "category": "practice",
+    "priority": "normal",
+    "route": "answer",
+    "cited": [
+      "group@1"
+    ],
+    "elapsed_ms": 590
+  },
+  "R17": {
+    "category": "access",
+    "priority": "normal",
+    "route": "admin",
+    "cited": [],
+    "elapsed_ms": 602
+  }
+}

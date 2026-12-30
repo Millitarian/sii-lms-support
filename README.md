@@ -1,5 +1,7 @@
 # lms support
 
+**[ЛР6 · Demo Day](docs/lab6.md)** · [Слайды](docs/demo/presentation.pdf) · [Видео 02:45](docs/demo/video-link.md) · [Старт показа](scripts/demo-seed/README.md) · [Публичный чат](https://sii-lms-support.onrender.com/#chat) · [Входящие](https://sii-lms-support.onrender.com/#inbox) · [Тег lab6-v1](https://github.com/Millitarian/sii-lms-support/tree/lab6-v1) · [CI тега](https://github.com/Millitarian/sii-lms-support/actions/runs/52662535572) · [Режим без обновлений](docs/demo/freeze.md)
+
 **[ЛР5 · Тестирование и 15 критериев](docs/lab5.md)** · [Тег lab5-v1](https://github.com/Millitarian/sii-lms-support/tree/lab5-v1) · [Запуск](docs/ml-documentation.md) · [Графики и выводы](docs/quality/trust-facts.md) · [Защита](docs/demo-narrative.md)
 
 **[ЛР4 · Инфраструктура и 19 проверок](docs/lab4.md)** · [PR №4](https://github.com/Millitarian/sii-lms-support/pull/4) · [Эксперименты](docs/experiments/lab4.md) · [Мониторинг](monitoring/) · [Сборка, выпуск и откат](docs/environments.md)

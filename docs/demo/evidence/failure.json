@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-30T02:26:01.925+00:00",
+  "version": "89c986606d804dbfcddcb79421c7eb97e3f6ab6f",
+  "inbox": true,
+  "case": "R14",
+  "route": "admin",
+  "status": "open",
+  "engine": "fallback",
+  "body": "Передаю обращение администратору. Продолжить переписку можно здесь.",
+  "http": 200
+}

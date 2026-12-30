@@ -19,6 +19,7 @@ jobs:
             -v "$PWD:/src:ro" -v /tmp/sii-output:/out lms-eval \
             python /src/tests/evals/release.py /out/measurements
           python tests/evals/quality_gate.py /tmp/sii-output/measurements/v3.json
+          python tests/evals/demo.py /tmp/sii-output/measurements
       - name: Confirm that a lost urgent incident fails the same gate
         run: |
           python tests/evals/control.py /tmp/sii-output/measurements/v3.json

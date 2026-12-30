@@ -1,0 +1,34 @@
+test_UC01_group_revoked_and_foreign (__main__.Integration.test_UC01_group_revoked_and_foreign) ... llama_context: n_ctx_seq (1024) < n_ctx_train (8192) -- the full capacity of the model will not be utilized
+decision 334e13ac-1e20-4f47-822d-fd1fef9074e0 10 answer 1177
+decision f3240992-d8d8-4fcb-9ad6-f72af51271f9 11 admin 822
+decision 825c5044-8eca-46e9-b34b-a16ca59ced35 12 admin 80
+ok
+decision 38809152-f5bc-4f66-89d8-fddaca62c2ad 13 clarify 695
+decision 764c40e8-92a6-41c9-b002-83434691c881 13 admin 415
+test_UC02_single_question (__main__.Integration.test_UC02_single_question) ... ok
+decision 507821e2-062b-4457-a295-91f76c0f8b40 14 admin 788
+decision aaca66f1-1fb0-441b-929b-d0b5886d5f41 15 admin 604
+decision 30e59c9e-ec76-4cbc-87e3-ce8415a20ca5 16 admin 605
+test_UC03_urgency_and_missing_evidence (__main__.Integration.test_UC03_urgency_and_missing_evidence) ... ok
+decision 00d73079-1f95-438e-afc9-0b8fb8e546a3 17 admin 588
+test_UC04_reopen_keeps_number (__main__.Integration.test_UC04_reopen_keeps_number) ... ok
+ALERT request_limit 6e3e6bc3-ec77-45e1-b8dd-a3067a3a5b33
+decision 6e3e6bc3-ec77-45e1-b8dd-a3067a3a5b33 19 admin 0
+decision 097842c0-1206-4a2a-82a2-c4fec0b65c42 18 answer 622
+test_request_ceiling_atomic (__main__.Integration.test_request_ceiling_atomic) ... ok
+triage unavailable 629e859c-7324-41ee-a614-6d6fe55a2853 TimeoutError
+decision 629e859c-7324-41ee-a614-6d6fe55a2853 20 admin 158
+test_service_timeout_persisted (__main__.Integration.test_service_timeout_persisted) ... ok
+ALERT token_downgrade 59f7bac2-1962-49f5-9acf-344a6955bc2a
+decision 59f7bac2-1962-49f5-9acf-344a6955bc2a 21 answer 765
+ALERT token_limit ab9792ba-380c-4954-8fa3-18965f01ee20
+decision ab9792ba-380c-4954-8fa3-18965f01ee20 22 admin 0
+test_token_downgrade_and_limit (__main__.Integration.test_token_downgrade_and_limit) ... ok
+test_contact_and_cache (__main__.Tool.test_contact_and_cache) ... ok
+test_permissions_schema_deadline (__main__.Tool.test_permissions_schema_deadline) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 8.586s
+
+OK
+triage unavailable 4cd85d33-a799-48a1-9115-4b18e97c77d8 TimeoutError
