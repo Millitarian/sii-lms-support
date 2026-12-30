@@ -1,0 +1,10 @@
+# Transitive CPU runtime dependencies, Linux amd64 / CPython 3.12
+diskcache==5.6.4
+importlib_metadata==8.7.1
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+numpy==2.6.0
+opentelemetry-api==1.38.0
+opentelemetry-semantic-conventions==0.59b0
+psycopg-binary==3.2.10
+zipp==4.1.2

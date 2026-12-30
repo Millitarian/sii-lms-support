@@ -124,7 +124,20 @@ def source(case_id: str, article_id: str):
 
 
 if dsn:
+    import psycopg
+
     from backend.postgres import PostgresDesk
+
+    @app.exception_handler(psycopg.InterfaceError)
+    @app.exception_handler(psycopg.OperationalError)
+    async def storage_unavailable(request, exc):
+        return JSONResponse(
+            {
+                "detail": "Хранилище временно недоступно. Проверьте историю и повторите через несколько секунд."
+            },
+            status_code=503,
+            headers={"Retry-After": "3", "Cache-Control": "no-store"},
+        )
 
     desk = PostgresDesk(dsn)
     from backend.routers.tickets import routes

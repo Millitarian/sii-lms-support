@@ -2,7 +2,8 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, 'lab1-*', 'lab2-*', 'lab3-*', 'lab4-*']
+    branches: [main, 'lab1-*', 'lab2-*', 'lab3-*', 'lab4-*', 'lab5-*']
+    tags: ['lab5-v*']
   workflow_dispatch:
 permissions:
   contents: read

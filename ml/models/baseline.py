@@ -14,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from backend.assistant import ACK, GUIDE_BY_ID, TRANSFER, options
 from backend.search import ROOT, retrieve
-from ml.models import local_rag
+from ml.models import context, local_rag
 from ml.models.rank import refine
 from ml.tools import cache, reader
 from ml.tracing.spans import scrub, tracer
@@ -45,6 +45,8 @@ _template = (
     if os.getenv("SUPPORT_MODEL") == "portable"
     else PROMPT
 )
+if os.getenv("SUPPORT_MODEL") == "portable":
+    _template += Path(context.__file__).read_text("utf8")
 if os.getenv("SUPPORT_MODEL") == "local35":
     PROMPT_PATH = local_rag.PROMPT
     PROMPT = _template = PROMPT_PATH.read_text("utf8").strip()
@@ -199,6 +201,16 @@ def payload(ticket, text, suggestion, search=None):
                 )
             else:
                 topic, rule, required = "access", "admin", []
+    if (
+        VARIANT == "release"
+        and os.getenv("SUPPORT_MODEL") == "portable"
+        and os.getenv("SUPPORT_RETRIEVAL") != "e5"
+        and not (used or prior or suggestion or ticket.get("reopened"))
+        and ticket.get("kb_state", "current") == "current"
+    ):
+        topic, rule, required = context.adjust(
+            query, role, grants, (topic, rule, required)
+        )
     if ticket.get("reopened") or ticket.get("kb_state", "current") != "current":
         rule, required = "admin", []
     if search is None:

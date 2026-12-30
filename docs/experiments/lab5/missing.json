@@ -1,0 +1,18 @@
+{
+  "mode": "missing",
+  "started": "2026-12-30T01:49:56.117+00:00",
+  "health": {
+    "status": "ok",
+    "mode": "postgres",
+    "engine": "portable",
+    "version": "7c7dbc0b9b2d72d37d7fbbcfebfafb8b588fcdb5",
+    "environment": "staging"
+  },
+  "route": "admin",
+  "status": "open",
+  "priority": "unknown",
+  "engine": "fallback",
+  "http": 200,
+  "ended": "2026-12-30T01:49:56.386+00:00",
+  "result": "pass"
+}
